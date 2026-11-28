@@ -1,10 +1,9 @@
 import { posix, relative } from 'node:path';
 import type { Plugin } from 'vite';
 import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin, type Page } from '../src/site.ts';
-import { openSourceGroups } from '../src/content/open-source.ts';
 import { artworkCredit, copyrightNotice } from '../src/content/footer.ts';
 import { escapeHtml } from './html.ts';
-import { renderBlackjackDetail, renderCredit, renderPerson, renderProfile, renderProfileMarkdown, renderProjectCards } from './content.ts';
+import { renderBlackjackDetail, renderCredit, renderPerson, renderProfile, renderProfileMarkdown, renderProjectCards, renderProjectRepositories } from './content.ts';
 
 export function renderHead(page: Page): string {
   // Vite rewrites asset URLs in head links; give it a source-root URL so the
@@ -80,23 +79,6 @@ export function renderSitemap(registeredPages: readonly Page[] = Object.values(p
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
-function projectLink(href: string, label: string, ariaLabel: string, className = ''): string {
-  return `<a href="${escapeHtml(href)}"${className ? ` class="${className}"` : ''} target="_blank" rel="noopener noreferrer"
-    aria-label="${escapeHtml(ariaLabel)} (opens in a new tab)">${escapeHtml(label)}</a>`;
-}
-
-function renderOpenSourceProjects(): string {
-  return openSourceGroups.map(group => `<section>
-    <h3>${escapeHtml(group.title)}</h3>
-    <ul>${group.projects.map(project => `<li>
-      <h4>${projectLink(`https://github.com/bluehexagons/${project.repository}`, project.name, `${project.name} source on GitHub`)}</h4>
-      <p>${escapeHtml(project.description)}</p>
-      <p class="open_projects__credit">Solo project · Loren Crain</p>
-      ${project.demo ? projectLink(project.demo, project.demoLabel || 'Open demo', `${project.demoLabel || 'Open demo'}: ${project.name}`, 'open_projects__demo') : ''}
-    </li>`).join('\n')}</ul>
-  </section>`).join('\n');
-}
-
 export function siteHtmlPlugin(sourceRoot: string, registeredPages: readonly Page[], includeShop = false): Plugin {
   let base = '/';
   return {
@@ -118,7 +100,7 @@ export function siteHtmlPlugin(sourceRoot: string, registeredPages: readonly Pag
           }
         }
         const result = html.replace('<!-- site:head -->', () => renderHead(page))
-          .replace('<!-- site:open-source-projects -->', renderOpenSourceProjects)
+          .replace('<!-- site:project-repositories -->', () => renderProjectRepositories(base))
           .replace(/<!-- site:project-cards:(games|tools|collaborative) -->/g, (_, group: string) => renderProjectCards(group, base))
           .replace(/<!-- site:credit:([a-z-]+) -->/g, (_, id: string) => renderCredit(id))
           .replace('<!-- site:profile -->', () => renderProfile(base))

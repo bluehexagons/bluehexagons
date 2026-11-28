@@ -3,12 +3,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin } from '../src/site.ts';
-import { openSourceGroups } from '../src/content/open-source.ts';
 import { normalizeBasePath } from '../build/entries.ts';
 import { escapeHtml } from '../build/html.ts';
 import { renderProfileMarkdown } from '../build/content.ts';
 import { experience, profile, socialLinks } from '../src/content/profile.ts';
-import { projects, projectCredits } from '../src/content/projects.ts';
+import { projects, projectCredits, repositoryGroups } from '../src/content/projects.ts';
 
 const base = normalizeBasePath(process.env.VITE_BASE_PATH || '/');
 const readOutput = (path: string) => readFileSync(resolve('dist', path), 'utf8');
@@ -18,7 +17,7 @@ test('navigation handles project hosting, index aliases, fragments, and dedicate
     for (const home of [prefix, `${prefix}index.html`]) {
       const links = navigationLinks(prefix, home);
       assert.deepEqual(links.filter(link => link.current).map(link => link.href), [prefix]);
-      assert.equal(links.find(link => link.label === 'Open source')?.href, `${prefix}#open-source`);
+      assert.equal(links.find(link => link.label === 'Public repositories')?.href, `${prefix}#open-source`);
       assert.equal(links.find(link => link.label === 'Portfolio')?.href, `${prefix}portfolio.html`);
       assert.equal(links.find(link => link.label === 'Profile / resume')?.href, `${prefix}profile.html`);
     }
@@ -91,13 +90,21 @@ test('all public pages ship content and accessible navigation without JavaScript
   assert.ok(readOutput('basaltwater.html').includes(`href="${base}basaltwater.html" aria-current="page"`));
 });
 
-test('homepage includes full project descriptions and optional demos in static HTML', () => {
+test('homepage and profile README include the same repository catalogue and demos', () => {
   const html = readOutput('index.html');
-  for (const group of openSourceGroups) {
+  const readme = readFileSync('README.md', 'utf8').replace(/\s+/g, ' ');
+  for (const group of repositoryGroups) {
+    assert.ok(html.includes(`href="#${group.id}"`), group.title);
+    assert.ok(readme.includes(`### ${group.title}`), group.title);
     for (const project of group.projects) {
-      assert.ok(html.includes(`href="https://github.com/bluehexagons/${project.repository}"`), project.name);
-      assert.ok(html.includes(project.description), project.name);
-      if (project.demo) assert.ok(html.includes(`href="${project.demo}"`), project.name);
+      const url = `https://github.com/bluehexagons/${project.repository}`;
+      assert.ok(html.includes(`href="${url}"`), project.name);
+      assert.ok(html.includes(escapeHtml(project.description)), project.name);
+      assert.ok(readme.includes(`[${project.name}](${url}) — ${project.description}`), project.name);
+      if (project.demo) {
+        assert.ok(html.includes(`href="${project.demo}"`), project.name);
+        assert.ok(readme.includes(`](${project.demo})`), project.name);
+      }
     }
   }
   assert.match(html, /id="basaltwater"/);

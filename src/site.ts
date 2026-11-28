@@ -15,7 +15,7 @@ export const pages = {
     layout: 'portfolio',
     path: '',
     title: 'bluehexagons - Loren Crain',
-    description: 'Games, creative tools, and open-source projects by Loren Crain, also known as bluehexagons. Explore Antistatic, End of Blackjack, and more.',
+    description: 'Games, tools, and infrastructure projects by Loren Crain, also known as bluehexagons, with public repositories and browser demos.',
     label: 'Games & projects',
     sitemap: true,
   },
@@ -69,7 +69,7 @@ export const primaryNavigation: readonly NavigationItem[] = [
   { path: pages.profile.path, label: pages.profile.label },
   { path: pages.antistatic.path, label: pages.antistatic.label },
   { path: pages.basaltwater.path, label: pages.basaltwater.label },
-  { path: '#open-source', label: 'Open source' },
+  { path: '#open-source', label: 'Public repositories' },
 ];
 
 export function resolveSitePath(path: string, base: string): string {

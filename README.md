@@ -9,90 +9,109 @@ web applications, creative tools, and infrastructure.
 
 ## Released games
 
-### [Antistatic](https://bluehexagons.com/antistatic.html)
+- [Antistatic](https://bluehexagons.com/antistatic.html) — A competitive platform fighter built on a custom C and TypeScript engine. Solo work including design, programming, art, animation, music, and sound.
+  [Steam](https://store.steampowered.com/app/944500/Antistatic) · [itch.io](https://bluehexagons.itch.io/antistatic) · [Humble](https://www.humblebundle.com/g/antistatic) · [Repositories](#antistatic-repositories)
+- [End of Blackjack](https://bluehexagons.com/portfolio.html#end-of-blackjack) — A first-person blackjack game set in a post-apocalyptic world, built in Godot. I developed the game. [kikiala](https://kikiala.bandcamp.com/) made the music.
+  [Steam](https://store.steampowered.com/app/3884650/End_of_Blackjack/)
 
-A competitive platform fighter. Solo work: game design, programming, the custom
-C/TypeScript engine, 3D art, animation, music, and sound.
+## Selected tools and applications
 
-[Steam](https://store.steampowered.com/app/944500/Antistatic) ·
-[itch.io](https://bluehexagons.itch.io/antistatic) ·
-[Humble](https://www.humblebundle.com/g/antistatic)
+- [Don’t Starve Food Guide](https://github.com/bluehexagons/foodguide) — An unofficial crock pot simulator and food reference for the Don’t Starve games. Created and maintained by me, with community contributions.
+  [Open the guide](https://foodguide.bluehexagons.com) · [Desktop edition](https://github.com/bluehexagons/foodguide-app)
+- [vector-pose](https://github.com/bluehexagons/vector-pose) — A vector-based skeletal rigging and posing editor for desktop and browser.
+  [Open in browser](https://bluehexagons.github.io/vector-pose/)
+- [Basaltwater](https://github.com/bluehexagons/basaltwater) — A toolkit for Linux setup, web deployments, diagnostics, and development environments.
+  [Case study](https://bluehexagons.com/basaltwater.html)
+- [Minimal Clicker](https://github.com/bluehexagons/rails_test) — A Ruby on Rails clicker with user accounts. The repository is archived.
+  [Play in browser](https://clicker.bluehexagons.com)
 
-Related source:
-[lobby server](https://github.com/bluehexagons/antistatic-server),
-[animation tool](https://github.com/bluehexagons/antistatic-animator),
-[translations](https://github.com/bluehexagons/antistatic-translations),
-[Trace](https://github.com/bluehexagons/trace),
-[easing](https://github.com/bluehexagons/easing), and
-[Capacitor](https://github.com/bluehexagons/capacitor).
+## Other public repositories
 
-### [End of Blackjack](https://store.steampowered.com/app/3884650/End_of_Blackjack/)
+### Games and prototypes
 
-First-person blackjack in a post-apocalyptic world, built in Godot. I handled
-game development; [kikiala](https://kikiala.bandcamp.com/) made the music.
+- [Go Click](https://github.com/bluehexagons/goclick) — A browser clicker with streaks, achievements, and an optional Go server for accounts and synced saves.
+  [Play in browser](https://bluehexagons.github.io/goclick/)
+- [Snake 3D](https://github.com/bluehexagons/snakeproject) — A Godot survival game about growing a snake while dodging falling rocks.
+  [Play in browser](https://bluehexagons.github.io/snakeproject/)
+- [A Simple Snake Game](https://github.com/bluehexagons/snake2d) — A 2D Snake game in Godot with classic, pitfall, and obstacle modes.
+  [Play in browser](https://bluehexagons.github.io/snake2d/)
+- [Three in a Row](https://github.com/bluehexagons/three-in-a-row) — Tic-tac-toe in Godot with two-player play, three CPU difficulties, and saved scores.
+  [Play in browser](https://bluehexagons.github.io/three-in-a-row/)
+- [ArenaSH](https://github.com/bluehexagons/arenash) — A 2015 arena game prototype with a Bash-style shell and virtual filesystem.
+  [Play in browser](https://bluehexagons.github.io/arenash/)
+- [Corvus](https://github.com/bluehexagons/jsshooter) — A wireframe side-scrolling shooter based on a 2010 browser experiment.
+  [Play in browser](https://bluehexagons.github.io/jsshooter/)
+- [Hex Strategy](https://github.com/bluehexagons/hexstrategy) — A Canvas 2D simulation of energy diffusion, autonomous particles, and evolving forms.
+  [Open in browser](https://bluehexagons.github.io/hexstrategy/)
+- [Nuzlike](https://github.com/bluehexagons/nuzlike) — A Canvas 2D engine demo with a randomly generated map and layered sprites.
+  [Open in browser](https://bluehexagons.github.io/nuzlike/)
+- [Survival Shooter 2011](https://github.com/bluehexagons/survivalshooter2011) — A preserved build of an early browser survival shooter.
+  [Play in browser](https://bluehexagons.github.io/survivalshooter2011/)
+- [You Only Get 1s](https://github.com/bluehexagons/yog1) — A browser game originally made for Ludum Dare 28.
+  [Play in browser](https://bluehexagons.github.io/yog1/)
 
-## Projects
+### Creative tools
 
-- [Basaltwater](https://github.com/bluehexagons/basaltwater) — my Linux setup,
-  deployment, diagnostics, and development environment toolkit. It runs this
-  website and my internal services. [Case study](https://bluehexagons.com/basaltwater.html).
-- [Don’t Starve Food Guide](https://github.com/bluehexagons/foodguide) — an
-  unofficial recipe calculator and crock-pot simulator. Almost entirely my work,
-  with community contributions. [Open](https://foodguide.bluehexagons.com/) ·
-  [Desktop edition](https://github.com/bluehexagons/foodguide-app).
+- [LibreTabs](https://github.com/bluehexagons/libretabs) — A guitar practice prototype with synchronized tablature, sheet music, and repeat controls.
+  [Open in browser](https://bluehexagons.github.io/libretabs/play/)
+- [Easing Lab](https://github.com/bluehexagons/easing-sandbox) — A browser tool for plotting and composing easing curves.
+  [Open in browser](https://bluehexagons.github.io/easing-sandbox/)
+- [Generator](https://github.com/bluehexagons/generator) — A deterministic plasma image generator in JavaScript.
+  [Open in browser](https://bluehexagons.github.io/generator/)
+- [Pixel Generator](https://github.com/bluehexagons/pixelgenerator) — A browser pattern generator from 2010.
+  [Open in browser](https://bluehexagons.github.io/pixelgenerator/)
+- [Waveplayer](https://github.com/bluehexagons/waveplayer) — A browser audio player with waveform seeking and support for local files.
+  [Open in browser](https://bluehexagons.github.io/waveplayer/)
 
-The other independent projects below are solo work.
+### Applications
 
-### Games and experiments
+- [Shoal Catalog](https://github.com/bluehexagons/shoal-catalog) — A collectibles catalogue with item photos, storage locations, and transaction history.
+  [Offline edition](https://bluehexagons.github.io/shoal-catalog/)
+- [PC & Server Register](https://github.com/bluehexagons/pc-server-register) — A static dashboard for planning hardware purchases and tracking inventory and budgets.
+  [Open dashboard](https://bluehexagons.github.io/pc-server-register/)
+- [Don’t Starve Food Guide Desktop](https://github.com/bluehexagons/foodguide-app) — A desktop edition of the recipe calculator and food reference.
+- [Pokémon Training Planner](https://github.com/bluehexagons/effort_values) — A Pokémon battle-yield search and training tracker for Generations I–IX.
+  [Open in browser](https://bluehexagons.github.io/effort_values/)
+- [Python Tournament Database](https://github.com/bluehexagons/python_tdb) — A 2012 Python prototype for storing tournament brackets, results, and Elo ratings.
+- [bluehexagons.com](https://github.com/bluehexagons/bluehexagons) — The source for this portfolio and GitHub profile.
 
-- [Hex Strategy](https://github.com/bluehexagons/hexstrategy) — evolving forms
-  and autonomous particles. [Play](https://bluehexagons.github.io/hexstrategy/).
-- [Corvus](https://github.com/bluehexagons/jsshooter) — a wireframe side-scrolling
-  shooter. [Play](https://bluehexagons.github.io/jsshooter/).
-- [A Simple Snake Game](https://github.com/bluehexagons/snake2d) — three game
-  modes in Godot, with keyboard, controller, mouse, and touch input.
-- [You Only Get 1s](https://github.com/bluehexagons/yog1) — my refreshed Ludum
-  Dare 28 entry. [Play](https://bluehexagons.github.io/yog1/).
-- [Nuzlike](https://github.com/bluehexagons/nuzlike) — a Canvas2D game-engine
-  prototype. [Demo](https://bluehexagons.github.io/nuzlike/).
-- [Survival Shooter 2011](https://github.com/bluehexagons/survivalshooter2011) —
-  a preserved browser game. [Play](https://bluehexagons.github.io/survivalshooter2011/).
+### Infrastructure
 
-### Creative tools and utilities
+- [Basaltwater Guacamole](https://github.com/bluehexagons/basaltwater-guacamole) — Apache Guacamole RDP and SSH runtime builds for Basaltwater on Debian.
+- [Gomoose](https://github.com/bluehexagons/gomoose) — A Go web server for serving local files over HTTP and HTTPS.
 
-- [Easing Lab](https://github.com/bluehexagons/easing-sandbox) — plot and combine
-  easing curves. [Try it](https://bluehexagons.github.io/easing-sandbox/).
-- [vector-pose](https://github.com/bluehexagons/vector-pose) — skeletal rigging
-  and posing for desktop and browser. [Try it](https://bluehexagons.github.io/vector-pose/).
-- [Trace Sandbox](https://github.com/bluehexagons/trace-sandbox) — explore the
-  [language I built for Antistatic](https://github.com/bluehexagons/trace).
-  [Try it](https://bluehexagons.github.io/trace-sandbox/).
-- [Generator](https://github.com/bluehexagons/generator) — a deterministic plasma
-  image generator. [Try it](https://bluehexagons.github.io/generator/).
-- [Pixel Generator](https://github.com/bluehexagons/pixelgenerator) — a pattern
-  toy from 2010. [Try it](https://bluehexagons.github.io/pixelgenerator/).
-- [Waveplayer](https://github.com/bluehexagons/waveplayer) — a TypeScript waveform
-  audio player. [Try it](https://bluehexagons.github.io/waveplayer/).
-- [Gomoose](https://github.com/bluehexagons/gomoose) — a small Go web server.
+### Antistatic repositories
 
-### Web applications
+- [Antistatic Releases](https://github.com/bluehexagons/antistatic-releases) — Packaged builds of the game.
+- [Antistatic Animator](https://github.com/bluehexagons/antistatic-animator) — A browser editor for Antistatic character animations.
+  [Open in browser](https://bluehexagons.github.io/antistatic-animator/)
+- [Antistatic Lobby Server](https://github.com/bluehexagons/antistatic-server) — The Go server for Antistatic’s online lobbies.
+- [Antistatic Translations](https://github.com/bluehexagons/antistatic-translations) — Language files for the game, with community translations.
+- [Antistatic Loader](https://github.com/bluehexagons/antistatic-loader) — An archived launcher that starts Antistatic without opening console windows.
+- [Capacitor](https://github.com/bluehexagons/capacitor) — Frame-indexed input synchronization for lockstep and rollback simulations.
+- [Easing](https://github.com/bluehexagons/easing) — Easing functions for JavaScript and TypeScript.
+- [Trace](https://github.com/bluehexagons/trace) — A functional scripting language written in TypeScript for Antistatic.
+- [Trace Sandbox](https://github.com/bluehexagons/trace-sandbox) — A browser editor and REPL for Trace with examples and lessons.
+  [Open in browser](https://bluehexagons.github.io/trace-sandbox/)
 
-- [EV Yield Planner](https://github.com/bluehexagons/effort_values) — Pokémon
-  effort-value search and training tracker. [Open](https://bluehexagons.github.io/effort_values/).
-- [Minimal Clicker](https://github.com/bluehexagons/rails_test) — a Rails
-  experiment with user accounts.
-- [Terminalarg](https://github.com/bluehexagons/terminalarg) — a terminal-style
-  browser project. [Try it](https://bluehexagons.github.io/terminalarg/index.htm).
-- [bluehexagons.com](https://github.com/bluehexagons/bluehexagons) — this website.
+### Other experiments
+
+- [terminalarg](https://github.com/bluehexagons/terminalarg) — A browser-based mock terminal with a virtual filesystem.
+  [Open in browser](https://bluehexagons.github.io/terminalarg/index.htm)
+- [Next.js test site](https://github.com/bluehexagons/next_test) — A small test site built with Next.js.
+- [C++ console prototype](https://github.com/bluehexagons/prototype_2_vscpp) — A Visual Studio console project modeled on classroom exercises.
 
 [All repositories](https://github.com/bluehexagons?tab=repositories)
+
+## Collaborative work
+
+- [Air Dash Online](https://bluehexagons.com/portfolio.html#air-dash-online) — A platform fighter prototype by JV5 Games, shown at Evo 2013. I was the sole programmer. Teammates handled art and design, with input from me on game mechanics and design.
 
 ## Experience
 
 My professional work spans financial technology, e-commerce, and games. At
 Zazzle, I built frontend features and internal tools, including a Slate rich-text
-editor. I was Air Dash Online’s sole programmer; teammates handled art and design,
-with input from me on mechanics and design.
+editor.
 
 I work mainly with TypeScript, JavaScript, Go, C/C++, C#, SQL, React, Electron,
 Godot, AWS, and Linux. See my [resume](https://bluehexagons.com/profile.html) for details.

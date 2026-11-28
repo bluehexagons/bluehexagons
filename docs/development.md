@@ -94,8 +94,7 @@ navigation in static HTML; the homepage and profile need no JavaScript.
 | [`src/portfolio.html`](../src/portfolio.html) | Detailed work samples and galleries |
 | [`src/profile.html`](../src/profile.html) | Printable resume and contact information |
 | [`src/site.ts`](../src/site.ts) | Page metadata, navigation, and canonical URLs |
-| [`src/content/projects.ts`](../src/content/projects.ts) | Shared project summaries, media, links, and credits |
-| [`src/content/open-source.ts`](../src/content/open-source.ts) | Smaller project catalogue |
+| [`src/content/projects.ts`](../src/content/projects.ts) | Project summaries, media, links, credits, and public repository catalogue |
 | [`src/content/profile.ts`](../src/content/profile.ts) | Career records for the HTML resume and generated `/profile.md` |
 
 Keep detailed narratives in one HTML entry. The shared renderers in
@@ -109,13 +108,14 @@ Shared content markers:
 - `site:project-cards:games`, `site:project-cards:tools`,
   `site:project-cards:collaborative`: homepage collections.
 - `site:credit:PROJECT-ID`: contribution credits.
-- `site:open-source-projects`: the smaller project catalogue.
+- `site:project-repositories`: public repositories and category navigation.
 - `site:profile` and `site:person`: the resume and its structured data.
 
 Use these inside HTML comments, for example `<!-- site:credit:antistatic -->`.
-Update [`public/llms.txt`](../public/llms.txt) when public source links change.
-Check new repository links while signed out; use a public project page or
-storefront when source is private.
+Keep the catalogue in the [GitHub profile README](../README.md) in sync with
+the website. Update [`public/llms.txt`](../public/llms.txt) when public source
+links change. Check new repository links while signed out. Use a public project
+page or storefront when source is private.
 
 ## Adding a page
 

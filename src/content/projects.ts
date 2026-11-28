@@ -1,5 +1,3 @@
-import { openSourceGroups } from './open-source.ts';
-
 export type Credit = { label: string; detail: string; contributors?: { label: string; href: string }[] };
 export type Project = {
   id: string;
@@ -11,74 +9,279 @@ export type Project = {
   links: { href: string; label: string }[];
 };
 
-const vectorPose = openSourceGroups.flatMap(group => group.projects).find(project => project.repository === 'vector-pose')!;
-
 export const projects = {
   antistatic: {
-    id: 'antistatic', name: 'Antistatic', category: 'Platform fighter · Custom engine',
-    description: 'A crisp, uncompromising platform fighter built around competitive mechanics, expressive movement, and a bespoke C and TypeScript engine.',
+    id: 'antistatic', name: 'Antistatic', category: 'Game · C and TypeScript',
+    description: 'A competitive platform fighter built on a custom C and TypeScript engine.',
     credit: { label: 'Solo project', detail: 'Game design, programming, custom engine, 3D art, animation, music, and sound by Loren Crain.' },
     image: { path: 'assets/antistatic/Screenshot 2023-11-16 135339.png', alt: 'Antistatic gameplay with fighters on a floating platform.' },
     links: [
-      { href: 'antistatic.html', label: 'Explore Antistatic' },
+      { href: 'antistatic.html', label: 'Game page' },
       { href: 'https://store.steampowered.com/app/944500/Antistatic', label: 'Steam' },
       { href: 'https://bluehexagons.itch.io/antistatic', label: 'itch.io' },
+      { href: '#antistatic-repositories', label: 'Repositories' },
     ],
   },
   blackjack: {
-    id: 'end-of-blackjack', name: 'End of Blackjack', category: 'First-person blackjack · Godot',
+    id: 'end-of-blackjack', name: 'End of Blackjack', category: 'Game · Godot',
     description: 'A first-person blackjack game set in a post-apocalyptic world, built in Godot.',
     credit: { label: 'Solo development · Guest music', detail: 'Game design and development by Loren Crain.', contributors: [{ label: 'Music by kikiala', href: 'https://kikiala.bandcamp.com/' }] },
     image: { path: 'assets/bluehexagons/end_of_blackjack.jpg', alt: 'A blackjack table with illuminated cards and a mechanical control panel in End of Blackjack.' },
     links: [
-      { href: 'https://store.steampowered.com/app/3884650/End_of_Blackjack/', label: 'View on Steam' },
+      { href: 'https://store.steampowered.com/app/3884650/End_of_Blackjack/', label: 'Steam' },
       { href: 'portfolio.html#end-of-blackjack', label: 'Work samples' },
     ],
   },
   foodguide: {
     id: 'foodguide', name: "Don’t Starve Food Guide", category: 'Game companion · JavaScript',
-    description: 'An unofficial crock pot simulator and food reference for the Don’t Starve games, growing from a small calculator into a collection of useful tools.',
+    description: 'An unofficial crock pot simulator and food reference for the Don’t Starve games.',
     credit: { label: 'Primarily solo · Community contributions', detail: 'Created, maintained, and almost entirely developed by Loren Crain, with community contributions. An unofficial companion to Klei Entertainment’s Don’t Starve games.' },
     image: { path: 'assets/foodguide/Screenshot 2023-11-16 141703.png', alt: 'Ingredients and recipes in the Don’t Starve Food Guide.' },
     links: [
       { href: 'https://foodguide.bluehexagons.com', label: 'Open the guide' },
       { href: 'https://github.com/bluehexagons/foodguide', label: 'Source' },
+      { href: 'https://github.com/bluehexagons/foodguide-app', label: 'Desktop edition' },
     ],
   },
   vectorPose: {
-    id: 'vector-pose', name: vectorPose.name, category: 'Creative tool · Electron & browser',
-    description: vectorPose.description,
+    id: 'vector-pose', name: 'vector-pose', category: 'Creative tool · Electron and browser',
+    description: 'A vector-based skeletal rigging and posing editor for desktop and browser.',
     credit: { label: 'Solo project', detail: 'Vector posing tool developed by Loren Crain for game and animation work.' },
     image: { path: 'assets/bluehexagons/vector_pose_alpha.png', alt: 'A vector character and posing controls in vector-pose.' },
     links: [
-      { href: vectorPose.demo!, label: 'Try in browser' },
-      { href: `https://github.com/bluehexagons/${vectorPose.repository}`, label: 'Source' },
+      { href: 'https://bluehexagons.github.io/vector-pose/', label: 'Open in browser' },
+      { href: 'https://github.com/bluehexagons/vector-pose', label: 'Source' },
     ],
   },
   basaltwater: {
-    id: 'basaltwater', name: 'Basaltwater', category: 'Open-source infrastructure',
-    description: 'A toolkit for repeatable Linux setup, web deployments, diagnostics, and managed development environments. It also runs this website.',
+    id: 'basaltwater', name: 'Basaltwater', category: 'Infrastructure · Linux',
+    description: 'A toolkit for Linux setup, web deployments, diagnostics, and development environments.',
     credit: { label: 'Solo project', detail: 'Designed and maintained by Loren Crain; applied to this website, internal services, and workstations.' },
     links: [
-      { href: 'basaltwater.html', label: 'Read the case study' },
+      { href: 'basaltwater.html', label: 'Case study' },
       { href: 'https://github.com/bluehexagons/basaltwater', label: 'Source' },
     ],
   },
   clicker: {
     id: 'clicker', name: 'Minimal Clicker', category: 'Web experiment · Ruby on Rails',
-    description: 'A small experiment in Ruby on Rails: a login system and a button that’s fun to press.',
+    description: 'A Ruby on Rails clicker with user accounts. The repository is archived.',
     credit: { label: 'Solo project', detail: 'Web application developed by Loren Crain as a Ruby on Rails learning project.' },
     image: { path: 'assets/bluehexagons/minimal_clicker.png', alt: 'The Minimal Clicker web application.' },
-    links: [{ href: 'https://clicker.bluehexagons.com', label: 'Try the clicker' }],
+    links: [
+      { href: 'https://clicker.bluehexagons.com', label: 'Play in browser' },
+      { href: 'https://github.com/bluehexagons/rails_test', label: 'Source' },
+    ],
   },
   airDash: {
     id: 'air-dash-online', name: 'Air Dash Online', category: 'Collaborative prototype · 2013',
-    description: 'A fast platform fighter by JV5 Games, demoed at Evo 2013. The team built a playable prototype but did not secure funding to finish the game.',
+    description: 'A platform fighter prototype by JV5 Games, shown at Evo 2013.',
     credit: { label: 'Team project · Sole programmer', detail: 'Loren Crain: all programming, including custom Unity physics, collision, controller support, and animation systems, with input on game mechanics and design. Other JV5 Games team members handled art and design.' },
     image: { path: 'assets/ado/1157428_391081464351375_1074064025_n.png', alt: 'Tesla attacking Chai in the Air Dash Online prototype.' },
-    links: [{ href: 'portfolio.html#air-dash-online', label: 'Read about my contribution' }],
+    links: [{ href: 'portfolio.html#air-dash-online', label: 'Work samples' }],
   },
 } satisfies Record<string, Project>;
+
+type RepositoryProject = {
+  name: string;
+  repository: string;
+  description: string;
+  demo?: string;
+  demoLabel?: string;
+};
+
+export const repositoryGroups: { id: string; title: string; projects: RepositoryProject[] }[] = [
+  {
+    id: 'browser-games', title: 'Games and prototypes',
+    projects: [
+      {
+        name: 'Go Click', repository: 'goclick',
+        description: 'A browser clicker with streaks, achievements, and an optional Go server for accounts and synced saves.',
+        demo: 'https://bluehexagons.github.io/goclick/', demoLabel: 'Play in browser',
+      },
+      {
+        name: 'Snake 3D', repository: 'snakeproject',
+        description: 'A Godot survival game about growing a snake while dodging falling rocks.',
+        demo: 'https://bluehexagons.github.io/snakeproject/', demoLabel: 'Play in browser',
+      },
+      {
+        name: 'A Simple Snake Game', repository: 'snake2d',
+        description: 'A 2D Snake game in Godot with classic, pitfall, and obstacle modes.',
+        demo: 'https://bluehexagons.github.io/snake2d/', demoLabel: 'Play in browser',
+      },
+      {
+        name: 'Three in a Row', repository: 'three-in-a-row',
+        description: 'Tic-tac-toe in Godot with two-player play, three CPU difficulties, and saved scores.',
+        demo: 'https://bluehexagons.github.io/three-in-a-row/', demoLabel: 'Play in browser',
+      },
+      {
+        name: 'ArenaSH', repository: 'arenash',
+        description: 'A 2015 arena game prototype with a Bash-style shell and virtual filesystem.',
+        demo: 'https://bluehexagons.github.io/arenash/', demoLabel: 'Play in browser',
+      },
+      {
+        name: 'Corvus', repository: 'jsshooter',
+        description: 'A wireframe side-scrolling shooter based on a 2010 browser experiment.',
+        demo: 'https://bluehexagons.github.io/jsshooter/', demoLabel: 'Play in browser',
+      },
+      {
+        name: 'Hex Strategy', repository: 'hexstrategy',
+        description: 'A Canvas 2D simulation of energy diffusion, autonomous particles, and evolving forms.',
+        demo: 'https://bluehexagons.github.io/hexstrategy/',
+      },
+      {
+        name: 'Nuzlike', repository: 'nuzlike',
+        description: 'A Canvas 2D engine demo with a randomly generated map and layered sprites.',
+        demo: 'https://bluehexagons.github.io/nuzlike/',
+      },
+      {
+        name: 'Survival Shooter 2011', repository: 'survivalshooter2011',
+        description: 'A preserved build of an early browser survival shooter.',
+        demo: 'https://bluehexagons.github.io/survivalshooter2011/', demoLabel: 'Play in browser',
+      },
+      {
+        name: 'You Only Get 1s', repository: 'yog1',
+        description: 'A browser game originally made for Ludum Dare 28.',
+        demo: 'https://bluehexagons.github.io/yog1/', demoLabel: 'Play in browser',
+      },
+    ],
+  },
+  {
+    id: 'creative-tools', title: 'Creative tools',
+    projects: [
+      {
+        name: 'LibreTabs', repository: 'libretabs',
+        description: 'A guitar practice prototype with synchronized tablature, sheet music, and repeat controls.',
+        demo: 'https://bluehexagons.github.io/libretabs/play/',
+      },
+      {
+        name: 'Easing Lab', repository: 'easing-sandbox',
+        description: 'A browser tool for plotting and composing easing curves.',
+        demo: 'https://bluehexagons.github.io/easing-sandbox/',
+      },
+      {
+        name: 'Generator', repository: 'generator',
+        description: 'A deterministic plasma image generator in JavaScript.',
+        demo: 'https://bluehexagons.github.io/generator/',
+      },
+      {
+        name: 'Pixel Generator', repository: 'pixelgenerator',
+        description: 'A browser pattern generator from 2010.',
+        demo: 'https://bluehexagons.github.io/pixelgenerator/',
+      },
+      {
+        name: 'Waveplayer', repository: 'waveplayer',
+        description: 'A browser audio player with waveform seeking and support for local files.',
+        demo: 'https://bluehexagons.github.io/waveplayer/',
+      },
+    ],
+  },
+  {
+    id: 'applications', title: 'Applications',
+    projects: [
+      {
+        name: 'Shoal Catalog', repository: 'shoal-catalog',
+        description: 'A collectibles catalogue with item photos, storage locations, and transaction history.',
+        demo: 'https://bluehexagons.github.io/shoal-catalog/', demoLabel: 'Offline edition',
+      },
+      {
+        name: 'PC & Server Register', repository: 'pc-server-register',
+        description: 'A static dashboard for planning hardware purchases and tracking inventory and budgets.',
+        demo: 'https://bluehexagons.github.io/pc-server-register/', demoLabel: 'Open dashboard',
+      },
+      {
+        name: 'Don’t Starve Food Guide Desktop', repository: 'foodguide-app',
+        description: 'A desktop edition of the recipe calculator and food reference.',
+      },
+      {
+        name: 'Pokémon Training Planner', repository: 'effort_values',
+        description: 'A Pokémon battle-yield search and training tracker for Generations I–IX.',
+        demo: 'https://bluehexagons.github.io/effort_values/',
+      },
+      {
+        name: 'Python Tournament Database', repository: 'python_tdb',
+        description: 'A 2012 Python prototype for storing tournament brackets, results, and Elo ratings.',
+      },
+      {
+        name: 'bluehexagons.com', repository: 'bluehexagons',
+        description: 'The source for this portfolio and GitHub profile.',
+      },
+    ],
+  },
+  {
+    id: 'infrastructure', title: 'Infrastructure',
+    projects: [
+      {
+        name: 'Basaltwater Guacamole', repository: 'basaltwater-guacamole',
+        description: 'Apache Guacamole RDP and SSH runtime builds for Basaltwater on Debian.',
+      },
+      {
+        name: 'Gomoose', repository: 'gomoose',
+        description: 'A Go web server for serving local files over HTTP and HTTPS.',
+      },
+    ],
+  },
+  {
+    id: 'antistatic-repositories', title: 'Antistatic repositories',
+    projects: [
+      {
+        name: 'Antistatic Releases', repository: 'antistatic-releases',
+        description: 'Packaged builds of the game.',
+      },
+      {
+        name: 'Antistatic Animator', repository: 'antistatic-animator',
+        description: 'A browser editor for Antistatic character animations.',
+        demo: 'https://bluehexagons.github.io/antistatic-animator/',
+      },
+      {
+        name: 'Antistatic Lobby Server', repository: 'antistatic-server',
+        description: 'The Go server for Antistatic’s online lobbies.',
+      },
+      {
+        name: 'Antistatic Translations', repository: 'antistatic-translations',
+        description: 'Language files for the game, with community translations.',
+      },
+      {
+        name: 'Antistatic Loader', repository: 'antistatic-loader',
+        description: 'An archived launcher that starts Antistatic without opening console windows.',
+      },
+      {
+        name: 'Capacitor', repository: 'capacitor',
+        description: 'Frame-indexed input synchronization for lockstep and rollback simulations.',
+      },
+      {
+        name: 'Easing', repository: 'easing',
+        description: 'Easing functions for JavaScript and TypeScript.',
+      },
+      {
+        name: 'Trace', repository: 'trace',
+        description: 'A functional scripting language written in TypeScript for Antistatic.',
+      },
+      {
+        name: 'Trace Sandbox', repository: 'trace-sandbox',
+        description: 'A browser editor and REPL for Trace with examples and lessons.',
+        demo: 'https://bluehexagons.github.io/trace-sandbox/',
+      },
+    ],
+  },
+  {
+    id: 'experiments', title: 'Other experiments',
+    projects: [
+      {
+        name: 'terminalarg', repository: 'terminalarg',
+        description: 'A browser-based mock terminal with a virtual filesystem.',
+        demo: 'https://bluehexagons.github.io/terminalarg/index.htm',
+      },
+      {
+        name: 'Next.js test site', repository: 'next_test',
+        description: 'A small test site built with Next.js.',
+      },
+      {
+        name: 'C++ console prototype', repository: 'prototype_2_vscpp',
+        description: 'A Visual Studio console project modeled on classroom exercises.',
+      },
+    ],
+  },
+];
 
 export const projectCredits: Record<string, Credit> = {
   ...Object.fromEntries(Object.values(projects).map(project => [project.id, project.credit])),

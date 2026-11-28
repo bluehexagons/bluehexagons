@@ -1,11 +1,11 @@
-import { projects, projectCredits, type Project } from '../src/content/projects.ts';
+import { projects, projectCredits, repositoryGroups, type Project } from '../src/content/projects.ts';
 import { additionalSkills, engineeringAreas, experience, profile, services, skills, socialLinks } from '../src/content/profile.ts';
 import { pages, resolveSitePath, siteOrigin } from '../src/site.ts';
 import { escapeHtml as escape } from './html.ts';
 
-function link(href: string, label: string, base: string): string {
-  const path = /^(https?:|mailto:)/.test(href) ? href : resolveSitePath(href, base);
-  return `<a href="${escape(path)}">${escape(label)}</a>`;
+function link(href: string, label: string, base: string, context?: string): string {
+  const path = /^(https?:|mailto:|#)/.test(href) ? href : resolveSitePath(href, base);
+  return `<a href="${escape(path)}"${context ? ` aria-label="${escape(`${label}: ${context}`)}"` : ''}>${escape(label)}</a>`;
 }
 
 export function renderCredit(id: string, compact = false): string {
@@ -29,7 +29,7 @@ function renderCard(project: Project, base: string, featured = false): string {
       <h3>${escape(project.name)}</h3>
       <p class="project-card__description">${escape(project.description)}</p>
       ${renderCredit(project.id, !featured && project.id !== 'air-dash-online')}
-      <div class="project-card__links">${project.links.map(item => link(item.href, item.label, base)).join(' ')}</div>
+      <div class="project-links">${project.links.map(item => link(item.href, item.label, base, project.name)).join(' ')}</div>
     </div>
   </article>`;
 }
@@ -42,6 +42,23 @@ export function renderProjectCards(group: string, base: string): string {
   };
   if (!groups[group]) throw new Error(`Unknown project group: ${group}`);
   return groups[group].map(project => renderCard(project, base, group === 'games')).join('\n');
+}
+
+export function renderProjectRepositories(base: string): string {
+  return `<nav class="section-nav repository-nav" aria-label="Repository categories">
+    ${repositoryGroups.map(group => link(`#${group.id}`, group.title, base)).join(' ')}
+  </nav>
+  ${repositoryGroups.map(group => `<section class="repository-group" aria-labelledby="${group.id}">
+    <h3 id="${group.id}">${escape(group.title)}</h3>
+    <ul class="repository-list" role="list">${group.projects.map(project => `<li>
+      <h4>${escape(project.name)}</h4>
+      <p>${escape(project.description)}</p>
+      <div class="project-links">
+        ${link(`https://github.com/bluehexagons/${project.repository}`, 'GitHub', base, project.name)}
+        ${project.demo ? link(project.demo, project.demoLabel || 'Open in browser', base, project.name) : ''}
+      </div>
+    </li>`).join('\n')}</ul>
+  </section>`).join('\n')}`;
 }
 
 export function renderBlackjackDetail(base: string): string {
@@ -130,7 +147,7 @@ ${experience.map(job => `### ${job.title}\n\n${job.period} · ${job.context}\n\n
 
 ${selectedProjects.map(project => `- [${project.name}](${project.id === 'end-of-blackjack' ? 'portfolio.html#end-of-blackjack' : project.links[0].href}): ${project.description} **${project.credit.label}.** ${project.credit.detail}${project.credit.contributors ? ` ${project.credit.contributors.map(person => `[${person.label}](${person.href})`).join('; ')}.` : ''}`).join('\n')}
 
-[Explore all games, tools, and open-source projects](index.html#open-source) or [view detailed work samples](portfolio.html).
+[Browse public repositories](index.html#open-source) or [view detailed work samples](portfolio.html).
 
 ## Engineering areas
 

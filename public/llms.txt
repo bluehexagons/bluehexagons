@@ -14,7 +14,7 @@ public, high level.
 - [Concise profile](profile.md): Generated from the same career records as the resume.
 - [Antistatic](antistatic.html): Solo-developed platform fighter and technical guide.
 - [Basaltwater](basaltwater.html): Linux setup, deployment, and development environments.
-- [Open-source projects](index.html#open-source): Source code and browser demos.
+- [Public repositories](index.html#open-source): Project descriptions, repository links, and browser demos by category.
 
 ## Credits
 
