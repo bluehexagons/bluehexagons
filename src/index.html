@@ -6,50 +6,55 @@
     <link rel="alternate" type="text/markdown" href="%BASE_URL%profile.md" title="Loren Crain profile" />
     <link rel="describedby" href="/llms.txt" />
     <link rel="stylesheet" href="/projects.css" />
+    <script type="module" src="/elements/ImageScroller.tsx"></script>
   </head>
   <body>
     <!-- site:layout-start -->
-    <header class="page-intro">
+    <header class="page-intro page-panel">
       <p class="eyebrow">Loren Crain / bluehexagons</p>
       <h1>Games &amp; projects</h1>
       <p>I’m a software engineer and indie game developer in southwest Missouri.</p>
+      <nav class="section-nav" aria-label="Project sections">
+        <a href="#games">Released games</a>
+        <a href="#tools">Selected tools</a>
+        <a href="#open-source">Public repositories</a>
+        <a href="#collaborations">Collaborative work</a>
+        <a href="#past-projects">Past projects</a>
+      </nav>
     </header>
 
-    <nav class="section-nav" aria-label="Project sections">
-      <a href="#games">Released games</a>
-      <a href="#tools">Selected tools</a>
-      <a href="#open-source">Public repositories</a>
-      <a href="#collaborations">Collaborative work</a>
-      <a href="#past-projects">Past projects</a>
-    </nav>
-
     <section id="games" aria-labelledby="games-heading">
-      <h2 class="collection-heading" id="games-heading">Released games</h2>
+      <header class="collection-header page-panel"><h2 class="collection-heading" id="games-heading">Released games</h2></header>
       <!-- site:projects:games -->
     </section>
 
     <section id="tools" aria-labelledby="tools-heading">
-      <h2 class="collection-heading" id="tools-heading">Selected tools and applications</h2>
+      <header class="collection-header page-panel"><h2 class="collection-heading" id="tools-heading">Selected tools and applications</h2></header>
       <!-- site:projects:tools -->
     </section>
 
     <section id="open-source" aria-labelledby="open-source-heading">
-      <h2 class="collection-heading" id="open-source-heading">Public repositories</h2>
+      <header class="collection-header page-panel">
+        <h2 class="collection-heading" id="open-source-heading">Public repositories</h2>
+        <nav class="section-nav" aria-label="Repository categories">
+          <!-- site:repository-links -->
+          <a href="https://github.com/bluehexagons?tab=repositories">Browse all on GitHub</a>
+        </nav>
+      </header>
       <!-- site:project-repositories -->
-      <p class="page-actions"><a href="https://github.com/bluehexagons?tab=repositories">Browse all repositories on GitHub</a></p>
     </section>
 
     <section id="collaborations" aria-labelledby="collaborations-heading">
-      <h2 class="collection-heading" id="collaborations-heading">Collaborative work</h2>
+      <header class="collection-header page-panel"><h2 class="collection-heading" id="collaborations-heading">Collaborative work</h2></header>
       <!-- site:projects:collaborative -->
     </section>
 
     <section id="past-projects" aria-labelledby="past-projects-heading">
-      <h2 class="collection-heading" id="past-projects-heading">Past projects</h2>
+      <header class="collection-header page-panel"><h2 class="collection-heading" id="past-projects-heading">Past projects</h2></header>
       <!-- site:projects:past -->
     </section>
 
-    <aside aria-labelledby="about-heading">
+    <aside class="collection-header page-panel" aria-labelledby="about-heading">
       <h2 class="collection-heading" id="about-heading">More about my work</h2>
       <div class="page-actions"><a href="%BASE_URL%portfolio.html">Portfolio &amp; work samples</a><a href="%BASE_URL%profile.html">Profile, resume &amp; contact</a><a href="https://bsky.app/profile/bluehexagons.com">Bluesky</a></div>
     </aside>

@@ -1,4 +1,4 @@
-import { projects, projectCredits, repositoryGroups, type Project } from '../src/content/projects.ts';
+import { projects, projectCredits, repositoryGroups, type Project, type ProjectImage } from '../src/content/projects.ts';
 import { additionalSkills, engineeringAreas, experience, profile, services, skills, socialLinks } from '../src/content/profile.ts';
 import { pages, resolveSitePath, siteOrigin } from '../src/site.ts';
 import { escapeHtml as escape } from './html.ts';
@@ -18,8 +18,28 @@ export function renderCredit(id: string, compact = false): string {
   </div>`;
 }
 
-function renderProject(project: Project, base: string, featured = false): string {
+function renderGallery(label: string, images: readonly ProjectImage[], base: string, compact = false): string {
+  return `<image-scroller aria-label="${escape(label)}"${compact ? ' compact' : ''}>
+    ${images.map(image => `<a href="${escape(resolveSitePath(image.path, base))}">
+      <img src="/${escape(image.path.replace('assets/', 'assets/thumbs/'))}" alt="${escape(image.alt)}" loading="lazy" decoding="async" />
+      <span class="gallery-fallback-caption">${escape(image.alt)}</span>
+    </a>`).join('\n')}
+  </image-scroller>`;
+}
+
+function renderProjectMedia(project: Project, base: string): string {
+  if (!project.images) return '';
+  if (project.images.length > 1) {
+    return `<div class="project-gallery">${renderGallery(`${project.name} gallery`, project.images, base, true)}</div>`;
+  }
+  const [image] = project.images;
   const primary = project.links[0];
+  return `<a class="project-image" href="${escape(/^(https?:)/.test(primary.href) ? primary.href : resolveSitePath(primary.href, base))}" aria-label="${escape(`${primary.label}: ${project.name}`)}">
+    <img src="/${escape(image.path)}" alt="${escape(image.alt)}" width="960" height="540" loading="lazy" decoding="async" />
+  </a>`;
+}
+
+function renderProject(project: Project, base: string, featured = false): string {
   return `<article id="${project.id}" class="project-entry">
     <div class="project-entry__body">
       <p class="eyebrow">${escape(project.category)}</p>
@@ -28,9 +48,7 @@ function renderProject(project: Project, base: string, featured = false): string
       ${renderCredit(project.id, !featured && project.id !== 'air-dash-online')}
       <div class="page-actions">${project.links.map(item => link(item.href, item.label, base, project.name)).join(' ')}</div>
     </div>
-    ${project.image ? `<a class="project-image" href="${escape(/^(https?:)/.test(primary.href) ? primary.href : resolveSitePath(primary.href, base))}" aria-label="${escape(`${primary.label}: ${project.name}`)}">
-      <img src="/${escape(project.image.path)}" alt="${escape(project.image.alt)}" width="960" height="540" ${project.id === 'antistatic' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
-    </a>` : ''}
+    ${renderProjectMedia(project, base)}
   </article>`;
 }
 
@@ -38,6 +56,7 @@ export function renderProjects(group: string, base: string): string {
   const groups: Record<string, Project[]> = {
     games: [projects.antistatic, projects.blackjack],
     tools: [projects.foodguide, projects.vectorPose, projects.basaltwater],
+    'vector-pose': [projects.vectorPose],
     collaborative: [projects.airDash],
     past: [projects.clicker],
   };
@@ -45,11 +64,12 @@ export function renderProjects(group: string, base: string): string {
   return groups[group].map(project => renderProject(project, base, group === 'games')).join('\n');
 }
 
+export function renderRepositoryLinks(base: string): string {
+  return repositoryGroups.map(group => link(`#${group.id}`, group.title, base)).join('\n');
+}
+
 export function renderProjectRepositories(base: string): string {
-  return `<nav class="section-nav" aria-label="Repository categories">
-    ${repositoryGroups.map(group => link(`#${group.id}`, group.title, base)).join(' ')}
-  </nav>
-  ${repositoryGroups.map(group => `<article aria-labelledby="${group.id}">
+  return repositoryGroups.map(group => `<article aria-labelledby="${group.id}">
     <h3 id="${group.id}" class="section_title">${escape(group.title)}</h3>
     <ul class="repository-list" role="list">${group.projects.map(project => `<li>
       <h4>${escape(project.name)}</h4>
@@ -62,23 +82,16 @@ export function renderProjectRepositories(base: string): string {
         ${project.demo ? link(project.demo, project.demoLabel || 'Open in browser', base, project.name) : ''}
       </div>
     </li>`).join('\n')}</ul>
-  </article>`).join('\n')}`;
+  </article>`).join('\n');
 }
 
 export function renderBlackjackDetail(base: string): string {
   const project = projects.blackjack;
-  const images = [project.image, {
-    path: 'assets/bluehexagons/early_prototype_card_game.png',
-    alt: 'An early prototype of End of Blackjack.',
-  }];
   return `<article id="${project.id}">
     <h3 class="section_title">${escape(project.name)}</h3>
     ${renderCredit(project.id)}
     <p class="description">${escape(project.description)}</p>
-    <image-scroller aria-label="End of Blackjack work samples">${images.map(image => `<a href="${escape(resolveSitePath(image.path, base))}">
-      <img src="/${escape(image.path.replace('assets/', 'assets/thumbs/'))}" title="${escape(image.alt)}" alt="${escape(image.alt)}" loading="lazy" decoding="async" />
-      <span class="gallery-fallback-caption">${escape(image.alt)}</span>
-    </a>`).join('')}</image-scroller>
+    ${renderGallery('End of Blackjack work samples', project.images, base)}
     <p>${link(project.links[0].href, project.links[0].label, base)}</p>
   </article>`;
 }
@@ -91,15 +104,15 @@ function skillGroups(groups: typeof skills): string {
 const selectedProjects: Project[] = [projects.antistatic, projects.blackjack, projects.basaltwater, projects.foodguide];
 
 export function renderProfile(base: string): string {
-  return `<header class="page-intro profile-heading">
+  return `<header class="page-intro page-panel profile-heading">
     <p class="eyebrow">Profile / Resume</p><h1>${profile.name}</h1>
     <p class="profile-role">${escape(profile.role)}</p><p class="profile-location">${escape(profile.location)}</p>
     <p>${escape(profile.summary)}</p><p class="profile-availability">${escape(profile.availability)}</p>
     <ul class="profile-contact">${profile.contacts.map(contact => `<li><span>${contact.label}</span> ${link(contact.href, contact.text, base)}</li>`).join('')}</ul>
     <div class="page-actions">${link(pages.portfolio.path, 'View my portfolio', base)} ${link('profile.md', 'Text / Markdown version', base)}</div>
     <p class="print-hint">Use your browser’s Print command to print this resume or save a PDF.</p>
+    <nav class="section-nav" aria-label="Profile sections"><a href="#experience">Experience</a><a href="#selected-projects">Selected projects</a><a href="#skills">Skills</a><a href="#interests">Interests &amp; services</a></nav>
   </header>
-  <nav class="section-nav" aria-label="Profile sections"><a href="#experience">Experience</a><a href="#selected-projects">Selected projects</a><a href="#skills">Skills</a><a href="#interests">Interests &amp; services</a></nav>
   <article class="resume-section" id="experience"><h2>Professional experience</h2>
     ${experience.map(job => `<section class="experience-entry" id="${job.id}">
       <div class="experience-entry__heading"><h3>${escape(job.title)}</h3><p>${escape(job.period)}</p></div>
@@ -123,7 +136,7 @@ export function renderProfile(base: string): string {
     <h3>Freelance services</h3><ul>${services.map(service => `<li>${escape(service)}</li>`).join('')}</ul>
     <p>${link('mailto:loren@bluehexagons.com', 'Get in touch about a role or project', base)}</p>
   </article>
-  <section class="profile-elsewhere" aria-labelledby="elsewhere-heading"><h2 id="elsewhere-heading">Elsewhere</h2>
+  <section class="profile-elsewhere collection-header page-panel" aria-labelledby="elsewhere-heading"><h2 class="collection-heading" id="elsewhere-heading">Elsewhere</h2>
     <ul>${socialLinks.map(social => `<li>${link(social.href, `${social.label} — ${social.text}`, base)}</li>`).join('')}</ul>
   </section>`;
 }

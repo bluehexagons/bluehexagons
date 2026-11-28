@@ -120,14 +120,14 @@ test('portfolio content retains career details, guide anchors, and usable galler
   const portfolio = readOutput('portfolio.html');
   assert.match(portfolio, /Senior UI Engineer @ Zazzle.com/);
   assert.match(portfolio, /Application Developer @ Dexter Solutions/);
-  for (const id of ['antistatic', 'end-of-blackjack', 'basaltwater', 'foodguide', 'website', 'zazzle', 'dexter', 'air-dash-online', 'work-samples']) {
+  for (const id of ['antistatic', 'end-of-blackjack', 'vector-pose', 'basaltwater', 'foodguide', 'website', 'zazzle', 'dexter', 'air-dash-online', 'work-samples']) {
     assert.ok(portfolio.includes(`id="${id}"`), id);
   }
   const game = readOutput('antistatic.html');
   for (const id of ['refresh', 'guide', 'energy', 'familiar', 'differences', 'shields-and-energy', 'controllers', 'control-rebinding']) {
     assert.ok(game.includes(`id="${id}"`), id);
   }
-  for (const html of [portfolio, game]) {
+  for (const html of [portfolio, game, readOutput('index.html')]) {
     const fallbackImages = [...html.matchAll(/<image-scroller\b[^>]*>([\s\S]*?)<\/image-scroller>/g)];
     assert.ok(fallbackImages.length > 0);
     for (const [, gallery] of fallbackImages) {
@@ -153,7 +153,7 @@ test('home focuses on playable projects and links to separate career pages', () 
     assert.ok(home.includes(escapeHtml(project.description)), project.name);
     assert.ok(home.includes(escapeHtml(project.credit.label)), project.name);
   }
-  assert.doesNotMatch(home, /Senior UI Engineer|Application Developer|<image-scroller|<script[^>]+type="module"/);
+  assert.doesNotMatch(home, /Senior UI Engineer|Application Developer/);
   assert.ok(home.indexOf('id="games"') < home.indexOf('id="tools"'));
   assert.ok(home.includes(`href="${base}portfolio.html"`));
   assert.ok(home.includes(`href="${base}profile.html"`));

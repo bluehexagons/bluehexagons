@@ -3,7 +3,7 @@
 @import './layout.css';
 @import './links.css';
 @import './footer.css';
-@import './elements/PageHeader.css';
+@import './navigation.css';
 @import './page.css';
 
 .content_area__background {

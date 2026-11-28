@@ -29,6 +29,14 @@
   margin: 0 0 24px;
 }
 
+:host([compact]) .gallery {
+  margin: 0;
+}
+
+:host([compact]) .gallery__heading {
+  display: none;
+}
+
 .gallery__heading,
 .viewer__heading {
   display: flex;
@@ -398,6 +406,11 @@
   max-height: 60svh;
   overflow: hidden;
   background: #080b10;
+}
+
+:host([compact]) .gallery__media {
+  height: auto;
+  aspect-ratio: 16 / 9;
 }
 
 .gallery__image,

@@ -7,6 +7,9 @@ test.describe('without JavaScript', () => {
     await page.goto('./');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Games & projects');
     await expect(page.getByRole('link', { name: 'Music by kikiala' })).toHaveAttribute('href', 'https://kikiala.bandcamp.com/');
+    const homeImage = page.locator('image-scroller[aria-label="Antistatic gallery"] a').first();
+    await expect(homeImage).toBeVisible();
+    expect((await page.request.get((await homeImage.getAttribute('href'))!)).ok()).toBe(true);
     await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Portfolio', exact: true }).click();
     const gallery = page.locator('image-scroller').first();
     const original = gallery.locator('a').first();
@@ -18,6 +21,18 @@ test.describe('without JavaScript', () => {
     await expect(page.getByRole('heading', { name: 'Professional experience' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
+});
+
+test('home galleries browse images and open the original in the viewer', async ({ page }) => {
+  await page.goto('./');
+  const gallery = page.getByRole('region', { name: 'Antistatic gallery' });
+  await gallery.getByRole('button', { name: 'Next image', exact: true }).click();
+  const stage = gallery.getByRole('link', { name: /^Enlarge image 2:/ });
+  await stage.click();
+  const dialog = page.getByRole('dialog', { name: 'Antistatic gallery — enlarged view' });
+  await expect(dialog.getByRole('link', { name: 'Open original image (opens in a new tab)' })).toHaveAttribute('href', /\/assets\/antistatic\/boxart\.png$/);
+  await dialog.getByRole('button', { name: 'Close enlarged view' }).click();
+  await expect(stage).toBeFocused();
 });
 
 test('gallery keyboard navigation and modal focus work together', async ({ page }) => {
@@ -48,7 +63,7 @@ test('gallery keyboard navigation and modal focus work together', async ({ page 
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
   await expect(gallery.getByRole('link', { name: 'Enlarge image 2: Carbon', exact: true })).toBeFocused();
-  expect(await page.evaluate(() => document.body.style.overflow)).toBe('');
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('');
 });
 
 test('video playback loads only on activation and stops when changing images', async ({ page }) => {

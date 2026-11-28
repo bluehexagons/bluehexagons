@@ -3,7 +3,7 @@ import type { Plugin } from 'vite';
 import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin, type Page } from '../src/site.ts';
 import { artworkCredit, copyrightNotice } from '../src/content/footer.ts';
 import { escapeHtml } from './html.ts';
-import { renderBlackjackDetail, renderCredit, renderPerson, renderProfile, renderProfileMarkdown, renderProjectRepositories, renderProjects } from './content.ts';
+import { renderBlackjackDetail, renderCredit, renderPerson, renderProfile, renderProfileMarkdown, renderProjectRepositories, renderProjects, renderRepositoryLinks } from './content.ts';
 
 export function renderHead(page: Page): string {
   // Vite rewrites asset URLs in head links; give it a source-root URL so the
@@ -30,19 +30,18 @@ function renderLayoutStart(page: Page, base: string): string {
   const links = navigationLinks(base, resolveSitePath(page.path, base))
     .map(link => `<a href="${escapeHtml(link.href)}"${link.current ? ' aria-current="page"' : ''}>${escapeHtml(link.label)}</a>`)
     .join('\n');
+  const header = `<header class="site-nav page-panel"><nav aria-label="Primary navigation">${links}</nav></header>`;
   if (page.layout === 'portfolio') {
     return `<a class="skip-link" href="#main-content">Skip to main content</a>
       <div class="content_area">
         <div class="content_area__background" aria-hidden="true"></div>
         <div class="content_wrapper">
-          <header class="navbar"><nav class="nav" aria-label="Primary navigation">${links}</nav></header>
+          ${header}
           <main id="main-content" class="content_main" tabindex="-1">`;
   }
   return `<a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="case-study-shell">
-      <header class="case-study-header">
-        <nav aria-label="Primary navigation">${links}</nav>
-      </header>
+      ${header}
       <main id="main-content" tabindex="-1">`;
 }
 
@@ -100,8 +99,9 @@ export function siteHtmlPlugin(sourceRoot: string, registeredPages: readonly Pag
           }
         }
         const result = html.replace('<!-- site:head -->', () => renderHead(page))
+          .replace('<!-- site:repository-links -->', () => renderRepositoryLinks(base))
           .replace('<!-- site:project-repositories -->', () => renderProjectRepositories(base))
-          .replace(/<!-- site:projects:(games|tools|collaborative|past) -->/g, (_, group: string) => renderProjects(group, base))
+          .replace(/<!-- site:projects:([a-z-]+) -->/g, (_, group: string) => renderProjects(group, base))
           .replace(/<!-- site:credit:([a-z-]+) -->/g, (_, id: string) => renderCredit(id))
           .replace('<!-- site:profile -->', () => renderProfile(base))
           .replace('<!-- site:person -->', renderPerson)

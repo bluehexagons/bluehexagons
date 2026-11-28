@@ -1,10 +1,6 @@
 @import './case-study.css';
 @import './page.css';
 
-.profile-heading {
-  padding-top: 32px;
-}
-
 .profile-heading > .profile-role {
   font-size: 1.25rem;
   color: #d7eff1;
@@ -163,22 +159,13 @@
   margin-top: 24px;
 }
 
-.profile-elsewhere {
-  padding: 16px 0 32px;
-}
-
-.profile-elsewhere h2 {
-  margin: 0;
-  font-size: 1.25rem;
-}
-
 .profile-elsewhere ul {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 26px;
   list-style: none;
   padding: 0;
-  margin-top: 20px;
+  margin: 12px 0 0;
   font-size: 0.85rem;
 }
 
@@ -203,7 +190,7 @@
     width: 100%;
   }
 
-  .case-study-header,
+  .site-nav,
   .case-study-footer,
   .skip-link,
   .section-nav,
@@ -216,7 +203,6 @@
 
   .page-intro {
     padding: 0 0 12pt;
-    max-width: none;
   }
 
   .page-intro h1 {
@@ -226,6 +212,10 @@
 
   .resume-section {
     padding: 12pt 0;
+  }
+
+  .page-intro,
+  .resume-section {
     margin: 0;
     border: 0;
     border-radius: 0;
@@ -253,6 +243,7 @@
   }
 
   .page-intro > p:not(.eyebrow) {
+    max-width: none;
     margin-top: 6pt;
     font-size: 10pt;
     line-height: 1.4;

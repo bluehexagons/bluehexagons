@@ -134,17 +134,22 @@ article {
   min-width: 0;
   margin-bottom: 20px;
   padding: 20px;
+}
+
+:where(article, .page-panel) {
   backdrop-filter: blur(20px);
   border: 2px solid #252a33;
   border-radius: 6.6px;
   background: rgba(6, 7, 8, 0.65);
   box-shadow: 0 20px 30px rgba(6, 7, 8, 0.65);
-
 }
 
 @media (max-width: 1100px) {
   article {
     padding: 10px;
+  }
+
+  :where(article, .page-panel) {
     box-shadow: 0 16px 20px rgba(6, 7, 8, 0.45);
   }
 }
@@ -153,6 +158,9 @@ article {
   article {
     margin: 10px 0;
     padding: 16px;
+  }
+
+  :where(article, .page-panel) {
     box-shadow: 0 6px 10px rgba(6, 7, 8, 0.45);
   }
 }

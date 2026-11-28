@@ -11,15 +11,6 @@
   color: var(--highlight);
 }
 
-.case-study-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px 24px;
-  padding: 24px 0;
-}
-
 .case-study {
   padding: clamp(18px, 4vw, 46px);
 }

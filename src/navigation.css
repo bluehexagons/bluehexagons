@@ -1,5 +1,5 @@
 .nav,
-.case-study-header nav {
+.site-nav nav {
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
@@ -8,7 +8,7 @@
 }
 
 .nav > a,
-.case-study-header nav > a {
+.site-nav nav > a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -19,9 +19,39 @@
   text-align: center;
 }
 
+.site-nav {
+  margin: 12px 0 16px;
+  padding: 6px 10px;
+}
+
+.site-nav nav {
+  justify-content: center;
+  gap: 4px;
+}
+
+.site-nav nav > a {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #c7d8de;
+  font-size: 1rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.site-nav nav > a:hover {
+  color: #fff;
+  background: #192e38;
+}
+
+.site-nav nav > a[aria-current='page'] {
+  color: #bceaf0;
+  background: #17313c;
+  border-color: #365c66;
+}
+
 @media (max-width: 600px) {
   .nav,
-  .case-study-header nav {
+  .site-nav nav {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.75rem), 1fr));
     width: 100%;
@@ -29,8 +59,13 @@
   }
 
   .nav > a,
-  .case-study-header nav > a {
+  .site-nav nav > a {
     padding-inline: 4px;
     font-size: 1rem;
+  }
+
+  .site-nav nav {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 4px;
   }
 }

@@ -18,8 +18,8 @@ web applications, creative tools, and infrastructure.
 
 - [Don’t Starve Food Guide](https://github.com/bluehexagons/foodguide) — An unofficial crock pot simulator and food reference for the Don’t Starve games. Created and maintained by me, with community contributions.
   [Open the guide](https://foodguide.bluehexagons.com) · [Desktop edition](https://github.com/bluehexagons/foodguide-app)
-- [vector-pose](https://github.com/bluehexagons/vector-pose) — A vector-based skeletal rigging and posing editor for desktop and browser.
-  [Open in browser](https://bluehexagons.github.io/vector-pose/)
+- [Vector Pose](https://github.com/bluehexagons/vector-pose) — A vector-based skeletal rigging and posing editor for desktop and browser.
+  [Open in browser](https://bluehexagons.github.io/vector-pose/) · [Windows downloads](https://github.com/bluehexagons/vector-pose/releases)
 - [Basaltwater](https://github.com/bluehexagons/basaltwater) — A toolkit for Linux setup, web deployments, diagnostics, and development environments.
   [Case study](https://bluehexagons.com/basaltwater.html)
 
@@ -80,12 +80,10 @@ web applications, creative tools, and infrastructure.
 
 ### Antistatic repositories
 
-- [Antistatic Releases](https://github.com/bluehexagons/antistatic-releases) — Packaged builds of the game.
 - [Antistatic Animator](https://github.com/bluehexagons/antistatic-animator) — A browser editor for Antistatic character animations.
   [Open in browser](https://bluehexagons.github.io/antistatic-animator/)
 - [Antistatic Lobby Server](https://github.com/bluehexagons/antistatic-server) — The Go server for Antistatic’s online lobbies.
 - [Antistatic Translations](https://github.com/bluehexagons/antistatic-translations) — Language files for the game, with community translations.
-- [Antistatic Loader](https://github.com/bluehexagons/antistatic-loader) — An archived launcher that starts Antistatic without opening console windows.
 - [Capacitor](https://github.com/bluehexagons/capacitor) — Frame-indexed input synchronization for lockstep and rollback simulations.
 - [Easing](https://github.com/bluehexagons/easing) — Easing functions for JavaScript and TypeScript.
 - [Trace](https://github.com/bluehexagons/trace) — A functional scripting language written in TypeScript for Antistatic.

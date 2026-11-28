@@ -1,37 +1,27 @@
 @import './portfolio.css';
 
-.project-entry {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 1rem 1.5rem;
+.project-entry:has(.project-gallery) {
+  align-items: center;
 }
 
-.project-entry__body {
-  flex: 1 1 22rem;
+.project-gallery {
+  flex: 1 1 26rem;
   min-width: 0;
+  max-width: 32rem;
+  margin-inline: auto;
 }
 
-.project-summary {
-  max-width: 66ch;
-  margin: 12px 0 0;
+.project-gallery image-scroller:not(:defined) {
+  grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr));
+  gap: 10px;
+  margin: 0;
 }
 
-.project-entry .page-actions {
-  margin-top: 8px;
-}
-
-.project-image {
-  flex: 0 1 22rem;
-  min-width: 0;
-}
-
-.project-image img {
+.project-gallery image-scroller:not(:defined) img {
   width: 100%;
-  height: auto;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 4px;
+  object-fit: contain;
+  background: #080b10;
 }
 
 .repository-list {

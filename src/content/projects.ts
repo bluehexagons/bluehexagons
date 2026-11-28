@@ -1,11 +1,12 @@
 export type Credit = { label: string; detail: string; contributors?: { label: string; href: string }[] };
+export type ProjectImage = { path: string; alt: string };
 export type Project = {
   id: string;
   name: string;
   category: string;
   description: string;
   credit: Credit;
-  image?: { path: string; alt: string };
+  images?: [ProjectImage, ...ProjectImage[]];
   links: { href: string; label: string }[];
 };
 
@@ -16,7 +17,10 @@ export const projects = {
     id: 'antistatic', name: 'Antistatic', category: 'Game · C and TypeScript',
     description: 'A competitive platform fighter built on a custom C and TypeScript engine.',
     credit: { label: 'Solo project', detail: 'Game design, programming, custom engine, 3D art, animation, music, and sound by Loren Crain.' },
-    image: { path: 'assets/antistatic/Screenshot 2023-11-16 135339.png', alt: 'Antistatic gameplay with fighters on a floating platform.' },
+    images: [
+      { path: 'assets/antistatic/Screenshot 2023-11-16 135339.png', alt: 'Two fighters on a floating platform.' },
+      { path: 'assets/antistatic/boxart.png', alt: 'Antistatic cover art with the game logo over an arena.' },
+    ],
     links: [
       { href: 'antistatic.html', label: 'Game page' },
       { href: 'https://store.steampowered.com/app/944500/Antistatic', label: 'Steam' },
@@ -28,7 +32,10 @@ export const projects = {
     id: 'end-of-blackjack', name: 'End of Blackjack', category: 'Game · Godot',
     description: 'A first-person blackjack game set in a post-apocalyptic world, built in Godot.',
     credit: { label: 'Solo development · Guest music', detail: 'Game design and development by Loren Crain.', contributors: [{ label: 'Music by kikiala', href: 'https://kikiala.bandcamp.com/' }] },
-    image: { path: 'assets/bluehexagons/end_of_blackjack.jpg', alt: 'A blackjack table with illuminated cards and a mechanical control panel in End of Blackjack.' },
+    images: [
+      { path: 'assets/bluehexagons/end_of_blackjack.jpg', alt: 'A blackjack table with illuminated cards and a mechanical control panel.' },
+      { path: 'assets/bluehexagons/early_prototype_card_game.png', alt: 'An early prototype of End of Blackjack.' },
+    ],
     links: [
       { href: 'https://store.steampowered.com/app/3884650/End_of_Blackjack/', label: 'Steam' },
       { href: 'portfolio.html#end-of-blackjack', label: 'Work samples' },
@@ -38,7 +45,11 @@ export const projects = {
     id: 'foodguide', name: "Don’t Starve Food Guide", category: 'Game companion · JavaScript',
     description: 'An unofficial crock pot simulator and food reference for the Don’t Starve games.',
     credit: { label: 'Primarily solo · Community contributions', detail: 'Created, maintained, and almost entirely developed by Loren Crain, with community contributions. An unofficial companion to Klei Entertainment’s Don’t Starve games.' },
-    image: { path: 'assets/foodguide/Screenshot 2023-11-16 141703.png', alt: 'Ingredients and recipes in the Don’t Starve Food Guide.' },
+    images: [
+      { path: 'assets/foodguide/Screenshot 2023-11-16 141703.png', alt: 'Ingredients and recipes in the Don’t Starve Food Guide.' },
+      { path: 'assets/foodguide/Screenshot 2023-11-16 141445.png', alt: 'The Discovery tab with ingredient and recipe filters.' },
+      { path: 'assets/foodguide/Screenshot 2023-11-16 141519.png', alt: 'The statistics analyzer in the Discovery tab.' },
+    ],
     links: [
       { href: 'https://foodguide.bluehexagons.com', label: 'Open the guide' },
       { href: 'https://github.com/bluehexagons/foodguide', label: 'Source' },
@@ -46,12 +57,13 @@ export const projects = {
     ],
   },
   vectorPose: {
-    id: 'vector-pose', name: 'vector-pose', category: 'Creative tool · Electron and browser',
+    id: 'vector-pose', name: 'Vector Pose', category: 'Creative tool · Electron and browser',
     description: 'A vector-based skeletal rigging and posing editor for desktop and browser.',
     credit: { label: 'Solo project', detail: 'Vector posing tool developed by Loren Crain for game and animation work.' },
-    image: { path: 'assets/bluehexagons/vector_pose_alpha.png', alt: 'A vector character and posing controls in vector-pose.' },
+    images: [{ path: 'assets/bluehexagons/vector_pose_alpha.png', alt: 'A vector character and posing controls in Vector Pose.' }],
     links: [
       { href: 'https://bluehexagons.github.io/vector-pose/', label: 'Open in browser' },
+      { href: 'https://github.com/bluehexagons/vector-pose/releases', label: 'Windows downloads' },
       { href: 'https://github.com/bluehexagons/vector-pose', label: 'Source' },
     ],
   },
@@ -68,7 +80,7 @@ export const projects = {
     id: 'clicker', name: 'Minimal Clicker', category: 'Web experiment · Ruby on Rails',
     description: 'An archived Ruby on Rails clicker with user accounts, superseded by Go Click.',
     credit: { label: 'Solo project', detail: 'Web application developed by Loren Crain as a Ruby on Rails learning project.' },
-    image: { path: 'assets/bluehexagons/minimal_clicker.png', alt: 'The Minimal Clicker web application.' },
+    images: [{ path: 'assets/bluehexagons/minimal_clicker.png', alt: 'The Minimal Clicker web application.' }],
     links: [
       { href: 'https://github.com/bluehexagons/rails_test', label: 'Source' },
       { href: goClickUrl, label: 'Play Go Click' },
@@ -78,7 +90,10 @@ export const projects = {
     id: 'air-dash-online', name: 'Air Dash Online', category: 'Collaborative prototype · 2013',
     description: 'A platform fighter prototype by JV5 Games, shown at Evo 2013.',
     credit: { label: 'Team project · Sole programmer', detail: 'Loren Crain: all programming, including custom Unity physics, collision, controller support, and animation systems, with input on game mechanics and design. Other JV5 Games team members handled art and design.' },
-    image: { path: 'assets/ado/1157428_391081464351375_1074064025_n.png', alt: 'Tesla attacking Chai in the Air Dash Online prototype.' },
+    images: [
+      { path: 'assets/ado/1157428_391081464351375_1074064025_n.png', alt: 'Tesla attacking Chai in the Air Dash Online prototype.' },
+      { path: 'assets/ado/1093871_374154056044116_1718466907_o.png', alt: 'A development screenshot taken after the Evo demo.' },
+    ],
     links: [{ href: 'portfolio.html#air-dash-online', label: 'Work samples' }],
   },
 } satisfies Record<string, Project>;
@@ -234,10 +249,6 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
     id: 'antistatic-repositories', title: 'Antistatic repositories',
     projects: [
       {
-        name: 'Antistatic Releases', repository: 'antistatic-releases',
-        description: 'Packaged builds of the game.',
-      },
-      {
         name: 'Antistatic Animator', repository: 'antistatic-animator',
         description: 'A browser editor for Antistatic character animations.',
         demo: 'https://bluehexagons.github.io/antistatic-animator/',
@@ -249,10 +260,6 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
       {
         name: 'Antistatic Translations', repository: 'antistatic-translations',
         description: 'Language files for the game, with community translations.',
-      },
-      {
-        name: 'Antistatic Loader', repository: 'antistatic-loader',
-        description: 'An archived launcher that starts Antistatic without opening console windows.',
       },
       {
         name: 'Capacitor', repository: 'capacitor',

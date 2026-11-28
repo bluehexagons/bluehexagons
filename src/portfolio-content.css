@@ -7,6 +7,40 @@
   text-shadow: var(--shadow) 1px 0 10px;
 }
 
+.project-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem 1.5rem;
+}
+
+.project-entry__body {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+.project-summary {
+  max-width: 66ch;
+  margin: 12px 0 0;
+}
+
+.project-entry .page-actions {
+  margin-top: 8px;
+}
+
+.project-image {
+  flex: 0 1 22rem;
+  min-width: 0;
+}
+
+.project-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
 .center {
   text-align: center;
 }
