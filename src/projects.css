@@ -59,6 +59,19 @@
   margin: 0;
 }
 
+.repository-screenshot {
+  display: block;
+  margin: 4px 0;
+}
+
+.repository-screenshot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
 .repository-list .page-actions {
   gap: 0 18px;
   margin-top: auto;

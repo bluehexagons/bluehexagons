@@ -22,15 +22,13 @@ web applications, creative tools, and infrastructure.
   [Open in browser](https://bluehexagons.github.io/vector-pose/)
 - [Basaltwater](https://github.com/bluehexagons/basaltwater) — A toolkit for Linux setup, web deployments, diagnostics, and development environments.
   [Case study](https://bluehexagons.com/basaltwater.html)
-- [Minimal Clicker](https://github.com/bluehexagons/rails_test) — A Ruby on Rails clicker with user accounts. The repository is archived.
-  [Play in browser](https://clicker.bluehexagons.com)
 
 ## Other public repositories
 
 ### Games and prototypes
 
 - [Go Click](https://github.com/bluehexagons/goclick) — A browser clicker with streaks, achievements, and an optional Go server for accounts and synced saves.
-  [Play in browser](https://bluehexagons.github.io/goclick/)
+  [Play in browser](https://clicker.bluehexagons.com/)
 - [Snake 3D](https://github.com/bluehexagons/snakeproject) — A Godot survival game about growing a snake while dodging falling rocks.
   [Play in browser](https://bluehexagons.github.io/snakeproject/)
 - [A Simple Snake Game](https://github.com/bluehexagons/snake2d) — A 2D Snake game in Godot with classic, pitfall, and obstacle modes.
@@ -106,6 +104,10 @@ web applications, creative tools, and infrastructure.
 ## Collaborative work
 
 - [Air Dash Online](https://bluehexagons.com/portfolio.html#air-dash-online) — A platform fighter prototype by JV5 Games, shown at Evo 2013. I was the sole programmer. Teammates handled art and design, with input from me on game mechanics and design.
+
+## Past projects
+
+- [Minimal Clicker](https://github.com/bluehexagons/rails_test) — An archived Ruby on Rails clicker with user accounts, superseded by [Go Click](https://clicker.bluehexagons.com/).
 
 ## Experience
 

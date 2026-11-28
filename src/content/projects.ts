@@ -9,6 +9,8 @@ export type Project = {
   links: { href: string; label: string }[];
 };
 
+const goClickUrl = 'https://clicker.bluehexagons.com/';
+
 export const projects = {
   antistatic: {
     id: 'antistatic', name: 'Antistatic', category: 'Game · C and TypeScript',
@@ -64,12 +66,12 @@ export const projects = {
   },
   clicker: {
     id: 'clicker', name: 'Minimal Clicker', category: 'Web experiment · Ruby on Rails',
-    description: 'A Ruby on Rails clicker with user accounts. The repository is archived.',
+    description: 'An archived Ruby on Rails clicker with user accounts, superseded by Go Click.',
     credit: { label: 'Solo project', detail: 'Web application developed by Loren Crain as a Ruby on Rails learning project.' },
     image: { path: 'assets/bluehexagons/minimal_clicker.png', alt: 'The Minimal Clicker web application.' },
     links: [
-      { href: 'https://clicker.bluehexagons.com', label: 'Play in browser' },
       { href: 'https://github.com/bluehexagons/rails_test', label: 'Source' },
+      { href: goClickUrl, label: 'Play Go Click' },
     ],
   },
   airDash: {
@@ -87,6 +89,7 @@ type RepositoryProject = {
   description: string;
   demo?: string;
   demoLabel?: string;
+  screenshot?: { path: string; alt: string; width: number; height: number };
 };
 
 export const repositoryGroups: { id: string; title: string; projects: RepositoryProject[] }[] = [
@@ -96,17 +99,20 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
       {
         name: 'Go Click', repository: 'goclick',
         description: 'A browser clicker with streaks, achievements, and an optional Go server for accounts and synced saves.',
-        demo: 'https://bluehexagons.github.io/goclick/', demoLabel: 'Play in browser',
+        demo: goClickUrl, demoLabel: 'Play in browser',
+        screenshot: { path: 'assets/project-screenshots/goclick.webp', alt: 'Go Click’s gold button, local click count, and streak indicators.', width: 960, height: 600 },
       },
       {
         name: 'Snake 3D', repository: 'snakeproject',
         description: 'A Godot survival game about growing a snake while dodging falling rocks.',
         demo: 'https://bluehexagons.github.io/snakeproject/', demoLabel: 'Play in browser',
+        screenshot: { path: 'assets/project-screenshots/snake3d.webp', alt: 'An overhead view of the Snake 3D arena with glowing food, falling rocks, and red boundary walls.', width: 960, height: 600 },
       },
       {
         name: 'A Simple Snake Game', repository: 'snake2d',
         description: 'A 2D Snake game in Godot with classic, pitfall, and obstacle modes.',
         demo: 'https://bluehexagons.github.io/snake2d/', demoLabel: 'Play in browser',
+        screenshot: { path: 'assets/bluehexagons/a_simple_snake_game.png', alt: 'A Simple Snake Game running in Godot.', width: 894, height: 704 },
       },
       {
         name: 'Three in a Row', repository: 'three-in-a-row',
@@ -132,6 +138,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'Nuzlike', repository: 'nuzlike',
         description: 'A Canvas 2D engine demo with a randomly generated map and layered sprites.',
         demo: 'https://bluehexagons.github.io/nuzlike/',
+        screenshot: { path: 'assets/project-screenshots/nuzlike.webp', alt: 'A player character and creatures in Nuzlike’s pixel-art forest.', width: 960, height: 600 },
       },
       {
         name: 'Survival Shooter 2011', repository: 'survivalshooter2011',
@@ -152,16 +159,19 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'LibreTabs', repository: 'libretabs',
         description: 'A guitar practice prototype with synchronized tablature, sheet music, and repeat controls.',
         demo: 'https://bluehexagons.github.io/libretabs/play/',
+        screenshot: { path: 'assets/project-screenshots/libretabs.webp', alt: 'LibreTabs showing Ode to Joy as sheet music above the matching guitar tablature.', width: 960, height: 600 },
       },
       {
         name: 'Easing Lab', repository: 'easing-sandbox',
         description: 'A browser tool for plotting and composing easing curves.',
         demo: 'https://bluehexagons.github.io/easing-sandbox/',
+        screenshot: { path: 'assets/project-screenshots/easing-lab.webp', alt: 'Easing Lab’s preset motion previews and the Cubic In Out curve graph.', width: 960, height: 600 },
       },
       {
         name: 'Generator', repository: 'generator',
         description: 'A deterministic plasma image generator in JavaScript.',
         demo: 'https://bluehexagons.github.io/generator/',
+        screenshot: { path: 'assets/project-screenshots/plasma-generator.webp', alt: 'A red, pink, and yellow gradient in the Plasma Generator with the controls and scene presets visible.', width: 960, height: 600 },
       },
       {
         name: 'Pixel Generator', repository: 'pixelgenerator',

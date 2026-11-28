@@ -37,8 +37,9 @@ function renderProject(project: Project, base: string, featured = false): string
 export function renderProjects(group: string, base: string): string {
   const groups: Record<string, Project[]> = {
     games: [projects.antistatic, projects.blackjack],
-    tools: [projects.foodguide, projects.vectorPose, projects.basaltwater, projects.clicker],
+    tools: [projects.foodguide, projects.vectorPose, projects.basaltwater],
     collaborative: [projects.airDash],
+    past: [projects.clicker],
   };
   if (!groups[group]) throw new Error(`Unknown project group: ${group}`);
   return groups[group].map(project => renderProject(project, base, group === 'games')).join('\n');
@@ -53,6 +54,9 @@ export function renderProjectRepositories(base: string): string {
     <ul class="repository-list" role="list">${group.projects.map(project => `<li>
       <h4>${escape(project.name)}</h4>
       <p>${escape(project.description)}</p>
+      ${project.screenshot ? `<a class="repository-screenshot" href="${escape(resolveSitePath(project.screenshot.path, base))}" aria-label="${escape(`View larger screenshot: ${project.name}`)}">
+        <img src="/${escape(project.screenshot.path)}" alt="${escape(project.screenshot.alt)}" width="${project.screenshot.width}" height="${project.screenshot.height}" loading="lazy" decoding="async" />
+      </a>` : ''}
       <div class="page-actions">
         ${link(`https://github.com/bluehexagons/${project.repository}`, 'GitHub', base, project.name)}
         ${project.demo ? link(project.demo, project.demoLabel || 'Open in browser', base, project.name) : ''}

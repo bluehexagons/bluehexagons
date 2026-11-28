@@ -101,7 +101,7 @@ export function siteHtmlPlugin(sourceRoot: string, registeredPages: readonly Pag
         }
         const result = html.replace('<!-- site:head -->', () => renderHead(page))
           .replace('<!-- site:project-repositories -->', () => renderProjectRepositories(base))
-          .replace(/<!-- site:projects:(games|tools|collaborative) -->/g, (_, group: string) => renderProjects(group, base))
+          .replace(/<!-- site:projects:(games|tools|collaborative|past) -->/g, (_, group: string) => renderProjects(group, base))
           .replace(/<!-- site:credit:([a-z-]+) -->/g, (_, id: string) => renderCredit(id))
           .replace('<!-- site:profile -->', () => renderProfile(base))
           .replace('<!-- site:person -->', renderPerson)

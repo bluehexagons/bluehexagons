@@ -105,6 +105,11 @@ test('homepage and profile README include the same repository catalogue and demo
         assert.ok(html.includes(`href="${project.demo}"`), project.name);
         assert.ok(readme.includes(`](${project.demo})`), project.name);
       }
+      if (project.screenshot) {
+        const path = resolveSitePath(project.screenshot.path, base);
+        assert.ok(html.includes(`src="${path}" alt="${escapeHtml(project.screenshot.alt)}"`), project.name);
+        assert.ok(html.includes(`href="${path}" aria-label="View larger screenshot: ${escapeHtml(project.name)}"`), project.name);
+      }
     }
   }
   assert.match(html, /id="basaltwater"/);
