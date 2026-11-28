@@ -60,7 +60,7 @@ export const projects = {
     id: 'vector-pose', name: 'Vector Pose', category: 'Creative tool · Electron and browser',
     description: 'A vector-based skeletal rigging and posing editor for desktop and browser.',
     credit: { label: 'Solo project', detail: 'Vector posing tool developed by Loren Crain for game and animation work.' },
-    images: [{ path: 'assets/bluehexagons/vector_pose_alpha.png', alt: 'A vector character and posing controls in Vector Pose.' }],
+    images: [{ path: 'assets/project-screenshots/vector-pose.webp', alt: 'Vector Pose showing the Robot puppet example, its rig controls, and node list.' }],
     links: [
       { href: 'https://bluehexagons.github.io/vector-pose/', label: 'Open in browser' },
       { href: 'https://github.com/bluehexagons/vector-pose/releases', label: 'Windows downloads' },
@@ -99,9 +99,11 @@ export const projects = {
 } satisfies Record<string, Project>;
 
 type RepositoryProject = {
+  id?: string;
   name: string;
   repository: string;
   description: string;
+  links?: Project['links'];
   demo?: string;
   demoLabel?: string;
   screenshot?: { path: string; alt: string; width: number; height: number };
@@ -148,6 +150,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'Hex Strategy', repository: 'hexstrategy',
         description: 'A Canvas 2D simulation of energy diffusion, autonomous particles, and evolving forms.',
         demo: 'https://bluehexagons.github.io/hexstrategy/',
+        screenshot: { path: 'assets/project-screenshots/hexstrategy.webp', alt: 'Hex Strategy’s simulation grid with colored cells, a minimap, and a control panel.', width: 960, height: 600 },
       },
       {
         name: 'Nuzlike', repository: 'nuzlike',
@@ -170,6 +173,12 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
   {
     id: 'creative-tools', title: 'Creative tools',
     projects: [
+      {
+        id: projects.vectorPose.id, name: projects.vectorPose.name, repository: 'vector-pose',
+        description: projects.vectorPose.description,
+        links: projects.vectorPose.links,
+        screenshot: { ...projects.vectorPose.images[0], width: 960, height: 600 },
+      },
       {
         name: 'LibreTabs', repository: 'libretabs',
         description: 'A guitar practice prototype with synchronized tablature, sheet music, and repeat controls.',
@@ -221,6 +230,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'Pokémon Training Planner', repository: 'effort_values',
         description: 'A Pokémon battle-yield search and training tracker for Generations I–IX.',
         demo: 'https://bluehexagons.github.io/effort_values/',
+        screenshot: { path: 'assets/project-screenshots/training-planner.webp', alt: 'The Training Planner showing Pikachu’s Speed yield in the Generation IV search results.', width: 960, height: 600 },
       },
       {
         name: 'Python Tournament Database', repository: 'python_tdb',
@@ -235,6 +245,11 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
   {
     id: 'infrastructure', title: 'Infrastructure',
     projects: [
+      {
+        id: projects.basaltwater.id, name: projects.basaltwater.name, repository: 'basaltwater',
+        description: projects.basaltwater.description,
+        links: projects.basaltwater.links,
+      },
       {
         name: 'Basaltwater Guacamole', repository: 'basaltwater-guacamole',
         description: 'Apache Guacamole RDP and SSH runtime builds for Basaltwater on Debian.',

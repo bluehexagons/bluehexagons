@@ -1,9 +1,5 @@
 @import './portfolio.css';
 
-.project-entry:has(.project-gallery) {
-  align-items: center;
-}
-
 .project-gallery {
   flex: 1 1 26rem;
   min-width: 0;
@@ -47,6 +43,10 @@
 
 .repository-list p {
   margin: 0;
+}
+
+.repository-list .contribution {
+  margin-block: 4px;
 }
 
 .repository-screenshot {

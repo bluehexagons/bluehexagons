@@ -96,19 +96,22 @@ test('homepage and profile README include the same repository catalogue and demo
   for (const group of repositoryGroups) {
     assert.ok(html.includes(`href="#${group.id}"`), group.title);
     assert.ok(readme.includes(`### ${group.title}`), group.title);
+    const listing = html.match(new RegExp(`<article aria-labelledby="${group.id}">([\\s\\S]*?)</article>`))?.[1];
+    assert.ok(listing, group.title);
     for (const project of group.projects) {
       const url = `https://github.com/bluehexagons/${project.repository}`;
-      assert.ok(html.includes(`href="${url}"`), project.name);
-      assert.ok(html.includes(escapeHtml(project.description)), project.name);
+      assert.ok(listing.includes(`href="${url}"`), project.name);
+      assert.ok(listing.includes(escapeHtml(project.description)), project.name);
       assert.ok(readme.includes(`[${project.name}](${url}) — ${project.description}`), project.name);
+      if (project.id) assert.ok(listing.includes(`id="${project.id}"`), project.name);
       if (project.demo) {
-        assert.ok(html.includes(`href="${project.demo}"`), project.name);
+        assert.ok(listing.includes(`href="${project.demo}"`), project.name);
         assert.ok(readme.includes(`](${project.demo})`), project.name);
       }
       if (project.screenshot) {
         const path = resolveSitePath(project.screenshot.path, base);
-        assert.ok(html.includes(`src="${path}" alt="${escapeHtml(project.screenshot.alt)}"`), project.name);
-        assert.ok(html.includes(`href="${path}" aria-label="View larger screenshot: ${escapeHtml(project.name)}"`), project.name);
+        assert.ok(listing.includes(`src="${path}" alt="${escapeHtml(project.screenshot.alt)}"`), project.name);
+        assert.ok(listing.includes(`href="${path}" aria-label="View larger screenshot: ${escapeHtml(project.name)}"`), project.name);
       }
     }
   }

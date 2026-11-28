@@ -18,10 +18,6 @@ web applications, creative tools, and infrastructure.
 
 - [Don’t Starve Food Guide](https://github.com/bluehexagons/foodguide) — An unofficial crock pot simulator and food reference for the Don’t Starve games. Created and maintained by me, with community contributions.
   [Open the guide](https://foodguide.bluehexagons.com) · [Desktop edition](https://github.com/bluehexagons/foodguide-app)
-- [Vector Pose](https://github.com/bluehexagons/vector-pose) — A vector-based skeletal rigging and posing editor for desktop and browser.
-  [Open in browser](https://bluehexagons.github.io/vector-pose/) · [Windows downloads](https://github.com/bluehexagons/vector-pose/releases)
-- [Basaltwater](https://github.com/bluehexagons/basaltwater) — A toolkit for Linux setup, web deployments, diagnostics, and development environments.
-  [Case study](https://bluehexagons.com/basaltwater.html)
 
 ## Other public repositories
 
@@ -50,6 +46,8 @@ web applications, creative tools, and infrastructure.
 
 ### Creative tools
 
+- [Vector Pose](https://github.com/bluehexagons/vector-pose) — A vector-based skeletal rigging and posing editor for desktop and browser.
+  [Open in browser](https://bluehexagons.github.io/vector-pose/) · [Windows downloads](https://github.com/bluehexagons/vector-pose/releases)
 - [LibreTabs](https://github.com/bluehexagons/libretabs) — A guitar practice prototype with synchronized tablature, sheet music, and repeat controls.
   [Open in browser](https://bluehexagons.github.io/libretabs/play/)
 - [Easing Lab](https://github.com/bluehexagons/easing-sandbox) — A browser tool for plotting and composing easing curves.
@@ -75,6 +73,8 @@ web applications, creative tools, and infrastructure.
 
 ### Infrastructure
 
+- [Basaltwater](https://github.com/bluehexagons/basaltwater) — A toolkit for Linux setup, web deployments, diagnostics, and development environments.
+  [Case study](https://bluehexagons.com/basaltwater.html)
 - [Basaltwater Guacamole](https://github.com/bluehexagons/basaltwater-guacamole) — Apache Guacamole RDP and SSH runtime builds for Basaltwater on Debian.
 - [Gomoose](https://github.com/bluehexagons/gomoose) — A Go web server for serving local files over HTTP and HTTPS.
 

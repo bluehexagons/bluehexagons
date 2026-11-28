@@ -55,7 +55,7 @@ function renderProject(project: Project, base: string, featured = false): string
 export function renderProjects(group: string, base: string): string {
   const groups: Record<string, Project[]> = {
     games: [projects.antistatic, projects.blackjack],
-    tools: [projects.foodguide, projects.vectorPose, projects.basaltwater],
+    tools: [projects.foodguide],
     'vector-pose': [projects.vectorPose],
     collaborative: [projects.airDash],
     past: [projects.clicker],
@@ -71,17 +71,21 @@ export function renderRepositoryLinks(base: string): string {
 export function renderProjectRepositories(base: string): string {
   return repositoryGroups.map(group => `<article aria-labelledby="${group.id}">
     <h3 id="${group.id}" class="section_title">${escape(group.title)}</h3>
-    <ul class="repository-list" role="list">${group.projects.map(project => `<li>
+    <ul class="repository-list" role="list">${group.projects.map(project => {
+    const links = project.links ?? [
+      { href: `https://github.com/bluehexagons/${project.repository}`, label: 'GitHub' },
+      ...(project.demo ? [{ href: project.demo, label: project.demoLabel || 'Open in browser' }] : []),
+    ];
+    return `<li${project.id ? ` id="${escape(project.id)}"` : ''}>
       <h4>${escape(project.name)}</h4>
       <p>${escape(project.description)}</p>
+      ${project.id ? renderCredit(project.id, true) : ''}
       ${project.screenshot ? `<a class="repository-screenshot" href="${escape(resolveSitePath(project.screenshot.path, base))}" aria-label="${escape(`View larger screenshot: ${project.name}`)}">
         <img src="/${escape(project.screenshot.path)}" alt="${escape(project.screenshot.alt)}" width="${project.screenshot.width}" height="${project.screenshot.height}" loading="lazy" decoding="async" />
       </a>` : ''}
-      <div class="page-actions">
-        ${link(`https://github.com/bluehexagons/${project.repository}`, 'GitHub', base, project.name)}
-        ${project.demo ? link(project.demo, project.demoLabel || 'Open in browser', base, project.name) : ''}
-      </div>
-    </li>`).join('\n')}</ul>
+      <div class="page-actions">${links.map(item => link(item.href, item.label, base, project.name)).join(' ')}</div>
+    </li>`;
+  }).join('\n')}</ul>
   </article>`).join('\n');
 }
 
@@ -136,7 +140,7 @@ export function renderProfile(base: string): string {
     <h3>Freelance services</h3><ul>${services.map(service => `<li>${escape(service)}</li>`).join('')}</ul>
     <p>${link('mailto:loren@bluehexagons.com', 'Get in touch about a role or project', base)}</p>
   </article>
-  <section class="profile-elsewhere collection-header page-panel" aria-labelledby="elsewhere-heading"><h2 class="collection-heading" id="elsewhere-heading">Elsewhere</h2>
+  <section class="profile-elsewhere collection-header" aria-labelledby="elsewhere-heading"><h2 class="collection-heading" id="elsewhere-heading">Elsewhere</h2>
     <ul>${socialLinks.map(social => `<li>${link(social.href, `${social.label} — ${social.text}`, base)}</li>`).join('')}</ul>
   </section>`;
 }
