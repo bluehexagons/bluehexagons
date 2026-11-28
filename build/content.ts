@@ -18,47 +18,47 @@ export function renderCredit(id: string, compact = false): string {
   </div>`;
 }
 
-function renderCard(project: Project, base: string, featured = false): string {
+function renderProject(project: Project, base: string, featured = false): string {
   const primary = project.links[0];
-  return `<article id="${project.id}" class="project-card${project.image ? '' : ' project-card--text'}">
-    ${project.image ? `<a class="project-card__image" href="${escape(/^(https?:)/.test(primary.href) ? primary.href : resolveSitePath(primary.href, base))}" aria-label="${escape(`${primary.label}: ${project.name}`)}">
-      <img src="/${escape(project.image.path)}" alt="${escape(project.image.alt)}" width="960" height="540" ${featured ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
-    </a>` : ''}
-    <div class="project-card__body">
+  return `<article id="${project.id}" class="project-entry">
+    <div class="project-entry__body">
       <p class="eyebrow">${escape(project.category)}</p>
-      <h3>${escape(project.name)}</h3>
-      <p class="project-card__description">${escape(project.description)}</p>
+      <h3 class="section_title">${escape(project.name)}</h3>
+      <p class="project-summary">${escape(project.description)}</p>
       ${renderCredit(project.id, !featured && project.id !== 'air-dash-online')}
-      <div class="project-links">${project.links.map(item => link(item.href, item.label, base, project.name)).join(' ')}</div>
+      <div class="page-actions">${project.links.map(item => link(item.href, item.label, base, project.name)).join(' ')}</div>
     </div>
+    ${project.image ? `<a class="project-image" href="${escape(/^(https?:)/.test(primary.href) ? primary.href : resolveSitePath(primary.href, base))}" aria-label="${escape(`${primary.label}: ${project.name}`)}">
+      <img src="/${escape(project.image.path)}" alt="${escape(project.image.alt)}" width="960" height="540" ${project.id === 'antistatic' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
+    </a>` : ''}
   </article>`;
 }
 
-export function renderProjectCards(group: string, base: string): string {
+export function renderProjects(group: string, base: string): string {
   const groups: Record<string, Project[]> = {
     games: [projects.antistatic, projects.blackjack],
     tools: [projects.foodguide, projects.vectorPose, projects.basaltwater, projects.clicker],
     collaborative: [projects.airDash],
   };
   if (!groups[group]) throw new Error(`Unknown project group: ${group}`);
-  return groups[group].map(project => renderCard(project, base, group === 'games')).join('\n');
+  return groups[group].map(project => renderProject(project, base, group === 'games')).join('\n');
 }
 
 export function renderProjectRepositories(base: string): string {
-  return `<nav class="section-nav repository-nav" aria-label="Repository categories">
+  return `<nav class="section-nav" aria-label="Repository categories">
     ${repositoryGroups.map(group => link(`#${group.id}`, group.title, base)).join(' ')}
   </nav>
-  ${repositoryGroups.map(group => `<section class="repository-group" aria-labelledby="${group.id}">
-    <h3 id="${group.id}">${escape(group.title)}</h3>
+  ${repositoryGroups.map(group => `<article aria-labelledby="${group.id}">
+    <h3 id="${group.id}" class="section_title">${escape(group.title)}</h3>
     <ul class="repository-list" role="list">${group.projects.map(project => `<li>
       <h4>${escape(project.name)}</h4>
       <p>${escape(project.description)}</p>
-      <div class="project-links">
+      <div class="page-actions">
         ${link(`https://github.com/bluehexagons/${project.repository}`, 'GitHub', base, project.name)}
         ${project.demo ? link(project.demo, project.demoLabel || 'Open in browser', base, project.name) : ''}
       </div>
     </li>`).join('\n')}</ul>
-  </section>`).join('\n')}`;
+  </article>`).join('\n')}`;
 }
 
 export function renderBlackjackDetail(base: string): string {

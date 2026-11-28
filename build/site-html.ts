@@ -3,7 +3,7 @@ import type { Plugin } from 'vite';
 import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin, type Page } from '../src/site.ts';
 import { artworkCredit, copyrightNotice } from '../src/content/footer.ts';
 import { escapeHtml } from './html.ts';
-import { renderBlackjackDetail, renderCredit, renderPerson, renderProfile, renderProfileMarkdown, renderProjectCards, renderProjectRepositories } from './content.ts';
+import { renderBlackjackDetail, renderCredit, renderPerson, renderProfile, renderProfileMarkdown, renderProjectRepositories, renderProjects } from './content.ts';
 
 export function renderHead(page: Page): string {
   // Vite rewrites asset URLs in head links; give it a source-root URL so the
@@ -101,7 +101,7 @@ export function siteHtmlPlugin(sourceRoot: string, registeredPages: readonly Pag
         }
         const result = html.replace('<!-- site:head -->', () => renderHead(page))
           .replace('<!-- site:project-repositories -->', () => renderProjectRepositories(base))
-          .replace(/<!-- site:project-cards:(games|tools|collaborative) -->/g, (_, group: string) => renderProjectCards(group, base))
+          .replace(/<!-- site:projects:(games|tools|collaborative) -->/g, (_, group: string) => renderProjects(group, base))
           .replace(/<!-- site:credit:([a-z-]+) -->/g, (_, id: string) => renderCredit(id))
           .replace('<!-- site:profile -->', () => renderProfile(base))
           .replace('<!-- site:person -->', renderPerson)

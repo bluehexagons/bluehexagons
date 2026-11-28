@@ -5,7 +5,7 @@ test.describe('without JavaScript', () => {
 
   test('navigation, project credits, resume, and gallery fallbacks remain usable', async ({ page }) => {
     await page.goto('./');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Games, tools');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Games & projects');
     await expect(page.getByRole('link', { name: 'Music by kikiala' })).toHaveAttribute('href', 'https://kikiala.bandcamp.com/');
     await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Portfolio', exact: true }).click();
     const gallery = page.locator('image-scroller').first();

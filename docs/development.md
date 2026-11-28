@@ -105,8 +105,8 @@ processes HTML and emits `sitemap.xml` and `profile.md`; do not duplicate these 
 
 Shared content markers:
 
-- `site:project-cards:games`, `site:project-cards:tools`,
-  `site:project-cards:collaborative`: homepage collections.
+- `site:projects:games`, `site:projects:tools`,
+  `site:projects:collaborative`: homepage collections.
 - `site:credit:PROJECT-ID`: contribution credits.
 - `site:project-repositories`: public repositories and category navigation.
 - `site:profile` and `site:person`: the resume and its structured data.
