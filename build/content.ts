@@ -1,4 +1,4 @@
-import { projects, projectCredits, repositoryGroups, workSamples, type Project, type ProjectImage } from '../src/content/projects.ts';
+import { githubRepositoryUrl, projects, projectCredits, repositoryGroups, workSamples, type Project, type ProjectImage } from '../src/content/projects.ts';
 import { additionalSkills, engineeringAreas, experience, profile, services, skills, socialLinks } from '../src/content/profile.ts';
 import { pages, resolveSitePath, siteOrigin } from '../src/site.ts';
 import { escapeHtml as escape } from './html.ts';
@@ -73,7 +73,7 @@ export function renderProjectRepositories(base: string): string {
     <h3 id="${group.id}" class="section_title">${escape(group.title)}</h3>
     <ul class="repository-list" role="list">${group.projects.map(project => {
     const links = project.links ?? [
-      { href: `https://github.com/bluehexagons/${project.repository}`, label: 'GitHub' },
+      { href: githubRepositoryUrl(project), label: 'GitHub' },
       ...(project.demo ? [{ href: project.demo, label: project.demoLabel || 'Open in browser' }] : []),
     ];
     return `<li${project.id ? ` id="${escape(project.id)}"` : ''}>

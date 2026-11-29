@@ -26,6 +26,9 @@ The Don’t Starve Food Guide is almost entirely his work, with community contri
 ## Source and design
 
 - [Website source](https://github.com/bluehexagons/bluehexagons) and [deployment manifest](https://github.com/bluehexagons/bluehexagons/blob/main/basaltwater.json).
+- [Balanced Batches source](https://github.com/soapbook/BalancedBatches) — Cosmetic formula comparison and batch records.
+- [Soapbook source](https://github.com/soapbook/Soapbook) — Bar soap formulation and batch notes.
+- [Tillpool source](https://github.com/Tillpool/tillpool) — Household and small-business bookkeeping and planning.
 - [Basaltwater source](https://github.com/bluehexagons/basaltwater): Implementation, tests, and documentation.
 - [Manifest parser](https://github.com/bluehexagons/basaltwater/blob/main/lib/project_manifest.py) and [deployment orchestrator](https://github.com/bluehexagons/basaltwater/blob/main/lib/deployment.py).
 - [Deployment safety](https://github.com/bluehexagons/basaltwater/blob/main/docs/services/deployment-safety.md): Staging, health checks, backups, and recovery.

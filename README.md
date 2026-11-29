@@ -63,6 +63,12 @@ web applications, creative tools, and infrastructure.
 
 ### Applications
 
+- [Balanced Batches](https://github.com/soapbook/BalancedBatches) — A browser workspace for comparing cosmetic formulas, scaling recipes by weight, and recording batches.
+  [Open in browser](https://soapbook.github.io/BalancedBatches/)
+- [Soapbook](https://github.com/soapbook/Soapbook) — A browser notebook for comparing bar soap recipes, calculating formulas, and tracking how batches cure.
+  [Open in browser](https://soapbook.github.io/Soapbook/)
+- [Tillpool](https://github.com/Tillpool/tillpool) — An offline-capable app for household and small-business bookkeeping, budgeting, and cash-flow planning.
+  [Open in browser](https://tillpool.github.io/tillpool/)
 - [Shoal Catalog](https://github.com/bluehexagons/shoal-catalog) — A collectibles catalogue with item photos, storage locations, and transaction history.
   [Offline edition](https://bluehexagons.github.io/shoal-catalog/)
 - [PC & Server Register](https://github.com/bluehexagons/pc-server-register) — A static dashboard for planning hardware purchases and tracking inventory and budgets.

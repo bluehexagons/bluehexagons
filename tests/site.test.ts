@@ -7,7 +7,7 @@ import { normalizeBasePath } from '../build/entries.ts';
 import { escapeHtml } from '../build/html.ts';
 import { renderProfileMarkdown } from '../build/content.ts';
 import { experience, profile, socialLinks } from '../src/content/profile.ts';
-import { projects, projectCredits, repositoryGroups } from '../src/content/projects.ts';
+import { githubRepositoryUrl, projects, projectCredits, repositoryGroups } from '../src/content/projects.ts';
 
 const base = normalizeBasePath(process.env.VITE_BASE_PATH || '/');
 const readOutput = (path: string) => readFileSync(resolve('dist', path), 'utf8');
@@ -99,7 +99,7 @@ test('homepage and profile README include the same repository catalogue and demo
     const listing = html.match(new RegExp(`<article aria-labelledby="${group.id}">([\\s\\S]*?)</article>`))?.[1];
     assert.ok(listing, group.title);
     for (const project of group.projects) {
-      const url = `https://github.com/bluehexagons/${project.repository}`;
+      const url = githubRepositoryUrl(project);
       assert.ok(listing.includes(`href="${url}"`), project.name);
       assert.ok(listing.includes(escapeHtml(project.description)), project.name);
       assert.ok(readme.includes(`[${project.name}](${url}) — ${project.description}`), project.name);

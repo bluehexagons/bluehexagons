@@ -102,12 +102,17 @@ type RepositoryProject = {
   id?: string;
   name: string;
   repository: string;
+  owner?: string;
   description: string;
   links?: Project['links'];
   demo?: string;
   demoLabel?: string;
   screenshot?: ProjectImage;
 };
+
+export function githubRepositoryUrl({ owner = 'bluehexagons', repository }: Pick<RepositoryProject, 'owner' | 'repository'>): string {
+  return `https://github.com/${owner}/${repository}`;
+}
 
 const showcaseScreenshots = {
   waveplayer: { path: 'assets/project-screenshots/waveplayer.webp', alt: 'Waveplayer showing the waveform and playback controls for Creepy Piano No. 2.' },
@@ -245,6 +250,21 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
   {
     id: 'applications', title: 'Applications',
     projects: [
+      {
+        name: 'Balanced Batches', repository: 'BalancedBatches', owner: 'soapbook',
+        description: 'A browser workspace for comparing cosmetic formulas, scaling recipes by weight, and recording batches.',
+        demo: 'https://soapbook.github.io/BalancedBatches/',
+      },
+      {
+        name: 'Soapbook', repository: 'Soapbook', owner: 'soapbook',
+        description: 'A browser notebook for comparing bar soap recipes, calculating formulas, and tracking how batches cure.',
+        demo: 'https://soapbook.github.io/Soapbook/',
+      },
+      {
+        name: 'Tillpool', repository: 'tillpool', owner: 'Tillpool',
+        description: 'An offline-capable app for household and small-business bookkeeping, budgeting, and cash-flow planning.',
+        demo: 'https://tillpool.github.io/tillpool/',
+      },
       {
         name: 'Shoal Catalog', repository: 'shoal-catalog',
         description: 'A collectibles catalogue with item photos, storage locations, and transaction history.',
