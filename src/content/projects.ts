@@ -254,16 +254,19 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'Balanced Batches', repository: 'BalancedBatches', owner: 'soapbook',
         description: 'A browser workspace for comparing cosmetic formulas, scaling recipes by weight, and recording batches.',
         demo: 'https://soapbook.github.io/BalancedBatches/',
+        screenshot: { path: 'assets/project-screenshots/balanced-batches.webp', alt: 'Balanced Batches comparing jojoba oil, squalane, and dimethicone side by side.' },
       },
       {
         name: 'Soapbook', repository: 'Soapbook', owner: 'soapbook',
         description: 'A browser notebook for comparing bar soap recipes, calculating formulas, and tracking how batches cure.',
         demo: 'https://soapbook.github.io/Soapbook/',
+        screenshot: { path: 'assets/project-screenshots/soapbook.webp', alt: 'Soapbook’s recipe workbench showing an oil blend, calculated batch values, and an example curing curve.' },
       },
       {
         name: 'Tillpool', repository: 'tillpool', owner: 'Tillpool',
         description: 'An offline-capable app for household and small-business bookkeeping, budgeting, and cash-flow planning.',
         demo: 'https://tillpool.github.io/tillpool/',
+        screenshot: { path: 'assets/project-screenshots/tillpool.webp', alt: 'Tillpool’s overview showing fictional household and business balances and a reconciliation queue.' },
       },
       {
         name: 'Shoal Catalog', repository: 'shoal-catalog',
