@@ -3,7 +3,7 @@ import type { Plugin } from 'vite';
 import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin, type Page } from '../src/site.ts';
 import { artworkCredit, copyrightNotice } from '../src/content/footer.ts';
 import { escapeHtml } from './html.ts';
-import { renderBlackjackDetail, renderCredit, renderPerson, renderProfile, renderProfileMarkdown, renderProjectRepositories, renderProjects, renderRepositoryLinks } from './content.ts';
+import { renderBlackjackDetail, renderCredit, renderFoodGuideGallery, renderPerson, renderProfile, renderProfileMarkdown, renderProjectRepositories, renderProjects, renderRepositoryLinks } from './content.ts';
 
 export function renderHead(page: Page): string {
   // Vite rewrites asset URLs in head links; give it a source-root URL so the
@@ -106,6 +106,7 @@ export function siteHtmlPlugin(sourceRoot: string, registeredPages: readonly Pag
           .replace('<!-- site:profile -->', () => renderProfile(base))
           .replace('<!-- site:person -->', renderPerson)
           .replace('<!-- site:project-detail:blackjack -->', () => renderBlackjackDetail(base))
+          .replace('<!-- site:gallery:foodguide -->', () => renderFoodGuideGallery(base))
           .replace('<!-- site:layout-start -->', () => renderLayoutStart(page, base))
           .replace('<!-- site:layout-end -->', () => renderLayoutEnd(page, base));
         if (result.includes('<!-- site:')) throw new Error(`Unknown site marker in ${path || 'index.html'}`);

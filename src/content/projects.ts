@@ -46,9 +46,9 @@ export const projects = {
     description: 'An unofficial crock pot simulator and food reference for the Don’t Starve games.',
     credit: { label: 'Primarily solo · Community contributions', detail: 'Created, maintained, and almost entirely developed by Loren Crain, with community contributions. An unofficial companion to Klei Entertainment’s Don’t Starve games.' },
     images: [
-      { path: 'assets/foodguide/Screenshot 2023-11-16 141703.png', alt: 'Ingredients and recipes in the Don’t Starve Food Guide.' },
-      { path: 'assets/foodguide/Screenshot 2023-11-16 141445.png', alt: 'The Discovery tab with ingredient and recipe filters.' },
-      { path: 'assets/foodguide/Screenshot 2023-11-16 141519.png', alt: 'The statistics analyzer in the Discovery tab.' },
+      { path: 'assets/project-screenshots/food-guide-simulator.webp', alt: 'Four selected ingredients and the Meatballs result in the crock pot simulator.' },
+      { path: 'assets/project-screenshots/food-guide-recipes.webp', alt: 'The recipe list with health, hunger, cooking time, and ingredient requirements.' },
+      { path: 'assets/project-screenshots/food-guide-statistics.webp', alt: 'The Statistics Analyzer comparing the health and hunger gained from ingredient combinations.' },
     ],
     links: [
       { href: 'https://foodguide.bluehexagons.com', label: 'Open the guide' },
@@ -129,7 +129,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'A Simple Snake Game', repository: 'snake2d',
         description: 'A 2D Snake game in Godot with classic, pitfall, and obstacle modes.',
         demo: 'https://bluehexagons.github.io/snake2d/', demoLabel: 'Play in browser',
-        screenshot: { path: 'assets/bluehexagons/a_simple_snake_game.png', alt: 'A Simple Snake Game running in Godot.', width: 894, height: 704 },
+        screenshot: { path: 'assets/project-screenshots/snake2d.webp', alt: 'A Simple Snake Game in obstacle mode, with the green snake, red food, and walls on the board.', width: 960, height: 600 },
       },
       {
         name: 'Three in a Row', repository: 'three-in-a-row',
@@ -140,11 +140,13 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'ArenaSH', repository: 'arenash',
         description: 'A 2015 arena game prototype with a Bash-style shell and virtual filesystem.',
         demo: 'https://bluehexagons.github.io/arenash/', demoLabel: 'Play in browser',
+        screenshot: { path: 'assets/project-screenshots/arenash.webp', alt: 'Red enemies surrounding the player’s ship with the in-game shell open.', width: 960, height: 600 },
       },
       {
         name: 'Corvus', repository: 'jsshooter',
         description: 'A wireframe side-scrolling shooter based on a 2010 browser experiment.',
         demo: 'https://bluehexagons.github.io/jsshooter/', demoLabel: 'Play in browser',
+        screenshot: { path: 'assets/project-screenshots/corvus.webp', alt: 'A blue wireframe ship facing a formation of red ships in the first wave.', width: 960, height: 600 },
       },
       {
         name: 'Hex Strategy', repository: 'hexstrategy',
@@ -167,6 +169,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'You Only Get 1s', repository: 'yog1',
         description: 'A browser game originally made for Ludum Dare 28.',
         demo: 'https://bluehexagons.github.io/yog1/', demoLabel: 'Play in browser',
+        screenshot: { path: 'assets/project-screenshots/yog1.webp', alt: 'The tutorial shows an equation and asks the player to change one number to 1.', width: 960, height: 600 },
       },
     ],
   },

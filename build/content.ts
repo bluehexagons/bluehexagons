@@ -100,6 +100,10 @@ export function renderBlackjackDetail(base: string): string {
   </article>`;
 }
 
+export function renderFoodGuideGallery(base: string): string {
+  return renderGallery("Don't Starve Food Guide", projects.foodguide.images, base);
+}
+
 function skillGroups(groups: typeof skills): string {
   return groups.map(group => `<section><h3>${escape(group.title)}</h3>
     <ul>${group.items.map(item => `<li>${escape(item)}</li>`).join('')}</ul></section>`).join('\n');
