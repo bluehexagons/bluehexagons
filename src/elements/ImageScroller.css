@@ -37,6 +37,13 @@
   display: none;
 }
 
+:host([data-single-image]) .gallery__hint,
+:host([data-single-image]) .gallery__navigation,
+:host([data-single-image]) .viewer__browse_hint,
+:host([compact][data-single-image]) .gallery__details {
+  display: none;
+}
+
 .gallery__heading,
 .viewer__heading {
   display: flex;
@@ -410,7 +417,7 @@
 
 :host([compact]) .gallery__media {
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--gallery-aspect-ratio, 16 / 9);
 }
 
 .gallery__image,

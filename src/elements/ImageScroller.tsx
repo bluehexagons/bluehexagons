@@ -86,7 +86,7 @@ export class ImageScrollerElement extends BaseElement {
   private renderGallery() {
     const label = this.getAttribute('aria-label') || 'Image gallery';
     this.render(
-      <section class="gallery" aria-label={label} aria-roledescription="carousel" onKeydown={(event: KeyboardEvent) => this.onKeydown(event)}>
+      <section class="gallery" aria-label={label} onKeydown={(event: KeyboardEvent) => this.onKeydown(event)}>
         <div class="gallery__heading">
           <span class="gallery__label">{label}</span>
           <span class="gallery__hint">Drag or swipe to explore</span>
@@ -159,7 +159,7 @@ export class ImageScrollerElement extends BaseElement {
         </div>
         <div class="viewer__footer">
           <button type="button" class="gallery__mode" hidden onClick={() => this.togglePlayer()}>Play video</button>
-          <span>← → Browse <span aria-hidden="true">·</span> Esc Close</span>
+          <span><span class="viewer__browse_hint">← → Browse <span aria-hidden="true">·</span> </span>Esc Close</span>
           <a class="viewer__original" target="_blank" rel="noopener noreferrer"></a>
         </div>
       </div>
@@ -206,6 +206,10 @@ export class ImageScrollerElement extends BaseElement {
       if (image) this.appendImage(image, node instanceof HTMLAnchorElement ? node.href : null);
     }
     this.hidden = this.items.length === 0;
+    this.toggleAttribute('data-single-image', this.items.length === 1);
+    const gallery = this.shadow.querySelector('.gallery')!;
+    if (this.items.length > 1) gallery.setAttribute('aria-roledescription', 'carousel');
+    else gallery.removeAttribute('aria-roledescription');
     if (this.items.length) this.select(this.selected, false);
   }
 
@@ -252,13 +256,13 @@ export class ImageScrollerElement extends BaseElement {
     external.href = item.link || item.source;
     // Only the active view announces changes to avoid duplicate live messages.
     this.caption.setAttribute('aria-live', this.dialog.open ? 'off' : 'polite');
-    this.caption.textContent = `${item.video ? 'Video' : 'Image'} ${this.selected + 1} of ${this.items.length}. ${item.caption}`;
+    this.caption.textContent = this.items.length === 1 ? item.caption
+      : `${item.video ? 'Video' : 'Image'} ${this.selected + 1} of ${this.items.length}. ${item.caption}`;
     this.counter.textContent = count;
     this.items.forEach((entry, i) => {
       entry.button.setAttribute('aria-pressed', String(i === this.selected));
       entry.button.tabIndex = i === this.selected ? 0 : -1;
     });
-    for (const button of this.shadow.querySelectorAll<HTMLButtonElement>('.gallery__arrow')) button.hidden = this.items.length < 2;
     this.thumbnails.hidden = this.items.length < 2;
     if (this.dialog.open) this.updateViewer();
     if (reveal && !this.dialog.open) this.revealThumbnail();
@@ -332,7 +336,7 @@ export class ImageScrollerElement extends BaseElement {
       }
       return;
     }
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (this.items.length < 2 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.target === this.viewerCaption && (event.key === 'Home' || event.key === 'End')) return;
     let index = this.selected;
     if (event.key === 'ArrowLeft') index--;

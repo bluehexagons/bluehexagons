@@ -80,9 +80,9 @@ export function renderProjectRepositories(base: string): string {
       <h4>${escape(project.name)}</h4>
       <p>${escape(project.description)}</p>
       ${project.id ? renderCredit(project.id, true) : ''}
-      ${project.screenshot ? `<a class="repository-screenshot" href="${escape(resolveSitePath(project.screenshot.path, base))}" aria-label="${escape(`View larger screenshot: ${project.name}`)}">
-        <img src="/${escape(project.screenshot.path)}" alt="${escape(project.screenshot.alt)}" width="${project.screenshot.width}" height="${project.screenshot.height}" loading="lazy" decoding="async" />
-      </a>` : ''}
+      ${project.screenshot ? `<div class="repository-screenshot">
+        ${renderGallery(`${project.name} screenshot`, [project.screenshot], base, true)}
+      </div>` : ''}
       <div class="page-actions">${links.map(item => link(item.href, item.label, base, project.name)).join(' ')}</div>
     </li>`;
   }).join('\n')}</ul>

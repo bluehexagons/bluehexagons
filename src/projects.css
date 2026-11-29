@@ -50,16 +50,23 @@
 }
 
 .repository-screenshot {
-  display: block;
+  --gallery-aspect-ratio: 8 / 5;
   margin: 4px 0;
 }
 
+.repository-screenshot image-scroller:not(:defined) {
+  display: block;
+  margin: 0;
+}
+
 .repository-screenshot img {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 8 / 5;
+  aspect-ratio: var(--gallery-aspect-ratio);
   object-fit: contain;
   border-radius: 4px;
+  background: #080b10;
 }
 
 .repository-list .page-actions {

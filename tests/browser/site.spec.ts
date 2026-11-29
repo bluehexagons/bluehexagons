@@ -10,6 +10,9 @@ test.describe('without JavaScript', () => {
     const homeImage = page.locator('image-scroller[aria-label="Antistatic gallery"] a').first();
     await expect(homeImage).toBeVisible();
     expect((await page.request.get((await homeImage.getAttribute('href'))!)).ok()).toBe(true);
+    const repositoryImage = page.locator('image-scroller[aria-label="Go Click screenshot"] a');
+    await expect(repositoryImage).toBeVisible();
+    await expect(repositoryImage).toHaveAttribute('href', /\/assets\/project-screenshots\/goclick\.webp$/);
     await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Portfolio', exact: true }).click();
     const gallery = page.locator('image-scroller').first();
     const original = gallery.locator('a').first();
@@ -31,6 +34,23 @@ test('home galleries browse images and open the original in the viewer', async (
   await stage.click();
   const dialog = page.getByRole('dialog', { name: 'Antistatic gallery — enlarged view' });
   await expect(dialog.getByRole('link', { name: 'Open original image (opens in a new tab)' })).toHaveAttribute('href', /\/assets\/antistatic\/boxart\.png$/);
+  await dialog.getByRole('button', { name: 'Close enlarged view' }).click();
+  await expect(stage).toBeFocused();
+});
+
+test('repository screenshots enlarge in place with the single-image gallery viewer', async ({ page }) => {
+  await page.goto('./#open-source');
+  const gallery = page.getByRole('region', { name: 'Go Click screenshot', exact: true });
+  const stage = gallery.getByRole('link', { name: /^Enlarge image 1: Go Click/ });
+  await expect(stage).toHaveAttribute('aria-haspopup', 'dialog');
+  await stage.click();
+
+  const dialog = page.getByRole('dialog', { name: 'Go Click screenshot — enlarged view' });
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/#open-source$/);
+  await expect(dialog.getByRole('img', { name: /^Go Click/ })).toHaveJSProperty('complete', true);
+  await expect(dialog.getByRole('link', { name: 'Open original image (opens in a new tab)' })).toHaveAttribute('href', /\/assets\/project-screenshots\/goclick\.webp$/);
+  await expect(dialog.getByRole('group', { name: 'Browse enlarged images' })).toHaveCount(0);
   await dialog.getByRole('button', { name: 'Close enlarged view' }).click();
   await expect(stage).toBeFocused();
 });

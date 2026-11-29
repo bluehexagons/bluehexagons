@@ -106,14 +106,14 @@ type RepositoryProject = {
   links?: Project['links'];
   demo?: string;
   demoLabel?: string;
-  screenshot?: { path: string; alt: string; width: number; height: number };
+  screenshot?: ProjectImage;
 };
 
 const showcaseScreenshots = {
-  waveplayer: { path: 'assets/project-screenshots/waveplayer.webp', alt: 'Waveplayer showing the waveform and playback controls for Creepy Piano No. 2.', width: 1280, height: 800 },
-  traceSandbox: { path: 'assets/project-screenshots/trace-sandbox.webp', alt: 'Trace Sandbox showing the Lorenz attractor plot and controls for the simulation.', width: 1280, height: 800 },
-  shoalCatalog: { path: 'assets/project-screenshots/shoal-catalog.webp', alt: 'Shoal Catalog showing a sample collection and its items.', width: 1280, height: 800 },
-  antistaticAnimator: { path: 'assets/project-screenshots/antistatic-animator.webp', alt: 'Antistatic Animator showing the practice fighter, the keyframe timeline, and the animation inspector.', width: 1280, height: 800 },
+  waveplayer: { path: 'assets/project-screenshots/waveplayer.webp', alt: 'Waveplayer showing the waveform and playback controls for Creepy Piano No. 2.' },
+  traceSandbox: { path: 'assets/project-screenshots/trace-sandbox.webp', alt: 'Trace Sandbox showing the Lorenz attractor plot and controls for the simulation.' },
+  shoalCatalog: { path: 'assets/project-screenshots/shoal-catalog.webp', alt: 'Shoal Catalog showing a sample collection and its items.' },
+  antistaticAnimator: { path: 'assets/project-screenshots/antistatic-animator.webp', alt: 'Antistatic Animator showing the practice fighter, the keyframe timeline, and the animation inspector.' },
 };
 
 export const workSamples: ProjectImage[] = [
@@ -137,61 +137,61 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'Go Click', repository: 'goclick',
         description: 'A browser clicker with streaks, achievements, and an optional Go server for accounts and synced saves.',
         demo: goClickUrl, demoLabel: 'Play in browser',
-        screenshot: { path: 'assets/project-screenshots/goclick.webp', alt: 'Go Click’s gold button, local click count, and streak indicators.', width: 960, height: 600 },
+        screenshot: { path: 'assets/project-screenshots/goclick.webp', alt: 'Go Click’s gold button, local click count, and streak indicators.' },
       },
       {
         name: 'Snake 3D', repository: 'snakeproject',
         description: 'A Godot survival game about growing a snake while dodging falling rocks.',
         demo: 'https://bluehexagons.github.io/snakeproject/', demoLabel: 'Play in browser',
-        screenshot: { path: 'assets/project-screenshots/snake3d.webp', alt: 'An overhead view of the Snake 3D arena with glowing food, falling rocks, and red boundary walls.', width: 960, height: 600 },
+        screenshot: { path: 'assets/project-screenshots/snake3d.webp', alt: 'An overhead view of the Snake 3D arena with glowing food, falling rocks, and red boundary walls.' },
       },
       {
         name: 'A Simple Snake Game', repository: 'snake2d',
         description: 'A 2D Snake game in Godot with classic, pitfall, and obstacle modes.',
         demo: 'https://bluehexagons.github.io/snake2d/', demoLabel: 'Play in browser',
-        screenshot: { path: 'assets/project-screenshots/snake2d.webp', alt: 'A Simple Snake Game in obstacle mode, with the green snake, red food, and walls on the board.', width: 960, height: 600 },
+        screenshot: { path: 'assets/project-screenshots/snake2d.webp', alt: 'A Simple Snake Game in obstacle mode, with the green snake, red food, and walls on the board.' },
       },
       {
         name: 'Three in a Row', repository: 'three-in-a-row',
         description: 'Tic-tac-toe in Godot with two-player play, three CPU difficulties, and saved scores.',
         demo: 'https://bluehexagons.github.io/three-in-a-row/', demoLabel: 'Play in browser',
-        screenshot: { path: 'assets/project-screenshots/three-in-a-row.webp', alt: 'A tic-tac-toe round beside the scoreboard and CPU settings.', width: 1280, height: 800 },
+        screenshot: { path: 'assets/project-screenshots/three-in-a-row.webp', alt: 'A tic-tac-toe round beside the scoreboard and CPU settings.' },
       },
       {
         name: 'ArenaSH', repository: 'arenash',
         description: 'A 2015 arena game prototype with a Bash-style shell and virtual filesystem.',
         demo: 'https://bluehexagons.github.io/arenash/', demoLabel: 'Play in browser',
-        screenshot: { path: 'assets/project-screenshots/arenash.webp', alt: 'Red enemies surrounding the player’s ship with the in-game shell open.', width: 960, height: 600 },
+        screenshot: { path: 'assets/project-screenshots/arenash.webp', alt: 'Red enemies surrounding the player’s ship with the in-game shell open.' },
       },
       {
         name: 'Corvus', repository: 'jsshooter',
         description: 'A wireframe side-scrolling shooter based on a 2010 browser experiment.',
         demo: 'https://bluehexagons.github.io/jsshooter/', demoLabel: 'Play in browser',
-        screenshot: { path: 'assets/project-screenshots/corvus.webp', alt: 'A blue wireframe ship facing a formation of red ships in the first wave.', width: 960, height: 600 },
+        screenshot: { path: 'assets/project-screenshots/corvus.webp', alt: 'A blue wireframe ship facing a formation of red ships in the first wave.' },
       },
       {
         name: 'Hex Strategy', repository: 'hexstrategy',
         description: 'A Canvas 2D simulation of energy diffusion, autonomous particles, and evolving forms.',
         demo: 'https://bluehexagons.github.io/hexstrategy/',
-        screenshot: { path: 'assets/project-screenshots/hexstrategy.webp', alt: 'Hex Strategy’s simulation grid with colored cells, a minimap, and a control panel.', width: 960, height: 600 },
+        screenshot: { path: 'assets/project-screenshots/hexstrategy.webp', alt: 'Hex Strategy’s simulation grid with colored cells, a minimap, and a control panel.' },
       },
       {
         name: 'Nuzlike', repository: 'nuzlike',
         description: 'A Canvas 2D engine demo with a randomly generated map and layered sprites.',
         demo: 'https://bluehexagons.github.io/nuzlike/',
-        screenshot: { path: 'assets/project-screenshots/nuzlike.webp', alt: 'A player character and creatures in Nuzlike’s pixel-art forest.', width: 960, height: 600 },
+        screenshot: { path: 'assets/project-screenshots/nuzlike.webp', alt: 'A player character and creatures in Nuzlike’s pixel-art forest.' },
       },
       {
         name: 'Survival Shooter 2011', repository: 'survivalshooter2011',
         description: 'A preserved build of an early browser survival shooter.',
         demo: 'https://bluehexagons.github.io/survivalshooter2011/', demoLabel: 'Play in browser',
-        screenshot: { path: 'assets/project-screenshots/survivalshooter2011.webp', alt: 'A green player character in the dark arena with the weapon bar visible.', width: 1280, height: 800 },
+        screenshot: { path: 'assets/project-screenshots/survivalshooter2011.webp', alt: 'A green player character in the dark arena with the weapon bar visible.' },
       },
       {
         name: 'You Only Get 1s', repository: 'yog1',
         description: 'A browser game originally made for Ludum Dare 28.',
         demo: 'https://bluehexagons.github.io/yog1/', demoLabel: 'Play in browser',
-        screenshot: { path: 'assets/project-screenshots/yog1.webp', alt: 'The tutorial shows an equation and asks the player to change one number to 1.', width: 960, height: 600 },
+        screenshot: { path: 'assets/project-screenshots/yog1.webp', alt: 'The tutorial shows an equation and asks the player to change one number to 1.' },
       },
     ],
   },
@@ -202,31 +202,31 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         id: projects.vectorPose.id, name: projects.vectorPose.name, repository: 'vector-pose',
         description: projects.vectorPose.description,
         links: projects.vectorPose.links,
-        screenshot: { ...projects.vectorPose.images[0], width: 960, height: 600 },
+        screenshot: projects.vectorPose.images[0],
       },
       {
         name: 'LibreTabs', repository: 'libretabs',
         description: 'A guitar practice prototype with synchronized tablature, sheet music, and repeat controls.',
         demo: 'https://bluehexagons.github.io/libretabs/play/',
-        screenshot: { path: 'assets/project-screenshots/libretabs.webp', alt: 'LibreTabs showing Ode to Joy as sheet music above the matching guitar tablature.', width: 960, height: 600 },
+        screenshot: { path: 'assets/project-screenshots/libretabs.webp', alt: 'LibreTabs showing Ode to Joy as sheet music above the matching guitar tablature.' },
       },
       {
         name: 'Easing Lab', repository: 'easing-sandbox',
         description: 'A browser tool for plotting and composing easing curves.',
         demo: 'https://bluehexagons.github.io/easing-sandbox/',
-        screenshot: { path: 'assets/project-screenshots/easing-lab.webp', alt: 'Easing Lab’s preset motion previews and the Cubic In Out curve graph.', width: 960, height: 600 },
+        screenshot: { path: 'assets/project-screenshots/easing-lab.webp', alt: 'Easing Lab’s preset motion previews and the Cubic In Out curve graph.' },
       },
       {
         name: 'Generator', repository: 'generator',
         description: 'A deterministic plasma image generator in JavaScript.',
         demo: 'https://bluehexagons.github.io/generator/',
-        screenshot: { path: 'assets/project-screenshots/plasma-generator.webp', alt: 'A red, pink, and yellow gradient in the Plasma Generator with the controls and scene presets visible.', width: 960, height: 600 },
+        screenshot: { path: 'assets/project-screenshots/plasma-generator.webp', alt: 'A red, pink, and yellow gradient in the Plasma Generator with the controls and scene presets visible.' },
       },
       {
         name: 'Pixel Generator', repository: 'pixelgenerator',
         description: 'A browser pattern generator from 2010.',
         demo: 'https://bluehexagons.github.io/pixelgenerator/',
-        screenshot: { path: 'assets/project-screenshots/pixelgenerator.webp', alt: 'A blue and pink gradient on the generator canvas with the preset menu open.', width: 1280, height: 800 },
+        screenshot: { path: 'assets/project-screenshots/pixelgenerator.webp', alt: 'A blue and pink gradient on the generator canvas with the preset menu open.' },
       },
       {
         name: 'Waveplayer', repository: 'waveplayer',
@@ -255,7 +255,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'PC & Server Register', repository: 'pc-server-register',
         description: 'A static dashboard for planning hardware purchases and tracking inventory and budgets.',
         demo: 'https://bluehexagons.github.io/pc-server-register/', demoLabel: 'Open dashboard',
-        screenshot: { path: 'assets/project-screenshots/pc-server-register.webp', alt: 'The public PC & Server Register preview showing the planning dashboard and register navigation.', width: 1280, height: 800 },
+        screenshot: { path: 'assets/project-screenshots/pc-server-register.webp', alt: 'The public PC & Server Register preview showing the planning dashboard and register navigation.' },
       },
       {
         name: 'Don’t Starve Food Guide Desktop', repository: 'foodguide-app',
@@ -265,7 +265,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'Pokémon Training Planner', repository: 'effort_values',
         description: 'A Pokémon battle-yield search and training tracker for Generations I–IX.',
         demo: 'https://bluehexagons.github.io/effort_values/',
-        screenshot: { path: 'assets/project-screenshots/training-planner.webp', alt: 'The Training Planner showing Pikachu’s Speed yield in the Generation IV search results.', width: 960, height: 600 },
+        screenshot: { path: 'assets/project-screenshots/training-planner.webp', alt: 'The Training Planner showing Pikachu’s Speed yield in the Generation IV search results.' },
       },
       {
         name: 'Python Tournament Database', repository: 'python_tdb',

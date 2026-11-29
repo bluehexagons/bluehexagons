@@ -109,9 +109,12 @@ test('homepage and profile README include the same repository catalogue and demo
         assert.ok(readme.includes(`](${project.demo})`), project.name);
       }
       if (project.screenshot) {
-        const path = resolveSitePath(project.screenshot.path, base);
-        assert.ok(listing.includes(`src="${path}" alt="${escapeHtml(project.screenshot.alt)}"`), project.name);
-        assert.ok(listing.includes(`href="${path}" aria-label="View larger screenshot: ${escapeHtml(project.name)}"`), project.name);
+        const galleryLabel = escapeHtml(`${project.name} screenshot`);
+        const gallery: string | undefined = listing.split(`<image-scroller aria-label="${galleryLabel}" compact>`)[1]?.split('</image-scroller>')[0];
+        const thumb = resolveSitePath(project.screenshot.path.replace('assets/', 'assets/thumbs/'), base);
+        assert.ok(gallery, project.name);
+        assert.ok(gallery.includes(`src="${thumb}" alt="${escapeHtml(project.screenshot.alt)}"`), project.name);
+        assert.ok(gallery.includes(`href="${resolveSitePath(project.screenshot.path, base)}"`), project.name);
       }
     }
   }
