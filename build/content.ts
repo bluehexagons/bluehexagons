@@ -1,4 +1,4 @@
-import { projects, projectCredits, repositoryGroups, type Project, type ProjectImage } from '../src/content/projects.ts';
+import { projects, projectCredits, repositoryGroups, workSamples, type Project, type ProjectImage } from '../src/content/projects.ts';
 import { additionalSkills, engineeringAreas, experience, profile, services, skills, socialLinks } from '../src/content/profile.ts';
 import { pages, resolveSitePath, siteOrigin } from '../src/site.ts';
 import { escapeHtml as escape } from './html.ts';
@@ -21,8 +21,8 @@ export function renderCredit(id: string, compact = false): string {
 function renderGallery(label: string, images: readonly ProjectImage[], base: string, compact = false): string {
   return `<image-scroller aria-label="${escape(label)}"${compact ? ' compact' : ''}>
     ${images.map(image => `<a href="${escape(resolveSitePath(image.path, base))}">
-      <img src="/${escape(image.path.replace('assets/', 'assets/thumbs/'))}" alt="${escape(image.alt)}" loading="lazy" decoding="async" />
-      <span class="gallery-fallback-caption">${escape(image.alt)}</span>
+      <img src="/${escape(image.path.replace('assets/', 'assets/thumbs/'))}" alt="${escape(image.alt)}"${image.caption ? ` title="${escape(image.caption)}"` : ''} loading="lazy" decoding="async" />
+      <span class="gallery-fallback-caption">${escape(image.caption ?? image.alt)}</span>
     </a>`).join('\n')}
   </image-scroller>`;
 }
@@ -102,6 +102,10 @@ export function renderBlackjackDetail(base: string): string {
 
 export function renderFoodGuideGallery(base: string): string {
   return renderGallery("Don't Starve Food Guide", projects.foodguide.images, base);
+}
+
+export function renderWorkSamples(base: string): string {
+  return renderGallery('Work samples', workSamples, base);
 }
 
 function skillGroups(groups: typeof skills): string {

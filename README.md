@@ -58,6 +58,8 @@ web applications, creative tools, and infrastructure.
   [Open in browser](https://bluehexagons.github.io/pixelgenerator/)
 - [Waveplayer](https://github.com/bluehexagons/waveplayer) — A browser audio player with waveform seeking and support for local files.
   [Open in browser](https://bluehexagons.github.io/waveplayer/)
+- [Trace Sandbox](https://github.com/bluehexagons/trace-sandbox) — A browser editor and REPL for Trace with examples and lessons.
+  [Open in browser](https://bluehexagons.github.io/trace-sandbox/)
 
 ### Applications
 
@@ -87,8 +89,6 @@ web applications, creative tools, and infrastructure.
 - [Capacitor](https://github.com/bluehexagons/capacitor) — Frame-indexed input synchronization for lockstep and rollback simulations.
 - [Easing](https://github.com/bluehexagons/easing) — Easing functions for JavaScript and TypeScript.
 - [Trace](https://github.com/bluehexagons/trace) — A functional scripting language written in TypeScript for Antistatic.
-- [Trace Sandbox](https://github.com/bluehexagons/trace-sandbox) — A browser editor and REPL for Trace with examples and lessons.
-  [Open in browser](https://bluehexagons.github.io/trace-sandbox/)
 
 ### Other experiments
 

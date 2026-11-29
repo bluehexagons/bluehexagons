@@ -1,5 +1,5 @@
 export type Credit = { label: string; detail: string; contributors?: { label: string; href: string }[] };
-export type ProjectImage = { path: string; alt: string };
+export type ProjectImage = { path: string; alt: string; caption?: string };
 export type Project = {
   id: string;
   name: string;
@@ -109,6 +109,26 @@ type RepositoryProject = {
   screenshot?: { path: string; alt: string; width: number; height: number };
 };
 
+const showcaseScreenshots = {
+  waveplayer: { path: 'assets/project-screenshots/waveplayer.webp', alt: 'Waveplayer showing the waveform and playback controls for Creepy Piano No. 2.', width: 1280, height: 800 },
+  traceSandbox: { path: 'assets/project-screenshots/trace-sandbox.webp', alt: 'Trace Sandbox showing the Lorenz attractor plot and controls for the simulation.', width: 1280, height: 800 },
+  shoalCatalog: { path: 'assets/project-screenshots/shoal-catalog.webp', alt: 'Shoal Catalog showing a sample collection and its items.', width: 1280, height: 800 },
+  antistaticAnimator: { path: 'assets/project-screenshots/antistatic-animator.webp', alt: 'Antistatic Animator showing the practice fighter, the keyframe timeline, and the animation inspector.', width: 1280, height: 800 },
+};
+
+export const workSamples: ProjectImage[] = [
+  { ...projects.blackjack.images[0], caption: 'End of Blackjack. I designed and built this first-person blackjack game in Godot.' },
+  { ...showcaseScreenshots.antistaticAnimator, caption: 'Antistatic Animator. I built an editor for character animation, keyframes, and hitboxes.' },
+  { ...projects.vectorPose.images[0], caption: 'Vector Pose. I built this editor for rigging and posing vector characters.' },
+  { ...showcaseScreenshots.traceSandbox, caption: 'Trace Sandbox. I built this browser editor and REPL for Trace, with runnable lessons and simulations.' },
+  { ...showcaseScreenshots.waveplayer, caption: 'Waveplayer. I built this browser audio player with waveform analysis and seeking.' },
+  { ...showcaseScreenshots.shoalCatalog, caption: 'Shoal Catalog. I built this catalog for tracking collections, storage, and transactions.' },
+  { ...projects.foodguide.images[0], caption: 'Don’t Starve Food Guide. I built the crock pot simulator and maintain the community-contributed food reference.' },
+  { path: 'assets/zazzle/Screenshot 2023-11-13 121545.png', alt: 'A table created with Zazzle’s internal editing tool.', caption: 'Zazzle. I designed and implemented the internal table editor that produced this example.' },
+  { path: 'assets/bluehexagons/redacted_admin_ui.png', alt: 'A redacted screenshot of an administration interface.', caption: 'Part of an administration interface I built for a client.' },
+  { path: 'assets/bluehexagons/set_2_5_butterfly.jpg', alt: 'A close-up photograph of a butterfly.', caption: 'A macro photograph I took of a butterfly.' },
+];
+
 export const repositoryGroups: { id: string; title: string; projects: RepositoryProject[] }[] = [
   {
     id: 'browser-games', title: 'Games and prototypes',
@@ -135,6 +155,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'Three in a Row', repository: 'three-in-a-row',
         description: 'Tic-tac-toe in Godot with two-player play, three CPU difficulties, and saved scores.',
         demo: 'https://bluehexagons.github.io/three-in-a-row/', demoLabel: 'Play in browser',
+        screenshot: { path: 'assets/project-screenshots/three-in-a-row.webp', alt: 'A tic-tac-toe round beside the scoreboard and CPU settings.', width: 1280, height: 800 },
       },
       {
         name: 'ArenaSH', repository: 'arenash',
@@ -164,6 +185,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'Survival Shooter 2011', repository: 'survivalshooter2011',
         description: 'A preserved build of an early browser survival shooter.',
         demo: 'https://bluehexagons.github.io/survivalshooter2011/', demoLabel: 'Play in browser',
+        screenshot: { path: 'assets/project-screenshots/survivalshooter2011.webp', alt: 'A green player character in the dark arena with the weapon bar visible.', width: 1280, height: 800 },
       },
       {
         name: 'You Only Get 1s', repository: 'yog1',
@@ -204,11 +226,19 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'Pixel Generator', repository: 'pixelgenerator',
         description: 'A browser pattern generator from 2010.',
         demo: 'https://bluehexagons.github.io/pixelgenerator/',
+        screenshot: { path: 'assets/project-screenshots/pixelgenerator.webp', alt: 'A blue and pink gradient on the generator canvas with the preset menu open.', width: 1280, height: 800 },
       },
       {
         name: 'Waveplayer', repository: 'waveplayer',
         description: 'A browser audio player with waveform seeking and support for local files.',
         demo: 'https://bluehexagons.github.io/waveplayer/',
+        screenshot: showcaseScreenshots.waveplayer,
+      },
+      {
+        name: 'Trace Sandbox', repository: 'trace-sandbox',
+        description: 'A browser editor and REPL for Trace with examples and lessons.',
+        demo: 'https://bluehexagons.github.io/trace-sandbox/',
+        screenshot: showcaseScreenshots.traceSandbox,
       },
     ],
   },
@@ -219,11 +249,13 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'Shoal Catalog', repository: 'shoal-catalog',
         description: 'A collectibles catalogue with item photos, storage locations, and transaction history.',
         demo: 'https://bluehexagons.github.io/shoal-catalog/', demoLabel: 'Offline edition',
+        screenshot: showcaseScreenshots.shoalCatalog,
       },
       {
         name: 'PC & Server Register', repository: 'pc-server-register',
         description: 'A static dashboard for planning hardware purchases and tracking inventory and budgets.',
         demo: 'https://bluehexagons.github.io/pc-server-register/', demoLabel: 'Open dashboard',
+        screenshot: { path: 'assets/project-screenshots/pc-server-register.webp', alt: 'The public PC & Server Register preview showing the planning dashboard and register navigation.', width: 1280, height: 800 },
       },
       {
         name: 'Don’t Starve Food Guide Desktop', repository: 'foodguide-app',
@@ -270,6 +302,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
         name: 'Antistatic Animator', repository: 'antistatic-animator',
         description: 'A browser editor for Antistatic character animations.',
         demo: 'https://bluehexagons.github.io/antistatic-animator/',
+        screenshot: showcaseScreenshots.antistaticAnimator,
       },
       {
         name: 'Antistatic Lobby Server', repository: 'antistatic-server',
@@ -290,11 +323,6 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
       {
         name: 'Trace', repository: 'trace',
         description: 'A functional scripting language written in TypeScript for Antistatic.',
-      },
-      {
-        name: 'Trace Sandbox', repository: 'trace-sandbox',
-        description: 'A browser editor and REPL for Trace with examples and lessons.',
-        demo: 'https://bluehexagons.github.io/trace-sandbox/',
       },
     ],
   },
