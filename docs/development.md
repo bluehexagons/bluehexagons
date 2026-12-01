@@ -1,7 +1,7 @@
 # Site development
 
-Use Node.js 24.22.2+ in the 24.x line or 26.13.0+ in the 26.x line.
-[`.nvmrc`](../.nvmrc) pins the version used by CI.
+Use Node.js 26.13.0 or a newer Node 26 release.
+[`.nvmrc`](../.nvmrc) selects the major release used by CI.
 
 ```bash
 nvm install && nvm use       # optional, if using nvm
