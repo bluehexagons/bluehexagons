@@ -28,6 +28,17 @@ for (const viewport of [
   });
 }
 
+test('the archived Antistatic guide fits long code examples on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('etc/antistatic/guide.html');
+  const examples = page.locator('pre');
+  await expect(examples).toHaveCount(6);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await examples.evaluateAll(blocks =>
+    blocks.every(block => block.scrollWidth <= block.clientWidth),
+  )).toBe(true);
+});
+
 test.describe('phone interactions', () => {
   test.use({ isMobile: true, hasTouch: true });
 
