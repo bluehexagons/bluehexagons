@@ -1,6 +1,6 @@
 module bluehexagons.com/server
 
-go 1.27.3
+go 1.27.5
 
 require (
 	golang.org/x/crypto v0.62.0

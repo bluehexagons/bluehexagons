@@ -1,7 +1,7 @@
 # Optional shop/account API
 
 The unfinished shop’s Go API builds as one static binary, independently of the
-static site. Requires Go 1.27.3+; see [`go.mod`](go.mod).
+static site. Requires Go 1.27.5+; see [`go.mod`](go.mod).
 
 It uses the standard library for HTTP, JSON, sessions, and Stripe REST/webhook
 handling. Its two direct module dependencies are `modernc.org/sqlite` (pure-Go
