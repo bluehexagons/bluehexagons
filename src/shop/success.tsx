@@ -8,8 +8,8 @@ const app = document.getElementById('app');
 if (!app) throw new Error('Missing #app container');
 
 const rawOrder = new URLSearchParams(window.location.search).get('order') ?? '';
-const order = /^\d{1,18}$/.test(rawOrder) ? rawOrder : '';
-const orderID = order ? Number(order) : 0;
+// Keep the decimal ID intact, including values outside the safe integer range.
+const orderID = /^[1-9]\d{0,18}$/.test(rawOrder) ? rawOrder : '';
 
 interface State {
   loading: boolean;
@@ -94,7 +94,7 @@ function orderSummary(delivery: OrderDeliverables): Node {
     <dl class="shop__order-summary">
       <div>
         <dt>Order</dt>
-        <dd>#{delivery.order_id}</dd>
+        <dd>#{orderID}</dd>
       </div>
       <div>
         <dt>Status</dt>
@@ -241,7 +241,7 @@ function buildTree(): Node {
             <div class="shop__eyebrow">Stripe checkout return</div>
             <h1>Thank you!</h1>
             <p class="shop__lede">
-              If your payment completed{order ? ` for order #${order}` : ''}, downloads, keys, or fulfillment notes will appear
+              If your payment completed{orderID ? ` for order #${orderID}` : ''}, downloads, keys, or fulfillment notes will appear
               here once Stripe confirms the checkout.
             </p>
           </div>

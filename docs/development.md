@@ -57,8 +57,9 @@ its `VITE_BASE_PATH` and `VITE_SHOP` settings to the build. Check new pages at b
 The suite covers metadata, navigation, local links and fragments in HTML and
 documentation, gallery fallbacks, profile consistency, and shop exclusion.
 Temporary fixtures test nested pages through development, build, and preview.
-GitHub Actions checks both frontend modes and the API; a separate workflow builds
-and deploys the Pages copy.
+GitHub Actions checks both frontend modes and the API. The separate
+[Pages workflow](../.github/workflows/static.yml) only publishes when enabled.
+A passing repository check does not establish which revision either site serves.
 
 For interactive changes, run the optional Chromium suite against a fresh build:
 
@@ -78,6 +79,14 @@ Match `VITE_BASE_PATH` to the build for a project URL.
 Failure traces stay in the ignored `test-results/` directory. Browser tests run
 separately from the fast CI checks; see [Playwright’s browser setup](https://playwright.dev/docs/browsers)
 for platform requirements.
+
+The optional shop browser tests intercept API requests and use local fixtures.
+They require no API server or payment credentials.
+
+```bash
+npm run build:shop
+VITE_SHOP=1 npm run check:browser -- shop.spec.ts
+```
 
 Also check the skip link, profile printing, and gestures on a physical phone. Bind
 manual preview to loopback with `--host 127.0.0.1`. Firefox and native Windows

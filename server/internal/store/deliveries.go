@@ -85,6 +85,14 @@ func (h *Handler) orderDeliverables(w http.ResponseWriter, r *http.Request) erro
 		if err := rows.Scan(&item.OrderItemID, &item.ProductID, &item.Title, &item.Description, &item.Quantity, &item.PostPurchaseText); err != nil {
 			return err
 		}
+		out.Items = append(out.Items, item)
+	}
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	// Exhaust rows before any follow-up query needs a pooled connection.
+	for i := range out.Items {
+		item := &out.Items[i]
 		item.Downloads, err = h.productAssets(r.Context(), item.ProductID, "download")
 		if err != nil {
 			return err
@@ -93,10 +101,6 @@ func (h *Handler) orderDeliverables(w http.ResponseWriter, r *http.Request) erro
 		if err != nil {
 			return err
 		}
-		out.Items = append(out.Items, item)
-	}
-	if err := rows.Err(); err != nil {
-		return err
 	}
 	httpx.WriteJSON(w, http.StatusOK, out)
 	return nil

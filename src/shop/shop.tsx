@@ -341,7 +341,7 @@ function cartView(): Node {
   const total = lines.reduce((sum, { product, quantity }) => sum + product.price_cents * quantity, 0);
   const itemCount = lines.reduce((sum, { quantity }) => sum + quantity, 0);
   const checkoutDisabled =
-    entries.length === 0 || state.checkoutBusy || hasUnavailableItems || hasMixedCurrencies || state.products.length === 0;
+    entries.length === 0 || state.checkoutBusy || hasUnavailableItems || hasMixedCurrencies || !Number.isSafeInteger(total) || state.products.length === 0;
   const checkoutLabel = state.checkoutBusy
     ? 'Opening Stripe...'
     : entries.length === 0

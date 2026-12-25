@@ -63,14 +63,18 @@ func (h *Handler) listProducts(w http.ResponseWriter, r *http.Request) error {
 		if err != nil {
 			return err
 		}
-		p.Previews, err = h.productAssets(r.Context(), p.ID, "preview")
-		if err != nil {
-			return err
-		}
 		products = append(products, p)
 	}
 	if err := rows.Err(); err != nil {
 		return err
+	}
+	// Exhaust rows before any follow-up query needs a pooled connection.
+	for i := range products {
+		p := &products[i]
+		p.Previews, err = h.productAssets(r.Context(), p.ID, "preview")
+		if err != nil {
+			return err
+		}
 	}
 	httpx.WriteJSON(w, http.StatusOK, products)
 	return nil

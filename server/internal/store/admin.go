@@ -103,13 +103,16 @@ func (h *Handler) adminListProducts(w http.ResponseWriter, r *http.Request) erro
 		if err != nil {
 			return err
 		}
-		if err := h.hydrateAdminProduct(r.Context(), &p, false); err != nil {
-			return err
-		}
 		products = append(products, p)
 	}
 	if err := rows.Err(); err != nil {
 		return err
+	}
+	// Exhaust rows before any follow-up query needs a pooled connection.
+	for i := range products {
+		if err := h.hydrateAdminProduct(r.Context(), &products[i], false); err != nil {
+			return err
+		}
 	}
 	httpx.WriteJSON(w, http.StatusOK, products)
 	return nil
@@ -448,8 +451,8 @@ func validateAdminProductInput(in adminProductInput, create bool) (adminProductI
 	if len(in.PostPurchaseText) > maxPostPurchaseTextLen {
 		return in, httpx.Errorf(http.StatusBadRequest, "post-purchase text is too long")
 	}
-	if in.PriceCents < 0 {
-		return in, httpx.Errorf(http.StatusBadRequest, "price must be non-negative")
+	if in.PriceCents < 0 || in.PriceCents > maxSafeAmount {
+		return in, httpx.Errorf(http.StatusBadRequest, "price must be a non-negative safe integer")
 	}
 	if len(in.Currency) != 3 {
 		return in, httpx.Errorf(http.StatusBadRequest, "currency must be a three-letter code")

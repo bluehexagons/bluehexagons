@@ -13,3 +13,14 @@ func TestPhysicalListingMustRemainInactive(t *testing.T) {
 		t.Fatalf("inactive physical draft should be allowed: %v", err)
 	}
 }
+
+func TestPriceMustBeExactInBrowser(t *testing.T) {
+	in := adminProductInput{SKU: "test", Title: "Test", PriceCents: maxSafeAmount + 1}
+	if _, err := validateAdminProductInput(in, true); err == nil {
+		t.Fatal("accepted a price outside the safe integer range")
+	}
+	in.PriceCents = maxSafeAmount
+	if _, err := validateAdminProductInput(in, true); err != nil {
+		t.Fatal(err)
+	}
+}

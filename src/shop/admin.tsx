@@ -116,7 +116,7 @@ function validateProductForm(): string {
   if (/\s/.test(sku)) return 'SKU cannot contain spaces, tabs, or line breaks.';
   if (!title) return 'Title is required.';
   if (title.length > MAX_TITLE_LENGTH) return `Title must be ${MAX_TITLE_LENGTH} characters or fewer.`;
-  if (!Number.isFinite(form.price_cents) || !Number.isInteger(form.price_cents) || form.price_cents < 0) {
+  if (!Number.isSafeInteger(form.price_cents) || form.price_cents < 0) {
     return 'Price must be a whole number of minor units.';
   }
   if (!/^[a-z]{3}$/.test(currency)) return 'Currency must be a three-letter code like usd.';
@@ -525,9 +525,9 @@ function productForm(): Node {
           step="1"
           inputmode="numeric"
           placeholder="1999"
-          value={String(form.price_cents)}
+          value={Number.isFinite(form.price_cents) ? String(form.price_cents) : ''}
           onInput={(event: Event) => {
-            form.price_cents = Number((event.currentTarget as HTMLInputElement).value) || 0;
+            form.price_cents = (event.currentTarget as HTMLInputElement).valueAsNumber;
             markFormDirty();
           }}
         />

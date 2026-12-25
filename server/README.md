@@ -44,6 +44,8 @@ deploy/                 static build script and managed-service .env.example
 Admin sessions use the normal account cookie. `SHOP_PRIMARY_ADMIN_EMAIL`
 defaults to `loren@bluehexagons.com`; existing users with that exact stored email
 receive admin rights at startup. `SHOP_ADMIN_EMAILS` adds comma-separated admins.
+Removing an address from the admin settings and restarting the API revokes its
+configured access, including for existing sessions. Manual grants are independent.
 New configured admin accounts must register through `/shop/admin.html` with
 `SHOP_ADMIN_SIGNUP_TOKEN`; remove or rotate that token after bootstrap.
 

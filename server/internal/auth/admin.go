@@ -18,16 +18,19 @@ func EnsureConfiguredAdmins(ctx context.Context, database *sql.DB, cfg config.Co
 	return nil
 }
 
-func UserIsAdmin(ctx context.Context, database *sql.DB, _ config.Config, userID int64) (bool, error) {
-	var exists int
-	err := database.QueryRowContext(ctx, `SELECT 1 FROM admin_users WHERE user_id = ?`, userID).Scan(&exists)
+func UserIsAdmin(ctx context.Context, database *sql.DB, cfg config.Config, userID int64) (bool, error) {
+	var source, email string
+	err := database.QueryRowContext(ctx,
+		`SELECT a.source, u.email FROM admin_users a JOIN users u ON u.id = a.user_id
+		 WHERE a.user_id = ?`, userID).Scan(&source, &email)
 	if errors.Is(err, sql.ErrNoRows) {
 		return false, nil
 	}
 	if err != nil {
 		return false, err
 	}
-	return true, nil
+	// Configuration changes take effect even for sessions created before restart.
+	return source == "manual" || (source == "configured" && cfg.IsAdminEmail(email)), nil
 }
 
 func grantConfiguredAdminEmail(ctx context.Context, database *sql.DB, email string) error {

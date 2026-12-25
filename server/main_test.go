@@ -238,6 +238,14 @@ func TestShopFlow(t *testing.T) {
 		t.Fatalf("expired event redelivery: status %d", code)
 	}
 
+	// Even exactly representable unit prices can produce an unsafe total.
+	if _, err := database.Exec(`UPDATE products SET price_cents = ? WHERE id = 1`, 1<<52); err != nil {
+		t.Fatal(err)
+	}
+	if resp, _ := do(http.MethodPost, "/api/checkout", `{"items":[{"product_id":1,"quantity":2}]}`); resp.StatusCode != http.StatusBadRequest {
+		t.Fatalf("unsafe cart total: want 400, got %d", resp.StatusCode)
+	}
+
 	// --- logout ends the session ---
 	if resp, _ := do(http.MethodPost, "/api/logout", ""); resp.StatusCode != 200 {
 		t.Fatalf("logout: status %d", resp.StatusCode)
@@ -253,6 +261,9 @@ func TestAdminDigitalDeliveryFlow(t *testing.T) {
 		t.Fatalf("open db: %v", err)
 	}
 	defer database.Close()
+	// Simulate a saturated pool. Each handler must release its result set
+	// before fetching assets or key statistics on another connection.
+	database.SetMaxOpenConns(1)
 
 	cfg := config.Config{
 		FrontendOrigin:      "http://front.test",
@@ -269,7 +280,7 @@ func TestAdminDigitalDeliveryFlow(t *testing.T) {
 
 	newClient := func() *http.Client {
 		jar, _ := cookiejar.New(nil)
-		return &http.Client{Jar: jar}
+		return &http.Client{Jar: jar, Timeout: 5 * time.Second}
 	}
 	adminClient := newClient()
 	buyerClient := newClient()
@@ -386,6 +397,16 @@ func TestAdminDigitalDeliveryFlow(t *testing.T) {
 	}
 	if product.KeyStats.Total != 2 || product.KeyStats.Remaining != 2 || len(product.Keys) != 2 {
 		t.Fatalf("key stats after add = %+v len %d body %s", product.KeyStats, len(product.Keys), body)
+	}
+
+	if len(product.Previews) != 1 || product.Previews[0].URL == "" {
+		t.Fatalf("missing uploaded preview: %s", body)
+	}
+	for _, path := range []string{"/api/products", "/api/admin/products"} {
+		resp, body := do(adminClient, http.MethodGet, path, "", nil)
+		if resp.StatusCode != http.StatusOK || !bytes.Contains(body, []byte(product.Previews[0].URL)) {
+			t.Fatalf("list %s: status %d body %s", path, resp.StatusCode, body)
+		}
 	}
 
 	if resp, body := jsonDo(buyerClient, http.MethodPost, "/api/register", `{"email":"buyer@example.com","password":"hunter2pass"}`); resp.StatusCode != 200 {

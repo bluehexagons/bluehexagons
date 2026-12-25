@@ -19,6 +19,8 @@ import (
 const (
 	maxCartItems       = 50
 	maxQuantityPerItem = 100
+	// Prices and cart totals must round-trip through JavaScript as exact integers.
+	maxSafeAmount = 1<<53 - 1
 )
 
 type cartItem struct {
@@ -64,13 +66,14 @@ func (h *Handler) checkout(w http.ResponseWriter, r *http.Request) error {
 		seen[it.ProductID] = struct{}{}
 	}
 
+	var email string
+	if err := h.db.QueryRowContext(r.Context(), `SELECT email FROM users WHERE id = ?`, uid).Scan(&email); err != nil {
+		return err
+	}
 	orderID, lines, err := h.createOrder(r.Context(), uid, req.Items)
 	if err != nil {
 		return err
 	}
-
-	var email string
-	_ = h.db.QueryRowContext(r.Context(), `SELECT email FROM users WHERE id = ?`, uid).Scan(&email)
 
 	sess, err := h.pay.CreateCheckoutSession(r.Context(), payment.CheckoutParams{
 		LineItems:         lines,
@@ -80,22 +83,28 @@ func (h *Handler) checkout(w http.ResponseWriter, r *http.Request) error {
 		CustomerEmail:     email,
 		IdempotencyKey:    "order-" + strconv.FormatInt(orderID, 10),
 	})
+	// The order already reserves inventory. Finish recording the session or
+	// release the reservation even if the browser disconnected in the meantime.
+	if err == nil && (sess == nil || sess.ID == "" || sess.URL == "") {
+		err = errors.New("incomplete checkout session")
+	}
+	if err == nil {
+		ctx, cancel := context.WithTimeout(context.WithoutCancel(r.Context()), 5*time.Second)
+		var recorded int64
+		err = h.db.QueryRowContext(ctx,
+			`UPDATE orders SET stripe_session_id = ? WHERE id = ? AND status = 'pending' RETURNING id`,
+			sess.ID, orderID).Scan(&recorded)
+		cancel()
+	}
 	if err != nil {
-		h.log.Error("stripe checkout", "order", orderID, "err", err)
-		if _, cancelErr := h.db.ExecContext(r.Context(), `UPDATE orders SET status = 'cancelled' WHERE id = ? AND status = 'pending'`, orderID); cancelErr != nil {
+		h.log.Error("start checkout", "order", orderID, "err", err)
+		ctx, cancel := context.WithTimeout(context.WithoutCancel(r.Context()), 5*time.Second)
+		defer cancel()
+		if _, cancelErr := h.db.ExecContext(ctx,
+			`UPDATE orders SET status = 'cancelled' WHERE id = ? AND status = 'pending' AND stripe_session_id IS NULL`,
+			orderID); cancelErr != nil {
 			h.log.Error("cancel failed checkout", "order", orderID, "err", cancelErr)
 		}
-		return httpx.Errorf(http.StatusBadGateway, "could not start checkout")
-	}
-
-	res, err := h.db.ExecContext(r.Context(),
-		`UPDATE orders SET stripe_session_id = ? WHERE id = ?`, sess.ID, orderID)
-	if err != nil {
-		h.log.Error("record stripe session", "order", orderID, "err", err)
-		return httpx.Errorf(http.StatusBadGateway, "could not start checkout")
-	}
-	if n, _ := res.RowsAffected(); n != 1 {
-		h.log.Error("record stripe session", "order", orderID, "rows", n)
 		return httpx.Errorf(http.StatusBadGateway, "could not start checkout")
 	}
 
@@ -153,6 +162,9 @@ func (h *Handler) createOrder(ctx context.Context, userID int64, items []cartIte
 			currency = cur
 		} else if cur != currency {
 			return 0, nil, httpx.Errorf(http.StatusBadRequest, "cart contains mixed currencies")
+		}
+		if price > (maxSafeAmount-total)/it.Quantity {
+			return 0, nil, httpx.Errorf(http.StatusBadRequest, "cart total is too large")
 		}
 		total += price * it.Quantity
 		lines = append(lines, payment.LineItem{

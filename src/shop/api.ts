@@ -132,8 +132,8 @@ export function apiErrorMessage(err: unknown): string {
 }
 
 function defaultApiBase(): string {
-  const { hostname, protocol } = window.location;
-  if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1') {
+  const { hostname } = window.location;
+  if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]') {
     return 'http://localhost:8080';
   }
   return window.location.origin;
@@ -188,7 +188,7 @@ export const api = {
   me: () => request<User>('GET', '/api/me'),
   products: () => request<Product[]>('GET', '/api/products'),
   checkout: (items: CheckoutItem[]) => request<CheckoutResult>('POST', '/api/checkout', { items }),
-  orderDeliverables: (orderId: number) => request<OrderDeliverables>('GET', `/api/orders/${orderId}/deliverables`),
+  orderDeliverables: (orderId: string) => request<OrderDeliverables>('GET', `/api/orders/${orderId}/deliverables`),
   claimKey: (orderItemId: number) => request<ClaimedKey>('POST', `/api/order-items/${orderItemId}/claim-key`),
   adminProducts: () => request<AdminProduct[]>('GET', '/api/admin/products'),
   adminProduct: (id: number) => request<AdminProduct>('GET', `/api/admin/products/${id}`),
