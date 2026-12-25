@@ -13,7 +13,8 @@
   },
   "scripts": {
     "check:site": "node --test tests/*.test.ts",
-    "check:browser": "playwright test",
+    "check:browser": "playwright test --project=desktop --project=phone --project=responsive",
+    "check:firefox": "playwright test --project=firefox",
     "compile": "tsc",
     "watch": "tsc --watch",
     "predev": "npm run generate-thumbs",

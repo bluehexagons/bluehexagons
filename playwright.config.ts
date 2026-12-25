@@ -17,6 +17,7 @@ export default defineConfig({
     { name: 'desktop', testIgnore: 'responsive.spec.ts', use: { viewport: { width: 1280, height: 900 } } },
     { name: 'phone', testIgnore: 'responsive.spec.ts', use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
     { name: 'responsive', testMatch: 'responsive.spec.ts' },
+    { name: 'firefox', testMatch: 'site.spec.ts', use: { browserName: 'firefox', viewport: { width: 1280, height: 900 } } },
   ],
   webServer: {
     command: 'npm run preview -- --host 127.0.0.1 --port 4175 --strictPort',

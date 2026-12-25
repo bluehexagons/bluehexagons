@@ -23,6 +23,12 @@
         "argv": ["npm", "run", "check:site"]
       },
       {
+        "argv": ["env", "VITE_BASE_PATH=/bluehexagons/", "npm", "run", "build"]
+      },
+      {
+        "argv": ["env", "VITE_BASE_PATH=/bluehexagons/", "npm", "run", "check:site"]
+      },
+      {
         "argv": ["npm", "run", "build:shop"]
       },
       {

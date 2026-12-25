@@ -33,8 +33,8 @@ VITE_BASE_PATH=/bluehexagons/ npm run check:site
 VITE_BASE_PATH=/bluehexagons/ npm run preview
 ```
 
-`VITE_BASE_PATH` must be an absolute URL path; a trailing slash is added if
-needed. Canonical URLs and the sitemap always point to `bluehexagons.com`.
+`VITE_BASE_PATH` must be an absolute URL path. A trailing slash is added if
+needed. Canonical URLs, social preview images, and the sitemap always point to `bluehexagons.com`.
 Development and preview return 404 for unknown routes.
 
 ## Checks
@@ -43,6 +43,7 @@ Before pushing, build and check both frontend modes, then run the backend checks
 
 ```bash
 npm run build && npm run check:site
+VITE_BASE_PATH=/bluehexagons/ npm run build && VITE_BASE_PATH=/bluehexagons/ npm run check:site
 npm run build:shop && VITE_SHOP=1 npm run check:site
 cd server
 go mod verify
@@ -57,7 +58,8 @@ its `VITE_BASE_PATH` and `VITE_SHOP` settings to the build. Check new pages at b
 The suite covers metadata, navigation, local links and fragments in HTML and
 documentation, gallery fallbacks, profile consistency, and shop exclusion.
 Temporary fixtures test nested pages through development, build, and preview.
-GitHub Actions checks both frontend modes and the API. The separate
+GitHub Actions checks the public site at both hosting paths, the optional
+shop, and the API. The separate
 [Pages workflow](../.github/workflows/static.yml) only publishes when enabled.
 A passing repository check does not establish which revision either site serves.
 
@@ -80,6 +82,14 @@ Failure traces stay in the ignored `test-results/` directory. Browser tests run
 separately from the fast CI checks; see [Playwright’s browser setup](https://playwright.dev/docs/browsers)
 for platform requirements.
 
+For the desktop public site suite in Firefox, use the same build and base.
+Mobile emulation and touch gestures stay in the Chromium suite.
+
+```bash
+npx playwright install firefox
+npm run check:firefox
+```
+
 The optional shop browser tests intercept API requests and use local fixtures.
 They require no API server or payment credentials.
 
@@ -89,8 +99,8 @@ VITE_SHOP=1 npm run check:browser -- shop.spec.ts
 ```
 
 Also check the skip link, profile printing, and gestures on a physical phone. Bind
-manual preview to loopback with `--host 127.0.0.1`. Firefox and native Windows
-coverage have not been established.
+manual preview to loopback with `--host 127.0.0.1`. Native Windows coverage has
+not been established.
 
 ## Content and architecture
 
