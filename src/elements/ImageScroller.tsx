@@ -1,4 +1,5 @@
 import { BaseElement } from './BaseElement';
+import { sitePath } from '../site-path';
 import imageScrollerStyles from './ImageScroller.css?inline';
 
 type GalleryItem = {
@@ -109,9 +110,9 @@ export class ImageScrollerElement extends BaseElement {
           }}>
             <img class="gallery__image" loading="lazy" decoding="async" />
             <span class="gallery__image_error" hidden>Preview unavailable. Use the original image link.</span>
-            <span class="gallery__loading" role="status" hidden>Loading image…</span>
             <span class="gallery__open" aria-hidden="true"></span>
           </a>
+          <span class="gallery__loading" role="status" hidden>Loading image…</span>
         </div>
         <div class="gallery__actions" hidden>
           <button type="button" class="gallery__mode" onClick={() => this.togglePlayer()}>Play video</button>
@@ -175,13 +176,14 @@ export class ImageScrollerElement extends BaseElement {
       if (event.target === this.dialog) this.dialog.close();
     });
     this.dialog.addEventListener('close', () => {
+      if (this.dialog.open) return; // A close event can arrive after a synchronous reopen.
       this.stopPlayer();
       this.cancelSwipe();
       this.restorePageScroll();
       this.swiped = false;
       // Keep the newly selected thumbnail visible without moving the page.
       this.revealThumbnail();
-      if (this.isConnected) this.stage.focus({ preventScroll: true });
+      if (this.isConnected && document.activeElement === document.body) this.stage.focus({ preventScroll: true });
     });
     for (const image of [this.image, this.viewerImage]) {
       image.addEventListener('error', () => {
@@ -214,7 +216,11 @@ export class ImageScrollerElement extends BaseElement {
   }
 
   private appendImage(image: HTMLImageElement, link: string | null) {
-    const source = image.src.replace('/thumbs/', '/');
+    // Only strip the thumbnail directory belonging to this site's assets.
+    const thumbs = new URL(sitePath('assets/thumbs/'), document.baseURI).href;
+    const source = image.src.startsWith(thumbs)
+      ? new URL(sitePath('assets/'), document.baseURI).href + image.src.slice(thumbs.length)
+      : image.src;
     const caption = image.title || image.alt || `Image ${this.items.length + 1}`;
     const alt = image.getAttribute('alt') ?? caption;
     const index = this.items.length;
@@ -230,14 +236,14 @@ export class ImageScrollerElement extends BaseElement {
     const number = document.createElement('span');
     number.className = 'gallery__thumbnail_number';
     number.setAttribute('aria-hidden', 'true');
-    number.textContent = String(index + 1).padStart(2, '0');
+    number.textContent = String(index + 1);
     button.append(image, number);
     button.addEventListener('click', () => this.select(index));
     this.thumbnails.appendChild(button);
     const destination = image.dataset.linkOverride || (link !== source ? link : null);
     const video = youtubeVideo(destination);
     if (video) {
-      number.textContent = `▶ ${number.textContent}`;
+      number.classList.add('gallery__thumbnail_number--video');
       button.setAttribute('aria-label', `Show video ${index + 1}: ${caption}`);
     }
     this.items.push({ source, caption, alt, link: destination, video, button });
@@ -292,8 +298,12 @@ export class ImageScrollerElement extends BaseElement {
     image.hidden = false;
     (image.nextElementSibling as HTMLElement).hidden = true;
     image.parentElement!.dataset.loading = 'true';
-    image.parentElement!.querySelector<HTMLElement>('.gallery__loading')!.hidden = false;
+    this.loadingIndicator(image).hidden = false;
     image.src = item.source;
+  }
+
+  private loadingIndicator(image: HTMLImageElement) {
+    return image.closest('.gallery__media, .viewer__image_wrap')!.querySelector<HTMLElement>('.gallery__loading')!;
   }
 
   private finishLoading(image: HTMLImageElement) {
@@ -302,7 +312,7 @@ export class ImageScrollerElement extends BaseElement {
       image.getAnimations().forEach(animation => animation.cancel());
       image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
     }
-    image.parentElement!.querySelector<HTMLElement>('.gallery__loading')!.hidden = true;
+    this.loadingIndicator(image).hidden = true;
   }
 
   private updateViewer() {
@@ -348,6 +358,11 @@ export class ImageScrollerElement extends BaseElement {
     const fromThumbnail = (event.target as Element).closest('.gallery__thumbnail');
     this.select(index);
     if (fromThumbnail) this.items[this.selected].button.focus({ preventScroll: true });
+    // Video-specific controls disappear when moving to a still image.
+    if (event.target instanceof HTMLElement && event.target.closest('[hidden]')) {
+      const next = this.dialog.open ? this.originalLink : this.stage;
+      next.focus({ preventScroll: true });
+    }
   }
 
   private revealThumbnail() {
@@ -363,7 +378,7 @@ export class ImageScrollerElement extends BaseElement {
     this.updateViewer();
     this.dialog.showModal();
     this.caption.setAttribute('aria-live', 'off');
-    this.previousOverflow = document.body.style.overflow;
+    this.previousOverflow ??= document.body.style.overflow;
     document.body.style.overflow = 'hidden';
   }
 

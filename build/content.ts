@@ -129,7 +129,10 @@ export function renderProfile(base: string): string {
     <p class="eyebrow">Profile / Resume</p><h1>${profile.name}</h1>
     <p class="profile-role">${escape(profile.role)}</p><p class="profile-location">${escape(profile.location)}</p>
     <p>${escape(profile.summary)}</p><p class="profile-availability">${escape(profile.availability)}</p>
-    <ul class="profile-contact">${profile.contacts.map(contact => `<li><span>${contact.label}</span> ${link(contact.href, contact.text, base)}</li>`).join('')}</ul>
+    <ul class="profile-contact">
+      ${profile.contacts.map(contact => `<li><span>${contact.label}</span> ${link(contact.href, contact.text, base)}</li>`).join('')}
+      <li class="print-only"><span>Portfolio</span> ${link(`${siteOrigin}/${pages.portfolio.path}`, 'Portfolio', base)}</li>
+    </ul>
     <div class="page-actions">${link(pages.portfolio.path, 'View my portfolio', base)} ${link('profile.md', 'Text / Markdown version', base)}</div>
     <p class="print-hint">Use your browser’s Print command to print this resume or save a PDF.</p>
     <nav class="section-nav" aria-label="Profile sections"><a href="#experience">Experience</a><a href="#selected-projects">Selected projects</a><a href="#skills">Skills</a><a href="#interests">Interests &amp; services</a></nav>
@@ -139,13 +142,13 @@ export function renderProfile(base: string): string {
       <div class="experience-entry__heading"><h3>${escape(job.title)}</h3><p>${escape(job.period)}</p></div>
       <p class="experience-context">${escape(job.context)}</p><p>${escape(job.description)}</p>
       <p class="experience-contribution">${escape(job.contribution)}</p>
-      ${job.id !== 'fintech' ? `<p>${link(`portfolio.html#${job.id}`, 'Related work samples', base)}</p>` : ''}
+      ${job.id !== 'fintech' ? `<p class="screen-only">${link(`portfolio.html#${job.id}`, 'Related work samples', base)}</p>` : ''}
     </section>`).join('\n')}
   </article>
   <article class="resume-section" id="selected-projects"><h2>Selected independent work</h2>
     ${selectedProjects.map(project => `<section class="resume-project"><h3>${link(project.id === 'end-of-blackjack' ? 'portfolio.html#end-of-blackjack' : project.links[0].href, project.name, base)}</h3>
       <p>${escape(project.description)}</p>${renderCredit(project.id)}</section>`).join('\n')}
-    <p>${link(pages.home.path, 'Explore more games and projects', base)}</p>
+    <p class="screen-only">${link(pages.home.path, 'Explore more games and projects', base)}</p>
   </article>
   <article class="resume-section" id="skills"><h2>Skills &amp; engineering areas</h2>
     <div class="resume-skills">${skillGroups(skills)}</div>
@@ -155,7 +158,7 @@ export function renderProfile(base: string): string {
   </article>
   <article class="resume-section" id="interests"><h2>Work I care about</h2><p>${escape(profile.interests)}</p>
     <h3>Freelance services</h3><ul>${services.map(service => `<li>${escape(service)}</li>`).join('')}</ul>
-    <p>${link('mailto:loren@bluehexagons.com', 'Get in touch about a role or project', base)}</p>
+    <p class="screen-only">${link('mailto:loren@bluehexagons.com', 'Get in touch about a role or project', base)}</p>
   </article>
   <section class="profile-elsewhere collection-header" aria-labelledby="elsewhere-heading"><h2 class="collection-heading" id="elsewhere-heading">Elsewhere</h2>
     <ul>${socialLinks.map(social => `<li>${link(social.href, `${social.label} — ${social.text}`, base)}</li>`).join('')}</ul>

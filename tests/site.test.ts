@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin } from '../src/site.ts';
@@ -38,7 +38,7 @@ test('every public page has complete generated metadata and base-aware assets', 
     assert.ok(html.includes(`rel="canonical" href="${siteOrigin}/${page.path}"`), page.path);
     assert.ok(html.includes(`property="og:url" content="${siteOrigin}/${page.path}"`), page.path);
     assert.ok(html.includes(`property="og:title" content="${escapeHtml(page.title)}"`), page.path);
-    assert.ok(html.includes(`href="${base}assets/icon.png"`), page.path);
+    assert.ok(html.includes(`rel="icon" sizes="64x64" type="image/png" href="${base}assets/icon.png"`), page.path);
     assert.doesNotMatch(html, /<!-- site:|%BASE_URL%/);
     // Links and assets must resolve to real artifacts, including original media
     // used by gallery fallbacks and files copied unchanged from public/.
@@ -48,6 +48,18 @@ test('every public page has complete generated metadata and base-aware assets', 
       assert.ok(existsSync(resolve('dist', path)), url);
     }
   }
+});
+
+test('site fonts and their license ship locally under the hosting base', () => {
+  const css = globSync('assets/*.css', { cwd: 'dist' }).map(readOutput).join('\n');
+  assert.doesNotMatch(css, /url\(["']?https?:/);
+  const fonts = [...css.matchAll(/url\(["']?([^"')]+\.woff2)["']?\)/g)].map(match => match[1]);
+  assert.ok(fonts.length > 0);
+  for (const font of fonts) {
+    assert.ok(font.startsWith(base), font);
+    assert.ok(existsSync(resolve('dist', font.slice(base.length))), font);
+  }
+  assert.match(readOutput('assets/fira-sans-license.txt'), /SIL OPEN FONT LICENSE/);
 });
 
 test('public page IDs are unique and internal fragment links resolve', () => {
@@ -161,7 +173,7 @@ test('portfolio content retains career details, guide anchors, and usable galler
       for (const [, attrs] of images) {
         assert.match(attrs, /alt="[^"]+"/);
         const source = attrs.match(/src="([^"]+)"/)![1];
-        assert.ok(source.startsWith(base), source);
+        assert.ok(source.startsWith(`${base}assets/thumbs/`), source);
         assert.ok(existsSync(resolve('dist', decodeURIComponent(source.slice(base.length)))), source);
       }
     }

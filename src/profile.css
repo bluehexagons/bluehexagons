@@ -175,14 +175,20 @@
   }
 }
 
+.print-only {
+  display: none;
+}
+
 @media print {
-  @page { margin: 16mm; }
+  @page { margin: 14mm; }
+
+  :root {
+    color-scheme: light;
+  }
 
   body {
-    color: #111;
     background: white;
-    font-family: Arial, sans-serif;
-    font-size: 10pt;
+    font: 10pt/1.35 Arial, sans-serif;
     overflow: visible;
   }
 
@@ -190,87 +196,96 @@
     width: 100%;
   }
 
+  .case-study-shell,
+  .case-study-shell * {
+    color: #111 !important;
+    text-shadow: none;
+  }
+
   .site-nav,
   .case-study-footer,
   .skip-link,
   .section-nav,
   .page-actions,
+  .eyebrow,
   .print-hint,
   .additional-skills,
-  .profile-elsewhere {
+  .profile-elsewhere,
+  .screen-only {
     display: none;
-  }
-
-  .page-intro {
-    padding: 0 0 12pt;
-  }
-
-  .page-intro h1 {
-    font-size: 26pt;
-    text-shadow: none;
-  }
-
-  .resume-section {
-    padding: 12pt 0;
   }
 
   .page-intro,
   .resume-section {
     margin: 0;
+    padding: 0;
     border: 0;
-    border-radius: 0;
     box-shadow: none;
     background: none;
     backdrop-filter: none;
   }
 
+  .page-intro h1 {
+    font-size: 24pt;
+  }
+
+  .page-intro > p:not(.eyebrow),
+  .resume-section p,
+  .resume-section li {
+    max-width: none;
+    margin-top: 4pt;
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+
+  .profile-heading > p.profile-role {
+    font-size: 12pt;
+    font-weight: bold;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  .profile-contact {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 8pt;
+    gap: 6pt 20pt;
+  }
+
+  .profile-contact a {
+    min-height: 0;
+  }
+
+  .profile-contact a[href^="https:"] {
+    font-size: 0;
+  }
+
+  .profile-contact a[href^="https:"]::after {
+    content: attr(href);
+    font-size: 10pt;
+  }
+
   .resume-section h2 {
-    font-size: 15pt;
-    margin-bottom: 14pt;
+    margin: 14pt 0 8pt;
+    border-bottom: 1pt solid #777;
+    font-size: 14pt;
     break-after: avoid;
-    text-shadow: none;
   }
 
   .resume-section h3 {
     font-size: 11pt;
     break-after: avoid;
-    text-shadow: none;
-  }
-
-  .page-intro p,
-  .resume-section p {
-    margin-top: 7pt;
-  }
-
-  .page-intro > p:not(.eyebrow) {
-    max-width: none;
-    margin-top: 6pt;
-    font-size: 10pt;
-    line-height: 1.4;
-  }
-
-  .profile-heading > .profile-role {
-    font-size: 12pt;
-  }
-
-  .resume-section p,
-  .resume-section li {
-    line-height: 1.4;
   }
 
   .experience-entry__heading p,
   .experience-entry .experience-context,
-  .experience-contribution,
-  .contribution {
+  .experience-entry .experience-contribution,
+  .contribution,
+  .contribution p,
+  .resume-skills li {
     font-size: 9pt;
-  }
-
-  .profile-contact {
-    margin-top: 12pt;
-  }
-
-  .profile-contact a {
-    min-height: 0;
   }
 
   .experience-entry,
@@ -280,25 +295,69 @@
     break-inside: avoid;
   }
 
-  .experience-entry + .experience-entry,
-  .resume-project + .resume-project {
-    margin-top: 12pt;
-    padding-top: 10pt;
+  .experience-entry + .experience-entry {
+    margin-top: 10pt;
+    padding-top: 8pt;
   }
 
-  .resume-skills {
-    gap: 14pt;
+  #selected-projects {
+    break-before: page;
+  }
+
+  .resume-project + .resume-project {
+    border: 0;
+    margin-top: 7pt;
+    padding-top: 0;
   }
 
   .contribution {
-    margin: 7pt 0;
+    margin: 3pt 0;
+    padding-left: 6pt;
     border-color: #555;
+    line-height: 1.35;
+  }
+
+  .contribution strong::after {
+    content: ' · ';
+  }
+
+  #interests h3 {
+    margin-top: 6pt;
   }
 
   .contribution strong,
-  .resume-section *,
-  .profile-heading *,
-  .case-study-shell a {
-    color: #111 !important;
+  .contribution p,
+  .contribution a {
+    display: inline;
+  }
+
+  .resume-skills {
+    gap: 8pt 14pt;
+  }
+
+  .resume-skills ul,
+  #interests ul {
+    display: block;
+    padding: 0;
+    margin-top: 3pt;
+  }
+
+  .resume-skills li,
+  #interests li {
+    display: inline;
+  }
+
+  .resume-skills li + li::before,
+  #interests li + li::before {
+    content: ' · ';
+  }
+
+  .engineering-areas {
+    margin: 8pt 0;
+    padding-left: 12pt;
+  }
+
+  .engineering-areas li + li {
+    margin-top: 2pt;
   }
 }

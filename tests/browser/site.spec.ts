@@ -26,6 +26,31 @@ test.describe('without JavaScript', () => {
   });
 });
 
+test('the skip link moves keyboard focus past primary navigation', async ({ page }) => {
+  await page.goto('./');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Skip to main content' });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await skip.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
+});
+
+test('the printable profile keeps project credits and full web addresses', async ({ page }) => {
+  await page.goto('profile.html');
+  const portfolio = page.locator('.profile-contact .print-only');
+  await expect(portfolio).toBeHidden();
+  await page.emulateMedia({ media: 'print' });
+  await expect(portfolio).toBeVisible();
+  await expect(page.locator('.site-nav')).toBeHidden();
+  await expect(page.getByText('Related work samples').first()).toBeHidden();
+  await expect(page.getByRole('link', { name: 'Music by kikiala' })).toBeVisible();
+  const addresses = await page.locator('.profile-contact a[href^="https:"]').evaluateAll(links =>
+    links.map(link => getComputedStyle(link, '::after').content.replaceAll('"', '')));
+  expect(addresses).toContain('https://bluehexagons.com/portfolio.html');
+  expect(addresses).toContain('https://github.com/bluehexagons');
+});
+
 test('home galleries browse images and open the original in the viewer', async ({ page }) => {
   await page.goto('./');
   const gallery = page.getByRole('region', { name: 'Antistatic gallery' });
@@ -33,7 +58,7 @@ test('home galleries browse images and open the original in the viewer', async (
   const stage = gallery.getByRole('link', { name: /^Enlarge image 2:/ });
   await stage.click();
   const dialog = page.getByRole('dialog', { name: 'Antistatic gallery — enlarged view' });
-  await expect(dialog.getByRole('link', { name: 'Open original image (opens in a new tab)' })).toHaveAttribute('href', /\/assets\/antistatic\/antistatic-0.10-platforms\.png$/);
+  await expect(dialog.getByRole('link', { name: 'Open original image (opens in a new tab)' })).toHaveAttribute('href', /\/assets\/antistatic\/antistatic-0\.10-platforms\.png$/);
   await dialog.getByRole('button', { name: 'Close enlarged view' }).click();
   await expect(stage).toBeFocused();
 });
@@ -103,6 +128,37 @@ test('video playback loads only on activation and stops when changing images', a
   await gallery.getByRole('button', { name: 'Next image', exact: true }).click();
   await expect(gallery.locator('iframe')).toHaveCount(0);
   await expect(gallery.getByRole('link', { name: /^Enlarge image 3:/ })).toBeVisible();
+});
+
+test('keyboard navigation keeps focus when video controls disappear', async ({ page }) => {
+  await page.goto('antistatic.html');
+  const gallery = page.locator('image-scroller[aria-label="Antistatic"]');
+  await gallery.getByRole('button', { name: /^Show video 2:/ }).click();
+  await gallery.getByRole('button', { name: 'Play video', exact: true }).press('ArrowRight');
+  const image = gallery.getByRole('link', { name: /^Enlarge image 3:/ });
+  await expect(image).toBeFocused();
+  await image.press('Enter');
+  const dialog = gallery.getByRole('dialog');
+  await dialog.getByRole('button', { name: 'Previous image' }).click();
+  await dialog.getByRole('button', { name: 'Play video' }).press('ArrowLeft');
+  await expect(dialog.getByRole('link', { name: /^Open original image/ })).toBeFocused();
+});
+
+test('browsing to Air Dash Online loads the still thumbnail until the animation is selected', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', request => {
+    if (request.url().endsWith('.gif')) requests.push(new URL(request.url()).pathname);
+  });
+  await page.goto('portfolio.html#air-dash-online');
+  const gallery = page.locator('image-scroller[aria-label="Air Dash Online"]');
+  const animation = gallery.getByRole('button', { name: /^Show image 2:/ });
+  await animation.scrollIntoViewIfNeeded();
+  await expect(animation.locator('img')).toHaveJSProperty('complete', true);
+  expect(requests).toHaveLength(1);
+  expect(requests[0]).toContain('/assets/thumbs/ado/');
+  await animation.click();
+  await expect(gallery.locator('.gallery__image')).toHaveAttribute('src', /\/assets\/ado\/.+\.gif$/);
+  await expect.poll(() => requests.length).toBe(2);
 });
 
 test('fragment links reveal collapsed destinations, including the current fragment', async ({ page }) => {

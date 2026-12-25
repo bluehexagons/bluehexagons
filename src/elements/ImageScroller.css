@@ -101,6 +101,10 @@
 
 .gallery__loading {
   position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
   color: #b4c9d2;
   font-size: 0.9rem;
 }
@@ -227,6 +231,10 @@
 .gallery__thumbnail[aria-pressed='true'] {
   border-color: var(--gallery-accent);
   background: #153846;
+}
+
+.gallery__thumbnail_number--video::before {
+  content: '▶ ';
 }
 
 .gallery__thumbnail_number {
