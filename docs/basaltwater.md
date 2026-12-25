@@ -26,8 +26,9 @@ for CI execution and runtime selection. GitHub Actions uses native commands.
 ## Site deployment
 
 The committed manifest runs `npm ci && npm run build` and serves `dist/` at `/`,
-using `.nvmrc` for Node selection. GitHub Pages builds separately for
-`/bluehexagons/`; do not use that base for the root domain.
+using `.nvmrc` for Node selection. The optional GitHub Pages workflow builds separately
+for `/bluehexagons/`. Keep that base separate from the root domain. Check the
+deployment status and actual URL independently of repository checks.
 
 On a configured controller, validate deployment inputs with a dry run:
 

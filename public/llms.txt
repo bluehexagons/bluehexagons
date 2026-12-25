@@ -2,7 +2,7 @@
 
 > Software engineer and indie game developer building games, web software, and infrastructure.
 
-Primary site: https://bluehexagons.com/. GitHub Pages hosts a static copy.
+The primary site is https://bluehexagons.com/.
 Use the sources below for specific claims; client work is described only at a
 public, high level.
 
