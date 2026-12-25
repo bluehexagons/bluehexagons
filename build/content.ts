@@ -1,4 +1,4 @@
-import { githubRepositoryUrl, projects, projectCredits, repositoryGroups, workSamples, type Project, type ProjectImage } from '../src/content/projects.ts';
+import { antistaticGallery, githubRepositoryUrl, projects, projectCredits, repositoryGroups, workSamples, type Project, type ProjectImage } from '../src/content/projects.ts';
 import { additionalSkills, engineeringAreas, experience, profile, services, skills, socialLinks } from '../src/content/profile.ts';
 import { pages, resolveSitePath, siteOrigin } from '../src/site.ts';
 import { escapeHtml as escape } from './html.ts';
@@ -20,7 +20,7 @@ export function renderCredit(id: string, compact = false): string {
 
 function renderGallery(label: string, images: readonly ProjectImage[], base: string, compact = false): string {
   return `<image-scroller aria-label="${escape(label)}"${compact ? ' compact' : ''}>
-    ${images.map(image => `<a href="${escape(resolveSitePath(image.path, base))}">
+    ${images.map(image => `<a href="${escape(image.video ?? resolveSitePath(image.path, base))}">
       <img src="/${escape(image.path.replace('assets/', 'assets/thumbs/'))}" alt="${escape(image.alt)}"${image.caption ? ` title="${escape(image.caption)}"` : ''} loading="lazy" decoding="async" />
       <span class="gallery-fallback-caption">${escape(image.caption ?? image.alt)}</span>
     </a>`).join('\n')}
@@ -89,6 +89,15 @@ export function renderProjectRepositories(base: string): string {
   </article>`).join('\n');
 }
 
+export function renderGameLinks(project: Project, base: string): string {
+  const links = project.links.filter(item => item.href.startsWith('https://'));
+  return `<ul class="flex_list">${links.map(item => `<li>${link(item.href, item.label, base)}</li>`).join(' ')}</ul>`;
+}
+
+export function renderAntistaticGallery(base: string): string {
+  return renderGallery(projects.antistatic.name, antistaticGallery, base);
+}
+
 export function renderBlackjackDetail(base: string): string {
   const project = projects.blackjack;
   return `<article id="${project.id}">
@@ -96,7 +105,7 @@ export function renderBlackjackDetail(base: string): string {
     ${renderCredit(project.id)}
     <p class="description">${escape(project.description)}</p>
     ${renderGallery('End of Blackjack work samples', project.images, base)}
-    <p>${link(project.links[0].href, project.links[0].label, base)}</p>
+    ${renderGameLinks(project, base)}
   </article>`;
 }
 

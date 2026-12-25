@@ -39,7 +39,7 @@ export const pages = {
     layout: 'portfolio',
     path: 'antistatic.html',
     title: 'Antistatic - bluehexagons',
-    description: 'Antistatic is a crisp, uncompromising platform fighter focused on exploring competitive mechanics.',
+    description: 'A platform fighter for Windows and Linux by Loren Crain. Find the game, character moves, controller setup, and details of its custom C and TypeScript engine.',
     label: 'Antistatic',
     sitemap: true,
   },

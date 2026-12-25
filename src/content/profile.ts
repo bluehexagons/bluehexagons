@@ -2,7 +2,7 @@ export const profile = {
   name: 'Loren Crain',
   role: 'Software engineer & indie game developer',
   location: 'Southwest Missouri, USA · Central time',
-  summary: 'I build web software, games, and the infrastructure behind them. My professional experience spans financial technology, e-commerce, and games; my independent work covers product engineering through deployment and operations.',
+  summary: 'I build web applications, games, and the infrastructure behind them. My work ranges from financial software and e-commerce editors to game engines and Linux deployment tools.',
   availability: 'Open to engineering roles, freelance work, and contracts.',
   interests: 'I’m especially interested in engineering work for nonprofits, wildlife conservation and environmental efforts, expanding access to science and technology, and human rights causes.',
   agentExperience: 'Across contract and independent work, I have used Codex, Claude Code, GitHub Copilot, Cursor, OpenCode, and T3 Code to develop complex systems.',
@@ -18,18 +18,18 @@ export const experience = [
     id: 'fintech', title: 'Financial technology contractor', period: 'Contract work',
     context: 'Production web applications · Client unnamed',
     description: 'Built features for production websites using AWS Lambda, Cognito, DynamoDB, Amplify, CloudWatch, Route 53, IAM, and Secrets Manager.',
-    contribution: 'Contract engineering; client and product details are kept private.',
+    contribution: 'I keep client and product details private.',
   },
   {
     id: 'zazzle', title: 'Senior UI Engineer @ Zazzle.com', period: 'Jun 2019 – Sep 2023',
     context: 'E-commerce · Engineering teams',
     description: 'Built and maintained public-facing frontend features and internal tools using TypeScript, React, Redux/Sagas, and C#. Work included rich content, image presentation, a Slate rich-text editor, and an internal table editor I designed and implemented.',
-    contribution: 'Team work, with individual ownership of editor features and internal tooling.',
+    contribution: 'I owned editor features and internal tools within the frontend team.',
   },
   {
     id: 'dexter', title: 'Application Developer @ Dexter Solutions', period: 'Feb 2014 – Jun 2018',
     context: 'Business systems · Two-person engineering team',
-    description: 'Developed bespoke pages and utilities using Go, SQL Server, and TypeScript; enhanced legacy PHP and JavaScript systems and third-party software; administered Linux servers for the company and clients.',
+    description: 'Built pages and utilities with Go, SQL Server, and TypeScript. Maintained PHP and JavaScript applications and administered Linux servers for the company and its clients.',
     contribution: 'Shared development and systems administration responsibilities with another engineer.',
   },
   {
@@ -57,24 +57,24 @@ export const engineeringAreas = [
 export const services = ['Website design & hosting', 'Software & game development', 'Full-stack web development', 'General technical consulting'];
 
 export const additionalSkills = [
-  { title: 'Frontend web development', items: ['TypeScript', 'JavaScript', 'Electron', 'React', 'Web Components', 'Vite', 'HTML', 'CSS', 'Jest', 'Storybook', 'Node-API', 'slate', 'ESLint'] },
-  { title: 'Software engineering', items: ['C#', 'Python', 'Rust', 'git', 'SQL Server', 'PostgreSQL', 'SQLite', 'Auth systems', 'REST APIs'] },
+  { title: 'Frontend web development', items: ['TypeScript', 'JavaScript', 'Electron', 'React', 'Web Components', 'Vite', 'HTML', 'CSS', 'Jest', 'Storybook', 'Node-API', 'Slate', 'ESLint'] },
+  { title: 'Software engineering', items: ['C#', 'Python', 'Rust', 'Git', 'SQL Server', 'PostgreSQL', 'SQLite', 'Auth systems', 'REST APIs'] },
   { title: 'Game development', items: ['Godot', 'Unreal Engine', 'GDScript', 'TypeScript', 'C#', 'Blender', 'Unity', 'WebGL', 'OpenGL', 'HTML5 Canvas', 'Steam publishing', 'itch.io publishing', 'Game design', 'Controller input', 'Custom engines', 'Internationalization'] },
-  { title: 'Systems', items: ['Bash', 'vim/neovim', 'Linux administration', 'Proxmox VE', 'Networking', 'Hardware', 'VMs/VPS', 'Containers', 'TrueNAS', 'OPNsense', 'PowerShell'] },
-  { title: 'Tools and software', items: ['Linux', 'Windows', 'Mac OS', 'Visual Studio', 'VS Code', 'ffmpeg', 'RDP', 'Trello', 'Bitbucket', 'GitHub', 'Jira', 'Jenkins'] },
+  { title: 'Systems', items: ['Bash', 'Vim / Neovim', 'Linux administration', 'Proxmox VE', 'Networking', 'Hardware', 'VMs/VPS', 'Containers', 'TrueNAS', 'OPNsense', 'PowerShell'] },
+  { title: 'Tools and software', items: ['Linux', 'Windows', 'macOS', 'Visual Studio', 'VS Code', 'FFmpeg', 'RDP', 'Trello', 'Bitbucket', 'GitHub', 'Jira', 'Jenkins'] },
   { title: 'Amazon Web Services', items: ['Lambda', 'Cognito', 'DynamoDB', 'AWS Amplify', 'CloudWatch', 'Route 53', 'IAM', 'Secrets Manager'] },
   { title: 'Other engineering', items: ['3D printing', 'Soldering', 'Reverse engineering', 'Electrical engineering', 'Embedded devices', 'Raspberry Pi'] },
   { title: 'Other interests', items: ['Nature photography', 'Music', 'Languages', 'PC games', 'Speedcubing', '2D animation', '3D modeling', 'SSBM', 'Mechanical keyboards', 'Distro hopping', 'Manufacturing'] },
-  { title: 'More stuff I use', items: ['Digital Ocean', 'Cloudflare', 'Scoop', 'Debian', 'Fedora', 'Linux Mint', 'Android', 'Steam', 'Steam Deck'] },
+  { title: 'More stuff I use', items: ['DigitalOcean', 'Cloudflare', 'Scoop', 'Debian', 'Fedora', 'Linux Mint', 'Android', 'Steam', 'Steam Deck'] },
 ];
 
 export const socialLinks = [
   { href: 'https://bsky.app/profile/bluehexagons.com', label: 'Bluesky', text: '@bluehexagons.com' },
   { href: 'https://bluehexagons.itch.io/', label: 'itch.io', text: 'bluehexagons' },
   { href: 'https://www.youtube.com/@bluehexagons', label: 'YouTube', text: '@bluehexagons' },
-  { href: 'https://www.youtube.com/@bluehexagons2', label: '2nd YouTube', text: '@bluehexagons2' },
+  { href: 'https://www.youtube.com/@bluehexagons2', label: 'Second YouTube channel', text: '@bluehexagons2' },
   { href: 'https://ko-fi.com/bluehexagons', label: 'Ko-fi', text: 'bluehexagons' },
-  { href: 'https://twitter.com/bluehexagons', label: 'Birdsite', text: '@bluehexagons' },
+  { href: 'https://x.com/bluehexagons', label: 'X (Twitter)', text: '@bluehexagons' },
   { href: 'https://www.twitch.tv/thisterral', label: 'Twitch', text: 'thisTerral' },
   { href: 'https://mastodon.gamedev.place/@terral', label: 'Mastodon', text: '@terral@mastodon.gamedev.place' },
   { href: 'https://linktr.ee/bluehexagons', label: 'Linktree', text: 'bluehexagons' },

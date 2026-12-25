@@ -86,7 +86,7 @@ coverage have not been established.
 ## Content and architecture
 
 The site uses Vite’s multipage mode. All public pages contain their content and
-navigation in static HTML; the homepage and profile need no JavaScript.
+navigation in static HTML; the homepage and profile remain usable without JavaScript.
 
 | Source | Purpose |
 | --- | --- |
@@ -109,6 +109,8 @@ Shared content markers:
   `site:projects:collaborative`, `site:projects:past`: homepage collections.
 - `site:credit:PROJECT-ID`: contribution credits.
 - `site:project-repositories`: public repositories and category navigation.
+- `site:gallery:antistatic`, `site:gallery:foodguide`, `site:gallery:work-samples`
+  and `site:stores:antistatic` use the shared project media and links.
 - `site:profile` and `site:person`: the resume and its structured data.
 
 Use these inside HTML comments, for example `<!-- site:credit:antistatic -->`.

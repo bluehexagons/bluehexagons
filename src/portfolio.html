@@ -27,28 +27,13 @@
 <!-- site:credit:antistatic -->
 
         <p class="description">
-          A competitive platform fighter built on a custom C and TypeScript engine.
-
-           Read more at <a href="%BASE_URL%antistatic.html">the main Antistatic page.</a>
+          I built a platform fighter in C and TypeScript. For version 0.10, I overhauled the graphics engine,
+          added procedural textures, and gave each stage a new environment.
+          <a href="%BASE_URL%antistatic.html">Explore the game and its mechanics.</a>
         </p>
 
         <div class="widest center">
-          <image-scroller aria-label="Antistatic">
-            <a href="%BASE_URL%assets/antistatic/boxart.png"><img src="/assets/thumbs/antistatic/boxart.png" title="Antistatic's Steam box art"  alt="Antistatic's Steam box art" loading="lazy" decoding="async" /><span class="gallery-fallback-caption">Antistatic's Steam box art</span></a>
-            <a href="https://youtu.be/GtGyPGYhTdE?si=AbhJgwcNC9TpAteq"><img
-              data-link-override="https://youtu.be/GtGyPGYhTdE?si=AbhJgwcNC9TpAteq"
-              title="Antistatic 0.7 combo video trailer."
-              src="/assets/thumbs/antistatic/eztrailer_4-00.00.01.149.png"
-             alt="Antistatic 0.7 combo video trailer." loading="lazy" decoding="async" /><span class="gallery-fallback-caption">Antistatic 0.7 combo video trailer.</span></a>
-            <a href="%BASE_URL%assets/antistatic/Screenshot 2023-11-16 135339.png"><img
-              src="/assets/thumbs/antistatic/Screenshot 2023-11-16 135339.png"
-              title="Antistatic 0.8 open alpha, November 2023."
-             alt="Two fighters on a floating platform." loading="lazy" decoding="async" /><span class="gallery-fallback-caption">Antistatic 0.8 open alpha, November 2023.</span></a>
-            <a href="%BASE_URL%assets/antistatic/wheeeemodels.png"><img
-              src="/assets/thumbs/antistatic/wheeeemodels.png"
-              title="A screenshot showing a graphics engine test. It uses public domain high-detail models of a DSLR or mirrorless camera, and a rolling coffee cart."
-             alt="A screenshot showing a graphics engine test. It uses public domain high-detail models of a DSLR or mirrorless camera, and a rolling coffee cart." loading="lazy" decoding="async" /><span class="gallery-fallback-caption">A screenshot showing a graphics engine test. It uses public domain high-detail models of a DSLR or mirrorless camera, and a rolling coffee cart.</span></a>
-          </image-scroller>
+          <!-- site:gallery:antistatic -->
         </div>
 
         <ul class="flex_list flex_list__background">
@@ -61,15 +46,15 @@
         <expandable-section aria-label="Show more Antistatic details">
           <ul class="flex_list flex_list__background">
             <li>Shaders: GLES</li>
-            <li>Server OS: Ubuntu</li>
+            <li>Server OS: Linux</li>
             <li>Graphics: OpenGL</li>
             <li>Bespoke graphics engine</li>
             <li>Dynamic sound engine</li>
             <li>Custom physics engine</li>
             <li>Uncapped player count</li>
             <li>Latency-optimized rendering and input processing</li>
-            <li>Font atlassing in C</li>
-            <li>Delay-based P2P UDP netcode</li>
+            <li>Dynamic font atlas in C</li>
+            <li>Peer-to-peer UDP with experimental rollback</li>
             <li>Custom build system: Bash, PowerShell</li>
           </ul>
 
@@ -162,8 +147,8 @@
 <!-- site:credit:foodguide -->
 
         <p class="description">
-          The Unofficial Don't Starve Food Guide is a simple static JavaScript-powered app that provides several helpful food-related
-          tools for the Don't Starve series of games.
+          Pick four ingredients to see what the crock pot will make, or enter your inventory to find possible recipes.
+          The guide also compares the health and hunger benefits of different combinations.
         </p>
 
         <div class="widest center">
@@ -176,16 +161,14 @@
           <li>CSS</li>
           <li>Open-source</li>
           <li>
-            <a href="https://github.com/bluehexagons/foodguide" target="_blank" rel="noopener noreferrer">100+ stars on GitHub<span class="link__new-tab"> (opens in a new tab)</span></a>
+            <a href="https://github.com/bluehexagons/foodguide" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="link__new-tab"> (opens in a new tab)</span></a>
           </li>
         </ul>
 
         <expandable-section aria-label="Show more Food Guide details">
           <p>
-            The open-source <a href="https://foodguide.bluehexagons.com" target="_blank" rel="noopener noreferrer">Food Guide<span class="link__new-tab"> (opens in a new tab)</span></a> (
-            <a href="https://github.com/bluehexagons/foodguide" target="_blank" rel="noopener noreferrer">on GitHub<span class="link__new-tab"> (opens in a new tab)</span></a>) was created to simulate the in-game
-            crock pot, which crafts different dishes depending on what four ingredients are chosen. It expanded to include more tools,
-            and has been maintained since Don't Starve was in Early Access.
+            I started the <a href="https://foodguide.bluehexagons.com">Food Guide</a> while Don’t Starve was in Early Access.
+            The <a href="https://github.com/bluehexagons/foodguide-app">Electron desktop edition</a> bundles the guide for offline use.
           </p>
         </expandable-section>
       </article>
@@ -196,7 +179,7 @@
         </h3>
 <!-- site:credit:website -->
 
-        <p class="description">You Are Here. And I appreciate you.</p>
+        <p class="description">I built this portfolio so you can read it, browse screenshots, and print my resume with JavaScript turned off.</p>
 
         <ul class="flex_list flex_list__background">
           <li>TypeScript</li>
@@ -205,7 +188,7 @@
           <li>Web Components</li>
           <li>Vite</li>
           <li>Node.js</li>
-          <li>Ubuntu</li>
+          <li>Linux</li>
           <li>Bash</li>
           <li>
             <a href="https://github.com/bluehexagons/bluehexagons" target="_blank" rel="noopener noreferrer">On GitHub<span class="link__new-tab"> (opens in a new tab)</span></a>
@@ -214,8 +197,9 @@
 
         <expandable-section aria-label="Show more website details">
           <p>
-            The main site runs on a Linux server behind nginx. This TypeScript and web components frontend also builds as a static
-            site for GitHub Pages, with the optional shop kept separate from that build.
+            Vite builds static HTML for the main site and GitHub Pages. Web Components add keyboard navigation,
+            swipe gestures, and enlarged views to the image galleries. One set of career records generates both the
+            <a href="%BASE_URL%profile.html">printable resume</a> and its <a href="%BASE_URL%profile.md">Markdown version</a>.
           </p>
         </expandable-section>
       </article></section>
@@ -231,7 +215,7 @@
         </h3>
 <!-- site:credit:zazzle -->
 
-        <p class="description">I worked on most parts of the Zazzle.com frontend codebase, and built some internal tools.</p>
+        <p class="description">I worked on image presentation, interactive hotspots, and the content management system for Zazzle.com.</p>
 
         <div class="widest center">
           <image-scroller aria-label="Zazzle web and editing tools">
@@ -258,10 +242,10 @@
         <ul class="flex_list flex_list__background">
           <li>TypeScript</li>
           <li>React</li>
-          <li>SASS</li>
+          <li>Sass</li>
           <li>C#</li>
           <li>Redux/Sagas</li>
-          <li>slate</li>
+          <li>Slate</li>
           <li>SQL</li>
           <li>Responsive design</li>
           <li>Accessibility</li>
@@ -286,8 +270,8 @@
 <!-- site:credit:dexter -->
 
         <p class="description">
-          For most of the time, I was part of a two-person team responsible for any dev or sysadmin work that came up for the company
-          or clients. Worked on big old systems with a lot of data.
+          I worked on business systems that held large volumes of data. My work ranged from maintaining legacy
+          applications to building new tools and administering Linux servers for Dexter and its clients.
         </p>
 
         <ul class="flex_list flex_list__background">
@@ -298,7 +282,7 @@
           <li>JavaScript</li>
           <li>HTML</li>
           <li>CSS</li>
-          <li>OAUTH integration</li>
+          <li>OAuth integration</li>
           <li>Linux system administration</li>
         </ul>
 
@@ -344,7 +328,7 @@
           <li>Custom 2D collision system</li>
           <li>Technical animation</li>
           <li>Rapid prototyping</li>
-          <li>git</li>
+          <li>Git</li>
         </ul>
 
         <expandable-section aria-label="Show more Air Dash Online details">

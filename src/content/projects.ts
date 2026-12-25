@@ -1,5 +1,5 @@
 export type Credit = { label: string; detail: string; contributors?: { label: string; href: string }[] };
-export type ProjectImage = { path: string; alt: string; caption?: string };
+export type ProjectImage = { path: string; alt: string; caption?: string; video?: string };
 export type Project = {
   id: string;
   name: string;
@@ -10,21 +10,38 @@ export type Project = {
   links: { href: string; label: string }[];
 };
 
+const antistaticClash = {
+  path: 'assets/antistatic/antistatic-0.10-clash.png',
+  alt: 'A yellow fighter lands a hit on a silver opponent in a metal corridor.',
+  caption: 'Antistatic 0.10. Each stage has a new environment with procedural textures.',
+};
+const antistaticPlatforms = {
+  path: 'assets/antistatic/antistatic-0.10-platforms.png',
+  alt: 'Fighters battle across suspended platforms in an industrial arena.',
+};
+
+export const antistaticGallery: ProjectImage[] = [
+  antistaticClash,
+  { ...antistaticPlatforms, caption: 'Watch the Antistatic 0.10 launch trailer.', video: 'https://youtu.be/_Hz_YC2hBZA' },
+  { path: 'assets/antistatic/boxart.png', alt: 'Antistatic cover art with the game logo over an arena.' },
+  { path: 'assets/antistatic/Screenshot 2023-11-16 135339.png', alt: 'Two fighters on a floating platform.', caption: 'Antistatic 0.8 open alpha, November 2023.' },
+  { path: 'assets/antistatic/eztrailer_4-00.00.01.149.png', alt: 'Antistatic 0.7 gameplay.', caption: 'Watch the Antistatic 0.7 combo trailer.', video: 'https://youtu.be/GtGyPGYhTdE' },
+  { path: 'assets/antistatic/wheeeemodels.png', alt: 'Graphics engine test with detailed public domain models of a camera and a rolling coffee cart.' },
+];
+
 const goClickUrl = 'https://clicker.bluehexagons.com/';
 
 export const projects = {
   antistatic: {
     id: 'antistatic', name: 'Antistatic', category: 'Game · C and TypeScript',
-    description: 'A competitive platform fighter built on a custom C and TypeScript engine.',
+    description: 'A platform fighter for Windows and Linux, built on a custom C and TypeScript engine.',
     credit: { label: 'Solo project', detail: 'Game design, programming, custom engine, 3D art, animation, music, and sound by Loren Crain.' },
-    images: [
-      { path: 'assets/antistatic/Screenshot 2023-11-16 135339.png', alt: 'Two fighters on a floating platform.' },
-      { path: 'assets/antistatic/boxart.png', alt: 'Antistatic cover art with the game logo over an arena.' },
-    ],
+    images: [antistaticClash, antistaticPlatforms],
     links: [
       { href: 'antistatic.html', label: 'Game page' },
       { href: 'https://store.steampowered.com/app/944500/Antistatic', label: 'Steam' },
       { href: 'https://bluehexagons.itch.io/antistatic', label: 'itch.io' },
+      { href: 'https://bluehexagons.itch.io/antistatic/devlog/1886999/antistatic-010-launch', label: '0.10 release notes' },
       { href: '#antistatic-repositories', label: 'Repositories' },
     ],
   },
@@ -38,12 +55,13 @@ export const projects = {
     ],
     links: [
       { href: 'https://store.steampowered.com/app/3884650/End_of_Blackjack/', label: 'Steam' },
+      { href: 'https://bluehexagons.itch.io/end-of-blackjack', label: 'itch.io & demo' },
       { href: 'portfolio.html#end-of-blackjack', label: 'Work samples' },
     ],
   },
   foodguide: {
     id: 'foodguide', name: "Don’t Starve Food Guide", category: 'Game companion · JavaScript',
-    description: 'An unofficial crock pot simulator and food reference for the Don’t Starve games.',
+    description: 'An unofficial guide to the Don’t Starve games. Simulate a crock pot meal or find recipes you can make with the ingredients you have.',
     credit: { label: 'Primarily solo · Community contributions', detail: 'Created, maintained, and almost entirely developed by Loren Crain, with community contributions. An unofficial companion to Klei Entertainment’s Don’t Starve games.' },
     images: [
       { path: 'assets/project-screenshots/food-guide-simulator.webp', alt: 'Four selected ingredients and the Meatballs result in the crock pot simulator.' },
@@ -69,8 +87,8 @@ export const projects = {
   },
   basaltwater: {
     id: 'basaltwater', name: 'Basaltwater', category: 'Infrastructure · Linux',
-    description: 'A toolkit for Linux setup, web deployments, diagnostics, and development environments.',
-    credit: { label: 'Solo project', detail: 'Designed and maintained by Loren Crain; applied to this website, internal services, and workstations.' },
+    description: 'A toolkit for configuring Debian machines and Proxmox guests, deploying web services, and managing development environments.',
+    credit: { label: 'Solo project', detail: 'Loren Crain designed and maintains Basaltwater and uses it to run this site, internal services, and workstations.' },
     links: [
       { href: 'basaltwater.html', label: 'Case study' },
       { href: 'https://github.com/bluehexagons/basaltwater', label: 'Source' },
@@ -264,13 +282,13 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
       },
       {
         name: 'Tillpool', repository: 'tillpool', owner: 'Tillpool',
-        description: 'An offline-capable app for household and small-business bookkeeping, budgeting, and cash-flow planning.',
+        description: 'Household and small-business bookkeeping and cash-flow planning in the browser, on desktop, or on a self-hosted server.',
         demo: 'https://tillpool.github.io/tillpool/',
         screenshot: { path: 'assets/project-screenshots/tillpool.webp', alt: 'Tillpool’s overview showing fictional household and business balances and a reconciliation queue.' },
       },
       {
         name: 'Shoal Catalog', repository: 'shoal-catalog',
-        description: 'A collectibles catalogue with item photos, storage locations, and transaction history.',
+        description: 'A self-hosted collectibles catalogue with item photos, storage locations, printable labels, and transaction history.',
         demo: 'https://bluehexagons.github.io/shoal-catalog/', demoLabel: 'Offline edition',
         screenshot: showcaseScreenshots.shoalCatalog,
       },
@@ -282,7 +300,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
       },
       {
         name: 'Don’t Starve Food Guide Desktop', repository: 'foodguide-app',
-        description: 'A desktop edition of the recipe calculator and food reference.',
+        description: 'An offline Electron app that bundles the recipe calculator and food reference.',
       },
       {
         name: 'Pokémon Training Planner', repository: 'effort_values',
@@ -359,7 +377,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
       },
       {
         name: 'Next.js test site', repository: 'next_test',
-        description: 'A small test site built with Next.js.',
+        description: 'An archived experiment with Next.js.',
       },
       {
         name: 'C++ console prototype', repository: 'prototype_2_vscpp',

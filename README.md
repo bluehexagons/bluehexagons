@@ -1,25 +1,62 @@
 # Loren Crain / bluehexagons
 
-Software engineer and indie game developer in southwest Missouri. I build games,
-web applications, creative tools, and infrastructure.
+I’m a software engineer and indie game developer in southwest Missouri.
+I built the engine for [Antistatic](https://bluehexagons.com/antistatic.html),
+maintain the [Don’t Starve Food Guide](https://foodguide.bluehexagons.com),
+and use [Basaltwater](https://bluehexagons.com/basaltwater.html) to deploy this site and manage my servers.
 
 [Games & projects](https://bluehexagons.com/) ·
 [Portfolio](https://bluehexagons.com/portfolio.html) ·
-[Profile & resume](https://bluehexagons.com/profile.html)
+[Profile & resume](https://bluehexagons.com/profile.html) ·
+[Work with me](#work-with-me)
 
 ## Released games
 
-- [Antistatic](https://bluehexagons.com/antistatic.html) — A competitive platform fighter built on a custom C and TypeScript engine. Solo work including design, programming, art, animation, music, and sound.
-  [Steam](https://store.steampowered.com/app/944500/Antistatic) · [itch.io](https://bluehexagons.itch.io/antistatic) · [Humble](https://www.humblebundle.com/g/antistatic) · [Repositories](#antistatic-repositories)
-- [End of Blackjack](https://bluehexagons.com/portfolio.html#end-of-blackjack) — A first-person blackjack game set in a post-apocalyptic world, built in Godot. I developed the game. [kikiala](https://kikiala.bandcamp.com/) made the music.
-  [Steam](https://store.steampowered.com/app/3884650/End_of_Blackjack/)
+- [Antistatic](https://bluehexagons.com/antistatic.html) — A platform fighter for Windows and Linux, built on a custom C and TypeScript engine. Solo work including design, programming, art, animation, music, and sound.
+  [Steam](https://store.steampowered.com/app/944500/Antistatic) · [itch.io](https://bluehexagons.itch.io/antistatic) · [0.10 release notes](https://bluehexagons.itch.io/antistatic/devlog/1886999/antistatic-010-launch) · [Repositories](#antistatic-repositories)
+- [End of Blackjack](https://bluehexagons.com/portfolio.html#end-of-blackjack) — A first-person blackjack game set in a post-apocalyptic world, built in Godot. I designed and developed the game, with music by [kikiala](https://kikiala.bandcamp.com/).
+  [Steam](https://store.steampowered.com/app/3884650/End_of_Blackjack/) · [itch.io & demo](https://bluehexagons.itch.io/end-of-blackjack)
 
 ## Selected tools and applications
 
-- [Don’t Starve Food Guide](https://github.com/bluehexagons/foodguide) — An unofficial crock pot simulator and food reference for the Don’t Starve games. Created and maintained by me, with community contributions.
+- [Don’t Starve Food Guide](https://github.com/bluehexagons/foodguide) — An unofficial guide to the Don’t Starve games. Simulate a crock pot meal or find recipes you can make with the ingredients you have. Created and maintained by me, with community contributions.
   [Open the guide](https://foodguide.bluehexagons.com) · [Desktop edition](https://github.com/bluehexagons/foodguide-app)
 
+## Collaborative work
+
+- [Air Dash Online](https://bluehexagons.com/portfolio.html#air-dash-online) — A platform fighter prototype by JV5 Games, shown at Evo 2013. I was the sole programmer. Teammates handled art and design, with input from me on game mechanics and design.
+
+## Past projects
+
+- [Minimal Clicker](https://github.com/bluehexagons/rails_test) — An archived Ruby on Rails clicker with user accounts, superseded by [Go Click](https://clicker.bluehexagons.com/).
+
+## Experience
+
+My professional work spans financial technology, e-commerce, and games. At
+Zazzle, I built a Slate rich-text editor and designed an internal table editor.
+At Dexter Solutions, I shared application development and Linux administration
+with one other engineer. [See work samples](https://bluehexagons.com/portfolio.html#team-work).
+
+I work mainly with TypeScript, JavaScript, Go, C/C++, C#, SQL, React, Electron,
+Godot, AWS, and Linux. See my [resume](https://bluehexagons.com/profile.html) for details.
+
+## Work with me
+
+Open to engineering roles, freelance projects, and contracts. I’m especially
+interested in nonprofits, conservation, access to science and technology, and
+human rights.
+
+[Email](mailto:loren@bluehexagons.com) ·
+[LinkedIn](https://www.linkedin.com/in/loren-crain) ·
+[Bluesky](https://bsky.app/profile/bluehexagons.com) ·
+[itch.io](https://bluehexagons.itch.io/) ·
+[YouTube](https://www.youtube.com/@bluehexagons)
+
 ## Other public repositories
+
+[Games](#games-and-prototypes) · [Creative tools](#creative-tools) ·
+[Applications](#applications) · [Infrastructure](#infrastructure) ·
+[Antistatic](#antistatic-repositories) · [Experiments](#other-experiments)
 
 ### Games and prototypes
 
@@ -67,13 +104,13 @@ web applications, creative tools, and infrastructure.
   [Open in browser](https://soapbook.github.io/BalancedBatches/)
 - [Soapbook](https://github.com/soapbook/Soapbook) — A browser notebook for comparing bar soap recipes, calculating formulas, and tracking how batches cure.
   [Open in browser](https://soapbook.github.io/Soapbook/)
-- [Tillpool](https://github.com/Tillpool/tillpool) — An offline-capable app for household and small-business bookkeeping, budgeting, and cash-flow planning.
+- [Tillpool](https://github.com/Tillpool/tillpool) — Household and small-business bookkeeping and cash-flow planning in the browser, on desktop, or on a self-hosted server.
   [Open in browser](https://tillpool.github.io/tillpool/)
-- [Shoal Catalog](https://github.com/bluehexagons/shoal-catalog) — A collectibles catalogue with item photos, storage locations, and transaction history.
+- [Shoal Catalog](https://github.com/bluehexagons/shoal-catalog) — A self-hosted collectibles catalogue with item photos, storage locations, printable labels, and transaction history.
   [Offline edition](https://bluehexagons.github.io/shoal-catalog/)
 - [PC & Server Register](https://github.com/bluehexagons/pc-server-register) — A static dashboard for planning hardware purchases and tracking inventory and budgets.
   [Open dashboard](https://bluehexagons.github.io/pc-server-register/)
-- [Don’t Starve Food Guide Desktop](https://github.com/bluehexagons/foodguide-app) — A desktop edition of the recipe calculator and food reference.
+- [Don’t Starve Food Guide Desktop](https://github.com/bluehexagons/foodguide-app) — An offline Electron app that bundles the recipe calculator and food reference.
 - [Pokémon Training Planner](https://github.com/bluehexagons/effort_values) — A Pokémon battle-yield search and training tracker for Generations I–IX.
   [Open in browser](https://bluehexagons.github.io/effort_values/)
 - [Python Tournament Database](https://github.com/bluehexagons/python_tdb) — A 2012 Python prototype for storing tournament brackets, results, and Elo ratings.
@@ -81,7 +118,7 @@ web applications, creative tools, and infrastructure.
 
 ### Infrastructure
 
-- [Basaltwater](https://github.com/bluehexagons/basaltwater) — A toolkit for Linux setup, web deployments, diagnostics, and development environments.
+- [Basaltwater](https://github.com/bluehexagons/basaltwater) — A toolkit for configuring Debian machines and Proxmox guests, deploying web services, and managing development environments.
   [Case study](https://bluehexagons.com/basaltwater.html)
 - [Basaltwater Guacamole](https://github.com/bluehexagons/basaltwater-guacamole) — Apache Guacamole RDP and SSH runtime builds for Basaltwater on Debian.
 - [Gomoose](https://github.com/bluehexagons/gomoose) — A Go web server for serving local files over HTTP and HTTPS.
@@ -100,38 +137,7 @@ web applications, creative tools, and infrastructure.
 
 - [terminalarg](https://github.com/bluehexagons/terminalarg) — A browser-based mock terminal with a virtual filesystem.
   [Open in browser](https://bluehexagons.github.io/terminalarg/index.htm)
-- [Next.js test site](https://github.com/bluehexagons/next_test) — A small test site built with Next.js.
+- [Next.js test site](https://github.com/bluehexagons/next_test) — An archived experiment with Next.js.
 - [C++ console prototype](https://github.com/bluehexagons/prototype_2_vscpp) — A Visual Studio console project modeled on classroom exercises.
 
 [All repositories](https://github.com/bluehexagons?tab=repositories)
-
-## Collaborative work
-
-- [Air Dash Online](https://bluehexagons.com/portfolio.html#air-dash-online) — A platform fighter prototype by JV5 Games, shown at Evo 2013. I was the sole programmer. Teammates handled art and design, with input from me on game mechanics and design.
-
-## Past projects
-
-- [Minimal Clicker](https://github.com/bluehexagons/rails_test) — An archived Ruby on Rails clicker with user accounts, superseded by [Go Click](https://clicker.bluehexagons.com/).
-
-## Experience
-
-My professional work spans financial technology, e-commerce, and games. At
-Zazzle, I built frontend features and internal tools, including a Slate rich-text
-editor.
-
-I work mainly with TypeScript, JavaScript, Go, C/C++, C#, SQL, React, Electron,
-Godot, AWS, and Linux. See my [resume](https://bluehexagons.com/profile.html) for details.
-
-## Work with me
-
-Open to engineering roles, freelance projects, and contracts. I’m especially
-interested in nonprofits, conservation, access to science and technology, and
-human rights.
-
-[Email](mailto:loren@bluehexagons.com) ·
-[LinkedIn](https://www.linkedin.com/in/loren-crain) ·
-[Bluesky](https://bsky.app/profile/bluehexagons.com) ·
-[itch.io](https://bluehexagons.itch.io/) ·
-[YouTube](https://www.youtube.com/@bluehexagons)
-
-[Site development guide](docs/development.md)

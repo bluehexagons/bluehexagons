@@ -23,6 +23,12 @@ Loren Crain developed Antistatic solo. End of Blackjack’s music is by
 He was Air Dash Online’s sole programmer; teammates handled art and design.
 The Don’t Starve Food Guide is almost entirely his work, with community contributions.
 
+## Games and tools
+
+- [Antistatic](https://bluehexagons.itch.io/antistatic) and [0.10 release notes](https://bluehexagons.itch.io/antistatic/devlog/1886999/antistatic-010-launch).
+- [End of Blackjack](https://bluehexagons.itch.io/end-of-blackjack) — Game and demo.
+- [Don’t Starve Food Guide](https://github.com/bluehexagons/foodguide) and [offline desktop edition](https://github.com/bluehexagons/foodguide-app).
+
 ## Source and design
 
 - [Website source](https://github.com/bluehexagons/bluehexagons) and [deployment manifest](https://github.com/bluehexagons/bluehexagons/blob/main/basaltwater.json).

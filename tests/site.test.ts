@@ -7,7 +7,7 @@ import { normalizeBasePath } from '../build/entries.ts';
 import { escapeHtml } from '../build/html.ts';
 import { renderProfileMarkdown } from '../build/content.ts';
 import { experience, profile, socialLinks } from '../src/content/profile.ts';
-import { githubRepositoryUrl, projects, projectCredits, repositoryGroups } from '../src/content/projects.ts';
+import { antistaticGallery, githubRepositoryUrl, projects, projectCredits, repositoryGroups } from '../src/content/projects.ts';
 
 const base = normalizeBasePath(process.env.VITE_BASE_PATH || '/');
 const readOutput = (path: string) => readFileSync(resolve('dist', path), 'utf8');
@@ -120,6 +120,24 @@ test('homepage and profile README include the same repository catalogue and demo
   }
   assert.match(html, /id="basaltwater"/);
   assert.match(html, /id="open-source"/);
+});
+
+test('game listings share public links and the Antistatic gallery has working video fallbacks', () => {
+  const readme = readFileSync('README.md', 'utf8');
+  const home = readOutput('index.html');
+  for (const [game, detail] of [[projects.antistatic, 'antistatic.html'], [projects.blackjack, 'portfolio.html']] as const) {
+    for (const { href } of game.links.filter(link => link.href.startsWith('https://'))) {
+      assert.ok(readme.includes(`](${href})`), href);
+      for (const html of [home, readOutput(detail)]) assert.ok(html.includes(`href="${href}"`), href);
+    }
+  }
+  for (const path of ['antistatic.html', 'portfolio.html']) {
+    const gallery = readOutput(path).split('<image-scroller aria-label="Antistatic">')[1]?.split('</image-scroller>')[0];
+    assert.ok(gallery, path);
+    for (const image of antistaticGallery) {
+      assert.ok(gallery.includes(`href="${image.video ?? resolveSitePath(image.path, base)}"`), image.path);
+    }
+  }
 });
 
 test('portfolio content retains career details, guide anchors, and usable gallery fallbacks', () => {

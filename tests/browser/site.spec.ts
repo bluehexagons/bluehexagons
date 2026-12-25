@@ -33,7 +33,7 @@ test('home galleries browse images and open the original in the viewer', async (
   const stage = gallery.getByRole('link', { name: /^Enlarge image 2:/ });
   await stage.click();
   const dialog = page.getByRole('dialog', { name: 'Antistatic gallery — enlarged view' });
-  await expect(dialog.getByRole('link', { name: 'Open original image (opens in a new tab)' })).toHaveAttribute('href', /\/assets\/antistatic\/boxart\.png$/);
+  await expect(dialog.getByRole('link', { name: 'Open original image (opens in a new tab)' })).toHaveAttribute('href', /\/assets\/antistatic\/antistatic-0.10-platforms\.png$/);
   await dialog.getByRole('button', { name: 'Close enlarged view' }).click();
   await expect(stage).toBeFocused();
 });
@@ -98,7 +98,7 @@ test('video playback loads only on activation and stops when changing images', a
   await expect(gallery.locator('iframe')).toHaveCount(0);
   expect(playerRequests).toBe(0);
   await gallery.getByRole('button', { name: 'Play video', exact: true }).click();
-  await expect(gallery.locator('iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/GtGyPGYhTdE\?/);
+  await expect(gallery.locator('iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/_Hz_YC2hBZA\?/);
   await expect.poll(() => playerRequests).toBe(1);
   await gallery.getByRole('button', { name: 'Next image', exact: true }).click();
   await expect(gallery.locator('iframe')).toHaveCount(0);
