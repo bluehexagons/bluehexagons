@@ -8,6 +8,7 @@ and use [Basaltwater](https://bluehexagons.com/basaltwater.html) to deploy this 
 [Games & projects](https://bluehexagons.com/) ·
 [Portfolio](https://bluehexagons.com/portfolio.html) ·
 [Profile & resume](https://bluehexagons.com/profile.html) ·
+[Repositories](#other-public-repositories) ·
 [Work with me](#work-with-me)
 
 ## Released games

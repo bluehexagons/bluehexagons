@@ -39,6 +39,12 @@ test('every public page has complete generated metadata and base-aware assets', 
     assert.ok(html.includes(`rel="canonical" href="${siteOrigin}/${page.path}"`), page.path);
     assert.ok(html.includes(`property="og:url" content="${siteOrigin}/${page.path}"`), page.path);
     assert.ok(html.includes(`property="og:title" content="${escapeHtml(page.title)}"`), page.path);
+    const image = page === pages.antistatic ? projects.antistatic.images[0].path : 'assets/b6.png';
+    assert.ok(existsSync(resolve('dist', image)), image);
+    assert.ok(html.includes(`property="og:image" content="${siteOrigin}/${image}"`), page.path);
+    assert.ok(html.includes(`name="twitter:image" content="${siteOrigin}/${image}"`), page.path);
+    assert.match(html, /property="og:image:alt" content="[^"]+"/);
+    assert.match(html, /name="twitter:image:alt" content="[^"]+"/);
     assert.ok(html.includes(`rel="icon" sizes="64x64" type="image/png" href="${base}assets/icon.png"`), page.path);
     assert.doesNotMatch(html, /<!-- site:|%BASE_URL%/);
     // Links and assets must resolve to real artifacts, including original media

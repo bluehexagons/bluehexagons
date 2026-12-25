@@ -12,6 +12,9 @@ export function renderHead(page: Page): string {
   // hosting base is applied exactly once in development as well as production.
   const icon = '/assets/icon.png';
   const canonical = escapeHtml(`${siteOrigin}/${page.path}`);
+  const gamePage = page.path === pages.antistatic.path;
+  const image = gamePage ? projects.antistatic.images[0] : { path: 'assets/b6.png', alt: 'Blue hexagonal logo for bluehexagons' };
+  const imageUrl = escapeHtml(new URL(image.path, siteOrigin).href);
   return `<title>${escapeHtml(page.title)}</title>
     <meta name="description" content="${escapeHtml(page.description)}" />
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
@@ -21,9 +24,13 @@ export function renderHead(page: Page): string {
     <meta property="og:title" content="${escapeHtml(page.title)}" />
     <meta property="og:description" content="${escapeHtml(page.description)}" />
     <meta property="og:url" content="${canonical}" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="${imageUrl}" />
+    <meta property="og:image:alt" content="${escapeHtml(image.alt)}" />
+    <meta name="twitter:card" content="${gamePage ? 'summary_large_image' : 'summary'}" />
     <meta name="twitter:title" content="${escapeHtml(page.title)}" />
     <meta name="twitter:description" content="${escapeHtml(page.description)}" />
+    <meta name="twitter:image" content="${imageUrl}" />
+    <meta name="twitter:image:alt" content="${escapeHtml(image.alt)}" />
     <link rel="icon" sizes="64x64" type="image/png" href="${icon}" />
     <link rel="apple-touch-icon" href="${icon}" />`;
 }
