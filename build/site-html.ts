@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { posix, relative } from 'node:path';
 import type { Plugin } from 'vite';
 import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin, type Page } from '../src/site.ts';
@@ -23,7 +24,7 @@ export function renderHead(page: Page): string {
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="${escapeHtml(page.title)}" />
     <meta name="twitter:description" content="${escapeHtml(page.description)}" />
-    <link rel="icon" sizes="362x362" type="image/png" href="${icon}" />
+    <link rel="icon" sizes="64x64" type="image/png" href="${icon}" />
     <link rel="apple-touch-icon" href="${icon}" />`;
 }
 
@@ -118,6 +119,8 @@ export function siteHtmlPlugin(sourceRoot: string, registeredPages: readonly Pag
       },
     },
     generateBundle() {
+      const fontLicense = new URL(import.meta.resolve('@fontsource/fira-sans/LICENSE'));
+      this.emitFile({ type: 'asset', fileName: 'assets/fira-sans-license.txt', source: readFileSync(fontLicense) });
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: renderSitemap(registeredPages) });
       this.emitFile({ type: 'asset', fileName: 'profile.md', source: renderProfileMarkdown() });
     },

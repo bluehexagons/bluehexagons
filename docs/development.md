@@ -11,7 +11,7 @@ npm run build               # production output in dist/
 npm run preview             # preview the build
 ```
 
-The build type-checks the frontend and generates thumbnails from
+The build type-checks the frontend. Development and build scripts generate thumbnails from
 `public/assets/`. Thumbnails, dependencies, and `dist/` are untracked output.
 Preserve source media and the curated archives in `public/etc/`.
 
@@ -102,6 +102,11 @@ Keep detailed narratives in one HTML entry. The shared renderers in
 profile. [`build/site-html.ts`](../build/site-html.ts) expands markers before Vite
 processes HTML and emits `sitemap.xml` and `profile.md`; do not duplicate these in
 `public/`.
+
+The shared CSS bundles the regular and bold Latin subsets of Fira Sans from
+`@fontsource/fira-sans`. The build includes the font license under `assets/`.
+Public pages load their fonts and preview images locally. The video player
+contacts YouTube only after activation.
 
 Shared content markers:
 

@@ -32,7 +32,7 @@ for (const base of ['/', '/bluehexagons/']) {
     const config = (): InlineConfig => ({
       configFile: false, root, base, appType: 'mpa', logLevel: 'silent', publicDir: '../public',
       plugins: [siteHtmlPlugin(root, registered)],
-      build: { outDir: '../dist', emptyOutDir: true, rollupOptions: { input: htmlEntries(root, registered) } },
+      build: { outDir: '../dist', emptyOutDir: true, rolldownOptions: { input: htmlEntries(root, registered) } },
       server: { host: '127.0.0.1', port: 0 },
       preview: { host: '127.0.0.1', port: 0 },
       optimizeDeps: { noDiscovery: true },

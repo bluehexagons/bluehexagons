@@ -4,22 +4,26 @@
     "node": "^26.15.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.6",
-    "sharp": "^0.35.5",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.4"
+    "@fontsource/fira-sans": "^6.0.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   },
   "scripts": {
     "check:site": "node --test tests/*.test.ts",
     "check:browser": "playwright test",
     "compile": "tsc",
     "watch": "tsc --watch",
+    "predev": "npm run generate-thumbs",
     "dev": "vite",
+    "prehost": "npm run generate-thumbs",
     "host": "vite --host",
     "generate-thumbs": "node scripts/generate-thumbs.ts",
     "build": "tsc && npm run generate-thumbs && vite build",
     "build:shop": "tsc && npm run generate-thumbs && VITE_SHOP=1 vite build",
+    "predev:shop": "npm run generate-thumbs",
     "dev:shop": "VITE_SHOP=1 vite",
     "preview": "vite preview"
   }
