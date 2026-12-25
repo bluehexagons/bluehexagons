@@ -52,15 +52,37 @@ test('the printable profile keeps project credits and full web addresses', async
 });
 
 test('home galleries browse images and open the original in the viewer', async ({ page }) => {
+  const originals: string[] = [];
+  page.on('request', request => {
+    if (/\/assets\/antistatic\/antistatic-0\.10-.*\.png$/.test(request.url())) originals.push(request.url());
+  });
   await page.goto('./');
   const gallery = page.getByRole('region', { name: 'Antistatic gallery' });
   await gallery.getByRole('button', { name: 'Next image', exact: true }).click();
   const stage = gallery.getByRole('link', { name: /^Enlarge image 2:/ });
+  await expect(stage.locator('img')).toHaveAttribute('src', /antistatic-0\.10-platforms\.png\.preview\.webp$/);
+  await expect.poll(() => stage.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  expect(originals).toEqual([]);
   await stage.click();
   const dialog = page.getByRole('dialog', { name: 'Antistatic gallery — enlarged view' });
   await expect(dialog.getByRole('link', { name: 'Open original image (opens in a new tab)' })).toHaveAttribute('href', /\/assets\/antistatic\/antistatic-0\.10-platforms\.png$/);
+  await expect.poll(() => dialog.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1170);
+  expect(originals).toEqual([await stage.getAttribute('href')]);
   await dialog.getByRole('button', { name: 'Close enlarged view' }).click();
   await expect(stage).toBeFocused();
+});
+
+test('a missing preview falls back to the original without losing the gallery controls', async ({ page }) => {
+  await page.route('**/antistatic-0.10-clash.png.preview.webp', route => route.fulfill({ status: 404 }));
+  await page.goto('./');
+  const gallery = page.getByRole('region', { name: 'Antistatic gallery' });
+  const stage = gallery.getByRole('link', { name: /^Enlarge image 1:/ });
+  await stage.scrollIntoViewIfNeeded();
+  await expect(stage.locator('img')).toHaveAttribute('src', /\/assets\/antistatic\/antistatic-0\.10-clash\.png$/);
+  await expect.poll(() => stage.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(gallery.getByRole('status')).toBeHidden();
+  await stage.press('ArrowRight');
+  await expect(gallery.getByRole('link', { name: /^Enlarge image 2:/ })).toBeFocused();
 });
 
 test('repository screenshots enlarge in place with the single-image gallery viewer', async ({ page }) => {

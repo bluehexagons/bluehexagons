@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import test from 'node:test';
 import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin } from '../src/site.ts';
 import { normalizeBasePath } from '../build/entries.ts';
+import { galleryPreviewPath } from '../build/gallery.ts';
 import { escapeHtml } from '../build/html.ts';
 import { renderProfileMarkdown } from '../build/content.ts';
 import { experience, profile, socialLinks } from '../src/content/profile.ts';
@@ -175,6 +176,11 @@ test('portfolio content retains career details, guide anchors, and usable galler
         const source = attrs.match(/src="([^"]+)"/)![1];
         assert.ok(source.startsWith(`${base}assets/thumbs/`), source);
         assert.ok(existsSync(resolve('dist', decodeURIComponent(source.slice(base.length)))), source);
+        const original = decodeURIComponent(source.slice(base.length)).replace('assets/thumbs/', 'assets/');
+        const preview = galleryPreviewPath(original);
+        const declared = attrs.match(/data-preview="([^"]+)"/)?.[1];
+        assert.equal(declared, preview ? base + preview : undefined, original);
+        if (preview) assert.ok(existsSync(resolve('dist', preview)), preview);
       }
     }
     assert.doesNotMatch(html, /\{sitePath|\{' '\}|slot="content"/);

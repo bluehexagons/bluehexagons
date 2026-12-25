@@ -5,7 +5,7 @@ import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin, type Pag
 import { artworkCredit, copyrightNotice } from '../src/content/footer.ts';
 import { escapeHtml } from './html.ts';
 import { projects } from '../src/content/projects.ts';
-import { renderAntistaticGallery, renderGameLinks, renderBlackjackDetail, renderCredit, renderFoodGuideGallery, renderPerson, renderProfile, renderProfileMarkdown, renderProjectRepositories, renderProjects, renderRepositoryLinks, renderWorkSamples } from './content.ts';
+import { renderNamedGallery, renderGameLinks, renderBlackjackDetail, renderCredit, renderPerson, renderProfile, renderProfileMarkdown, renderProjectRepositories, renderProjects, renderRepositoryLinks } from './content.ts';
 
 export function renderHead(page: Page): string {
   // Vite rewrites asset URLs in head links; give it a source-root URL so the
@@ -109,9 +109,7 @@ export function siteHtmlPlugin(sourceRoot: string, registeredPages: readonly Pag
           .replace('<!-- site:person -->', renderPerson)
           .replace('<!-- site:project-detail:blackjack -->', () => renderBlackjackDetail(base))
           .replace('<!-- site:stores:antistatic -->', () => renderGameLinks(projects.antistatic, base))
-          .replace('<!-- site:gallery:antistatic -->', () => renderAntistaticGallery(base))
-          .replace('<!-- site:gallery:foodguide -->', () => renderFoodGuideGallery(base))
-          .replace('<!-- site:gallery:work-samples -->', () => renderWorkSamples(base))
+          .replace(/<!-- site:gallery:([a-z-]+) -->/g, (_, id: string) => renderNamedGallery(id, base))
           .replace('<!-- site:layout-start -->', () => renderLayoutStart(page, base))
           .replace('<!-- site:layout-end -->', () => renderLayoutEnd(page, base));
         if (result.includes('<!-- site:')) throw new Error(`Unknown site marker in ${path || 'index.html'}`);

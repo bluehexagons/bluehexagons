@@ -29,6 +29,38 @@ export const antistaticGallery: ProjectImage[] = [
   { path: 'assets/antistatic/wheeeemodels.png', alt: 'Graphics engine test with detailed public domain models of a camera and a rolling coffee cart.' },
 ];
 
+export const characterArtwork: ProjectImage[] = ['Silicon', 'Carbon', 'Iron', 'Xenon', 'Helium', 'Rhodium'].map(name => ({
+  path: `assets/antistatic/characters/${name.toLowerCase()}.png`, alt: `${name} character artwork`, caption: name,
+}));
+
+export const zazzleGallery: ProjectImage[] = [
+  {
+    path: 'assets/zazzle/Screenshot 2023-11-13 121328.png',
+    alt: 'Zazzle’s holiday lookbook with a product hotspot showing the price and creator of a wrapping paper set.',
+    caption: 'I worked on image presentation, interactive hotspots, and the content management system behind pages like this holiday lookbook.',
+  },
+  {
+    path: 'assets/zazzle/Screenshot 2023-11-13 121946.png',
+    alt: 'Four illustrated community guidelines arranged across the page under the heading “How to Be Z”.',
+    caption: 'Zazzle’s community guidelines use the rich content and image features I worked on.',
+  },
+  {
+    path: 'assets/zazzle/Screenshot 2023-11-13 121406.png',
+    alt: 'A row of featured creators with circular profile photos overlaid on their designs.',
+    caption: 'I built the configurable profile photo feature used in this creator spotlight.',
+  },
+  {
+    path: 'assets/zazzle/Screenshot 2023-05-16 at 20.26.22.png',
+    alt: 'A table editor with row and column controls, an appearance selector, and an input for the highlighted cell.',
+    caption: 'I designed and implemented this internal table editor in React.',
+  },
+  {
+    path: 'assets/zazzle/Screenshot 2023-11-13 121545.png',
+    alt: 'A comparison of five styles of Christmas cards, each with a product image and specifications.',
+    caption: 'A comparison table built with my editor and rendered in React.',
+  },
+];
+
 const goClickUrl = 'https://clicker.bluehexagons.com/';
 
 export const projects = {
@@ -115,6 +147,16 @@ export const projects = {
     links: [{ href: 'portfolio.html#air-dash-online', label: 'Work samples' }],
   },
 } satisfies Record<string, Project>;
+
+export const airDashGallery: ProjectImage[] = [
+  { ...projects.airDash.images[0], caption: 'Tesla uses a side special against Chai.' },
+  {
+    path: 'assets/ado/dd0e10cb88d38afeaf6303d24b11521f_large.gif',
+    alt: 'Tesla strings attacks together against Chai and finishes with a knee strike.',
+    caption: 'Tesla punishes Chai’s stun cancel air dash with an air dash knee for the KO.',
+  },
+  projects.airDash.images[1],
+];
 
 type RepositoryProject = {
   id?: string;

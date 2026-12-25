@@ -1,6 +1,10 @@
-import { antistaticGallery, githubRepositoryUrl, projects, projectCredits, repositoryGroups, workSamples, type Project, type ProjectImage } from '../src/content/projects.ts';
+import {
+  airDashGallery, antistaticGallery, characterArtwork, githubRepositoryUrl, projects, projectCredits,
+  repositoryGroups, workSamples, zazzleGallery, type Project, type ProjectImage,
+} from '../src/content/projects.ts';
 import { additionalSkills, engineeringAreas, experience, profile, services, skills, socialLinks } from '../src/content/profile.ts';
 import { pages, resolveSitePath, siteOrigin } from '../src/site.ts';
+import { galleryPreviewPath } from './gallery.ts';
 import { escapeHtml as escape } from './html.ts';
 
 function link(href: string, label: string, base: string, context?: string): string {
@@ -20,10 +24,14 @@ export function renderCredit(id: string, compact = false): string {
 
 function renderGallery(label: string, images: readonly ProjectImage[], base: string, compact = false): string {
   return `<image-scroller aria-label="${escape(label)}"${compact ? ' compact' : ''}>
-    ${images.map(image => `<a href="${escape(image.video ?? resolveSitePath(image.path, base))}">
-      <img src="/${escape(image.path.replace('assets/', 'assets/thumbs/'))}" alt="${escape(image.alt)}"${image.caption ? ` title="${escape(image.caption)}"` : ''} loading="lazy" decoding="async" />
-      <span class="gallery-fallback-caption">${escape(image.caption ?? image.alt)}</span>
-    </a>`).join('\n')}
+    ${images.map(image => {
+      const preview = galleryPreviewPath(image.path);
+      const thumbnail = image.path.replace('assets/', 'assets/thumbs/');
+      return `<a href="${escape(image.video ?? resolveSitePath(image.path, base))}">
+        <img src="/${escape(thumbnail)}" alt="${escape(image.alt)}"${image.caption ? ` title="${escape(image.caption)}"` : ''}${preview ? ` data-preview="${escape(resolveSitePath(preview, base))}"` : ''} loading="lazy" decoding="async" />
+        <span class="gallery-fallback-caption">${escape(image.caption ?? image.alt)}</span>
+      </a>`;
+    }).join('\n')}
   </image-scroller>`;
 }
 
@@ -94,8 +102,19 @@ export function renderGameLinks(project: Project, base: string): string {
   return `<ul class="flex_list">${links.map(item => `<li>${link(item.href, item.label, base)}</li>`).join(' ')}</ul>`;
 }
 
-export function renderAntistaticGallery(base: string): string {
-  return renderGallery(projects.antistatic.name, antistaticGallery, base);
+const galleries: Record<string, { label: string; images: ProjectImage[] }> = {
+  antistatic: { label: projects.antistatic.name, images: antistaticGallery },
+  characters: { label: 'Character artwork', images: characterArtwork },
+  foodguide: { label: projects.foodguide.name, images: projects.foodguide.images },
+  zazzle: { label: 'Zazzle web and editing tools', images: zazzleGallery },
+  'air-dash': { label: projects.airDash.name, images: airDashGallery },
+  'work-samples': { label: 'Work samples', images: workSamples },
+};
+
+export function renderNamedGallery(id: string, base: string): string {
+  const gallery = galleries[id];
+  if (!gallery) throw new Error(`Unknown gallery: ${id}`);
+  return renderGallery(gallery.label, gallery.images, base);
 }
 
 export function renderBlackjackDetail(base: string): string {
@@ -107,14 +126,6 @@ export function renderBlackjackDetail(base: string): string {
     ${renderGallery('End of Blackjack work samples', project.images, base)}
     ${renderGameLinks(project, base)}
   </article>`;
-}
-
-export function renderFoodGuideGallery(base: string): string {
-  return renderGallery("Don't Starve Food Guide", projects.foodguide.images, base);
-}
-
-export function renderWorkSamples(base: string): string {
-  return renderGallery('Work samples', workSamples, base);
 }
 
 function skillGroups(groups: typeof skills): string {

@@ -1,6 +1,8 @@
 import sharp from 'sharp';
-import { mkdir, readdir, stat } from 'node:fs/promises';
+import { statSync } from 'node:fs';
+import { mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { galleryPreviewPath } from '../build/gallery.ts';
 
 const ASSETS_DIR = path.join(process.cwd(), 'public/assets');
 const THUMBS_DIR = path.join(ASSETS_DIR, 'thumbs');
@@ -37,31 +39,32 @@ async function generateThumbs() {
 
         await mkdir(destDir, { recursive: true });
 
-        let needsThumbnail = true;
         try {
-            const [sourceInfo, destInfo] = await Promise.all([stat(fullSourcePath), stat(fullDestPath)]);
-            needsThumbnail = sourceInfo.mtimeMs > destInfo.mtimeMs;
-        } catch {
-            // A missing thumbnail is generated below; Sharp reports any other
-            // input problem with the source path.
-        }
-
-        if (needsThumbnail) {
-            console.log(`Generating thumbnail for: ${imagePath}`);
-            try {
-                await sharp(fullSourcePath)
-                    .resize(300, null, { withoutEnlargement: true }) // Width 300px, maintain aspect ratio, don't enlarge small images
-                    .toFile(fullDestPath);
+            const source = statSync(fullSourcePath);
+            const stale = (file: string) => (statSync(file, { throwIfNoEntry: false })?.mtimeMs ?? -1) < source.mtimeMs;
+            if (stale(fullDestPath)) {
+                await sharp(fullSourcePath).resize({ width: 300, withoutEnlargement: true }).toFile(fullDestPath);
                 generatedCount++;
-            } catch (err) {
-                console.error(`Error generating thumbnail for ${imagePath}:`, err);
-                failures.push(imagePath);
             }
+            const preview = galleryPreviewPath('assets/' + imagePath.split(path.sep).join('/'));
+            if (preview) {
+                const destination = path.resolve('public', preview);
+                if (stale(destination)) {
+                    await sharp(fullSourcePath)
+                        .resize({ width: 1080, height: 720, fit: 'inside', withoutEnlargement: true })
+                        .webp({ quality: 86 })
+                        .toFile(destination);
+                    generatedCount++;
+                }
+            }
+        } catch (err) {
+            console.error(`Error generating images for ${imagePath}:`, err);
+            failures.push(imagePath);
         }
     }
-    console.log(`Thumbnail generation complete. Generated ${generatedCount} new thumbnails.`);
+    console.log(`Generated ${generatedCount} thumbnails and gallery previews.`);
     if (failures.length > 0) {
-        throw new Error(`Could not generate ${failures.length} thumbnail(s).`);
+        throw new Error(`Could not process ${failures.length} image(s).`);
     }
 }
 

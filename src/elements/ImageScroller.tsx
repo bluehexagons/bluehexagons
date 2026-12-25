@@ -4,6 +4,7 @@ import imageScrollerStyles from './ImageScroller.css?inline';
 
 type GalleryItem = {
   source: string;
+  preview: string;
   caption: string;
   alt: string;
   link: string | null;
@@ -187,6 +188,13 @@ export class ImageScrollerElement extends BaseElement {
     });
     for (const image of [this.image, this.viewerImage]) {
       image.addEventListener('error', () => {
+        // Keep the gallery usable if a cached page outlives its generated preview.
+        const item = this.items[this.selected];
+        if (image === this.image && item && image.src === item.preview && item.preview !== item.source) {
+          item.preview = item.source;
+          image.src = item.source;
+          return;
+        }
         this.finishLoading(image);
         image.hidden = true;
         (image.nextElementSibling as HTMLElement).hidden = false;
@@ -246,7 +254,8 @@ export class ImageScrollerElement extends BaseElement {
       number.classList.add('gallery__thumbnail_number--video');
       button.setAttribute('aria-label', `Show video ${index + 1}: ${caption}`);
     }
-    this.items.push({ source, caption, alt, link: destination, video, button });
+    const preview = image.dataset.preview ? new URL(image.dataset.preview, document.baseURI).href : source;
+    this.items.push({ source, preview, caption, alt, link: destination, video, button });
   }
 
   private select(index: number, reveal = true) {
@@ -294,12 +303,13 @@ export class ImageScrollerElement extends BaseElement {
 
   private setImage(image: HTMLImageElement, item: GalleryItem) {
     image.alt = item.alt;
-    if (image.src === item.source) return;
+    const src = image === this.image ? item.preview : item.source;
+    if (image.src === src) return;
     image.hidden = false;
     (image.nextElementSibling as HTMLElement).hidden = true;
     image.parentElement!.dataset.loading = 'true';
     this.loadingIndicator(image).hidden = false;
-    image.src = item.source;
+    image.src = src;
   }
 
   private loadingIndicator(image: HTMLImageElement) {

@@ -123,8 +123,9 @@ Shared content markers:
   `site:projects:collaborative`, `site:projects:past`: homepage collections.
 - `site:credit:PROJECT-ID`: contribution credits.
 - `site:project-repositories`: public repositories and category navigation.
-- `site:gallery:antistatic`, `site:gallery:foodguide`, `site:gallery:work-samples`
-  and `site:stores:antistatic` use the shared project media and links.
+- `site:gallery:NAME` uses a named gallery from [the shared renderer](../build/content.ts).
+  The names are `antistatic`, `characters`, `foodguide`, `zazzle`, `air-dash`, and
+  `work-samples`. Use `site:stores:antistatic` for the game's external links.
 - `site:profile` and `site:person`: the resume and its structured data.
 
 Use these inside HTML comments, for example `<!-- site:credit:antistatic -->`.
@@ -178,10 +179,13 @@ Printing shows all content and hides the controls.
 
 ## Image galleries
 
-Wrap thumbnail images in native links with captions so galleries work without
-JavaScript. Set the image’s `title` for its caption and `alt` for a visual
-description. Thumbnails live under `/assets/thumbs/`; the selected image and
-viewer use the original asset. Expandable content remains visible until upgraded.
+Add original asset paths, visual descriptions, and optional captions to
+[`projects.ts`](../src/content/projects.ts). The shared renderer wraps each
+thumbnail in a link to the original image or video so galleries work without
+JavaScript. The build generates thumbnails and smaller WebP previews for
+JPEG and PNG gallery images under `/assets/thumbs/`. Enlarging an image or
+failing to load a preview fetches the original. WebP screenshots and animated
+GIFs use their original files when selected.
 
 `data-link-override` preserves video destinations. Supported YouTube URLs offer
 an embedded player using the privacy-enhanced host; playback loads only after
