@@ -23,6 +23,9 @@ test.describe('without JavaScript', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Loren Crain');
     await expect(page.getByRole('heading', { name: 'Professional experience' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.goto('antistatic.html');
+    await page.getByRole('link', { name: 'Moves for Rhodium' }).click();
+    await expect(page.locator('#rhodium-moves')).toBeInViewport();
   });
 });
 
@@ -181,6 +184,22 @@ test('browsing to Air Dash Online loads the still thumbnail until the animation 
   await animation.click();
   await expect(gallery.locator('.gallery__image')).toHaveAttribute('src', /\/assets\/ado\/.+\.gif$/);
   await expect.poll(() => requests.length).toBe(2);
+});
+
+test('guide links reveal nested moves on click, reload, and history navigation', async ({ page }) => {
+  await page.goto('antistatic.html');
+  await page.getByRole('link', { name: 'Moves for Rhodium' }).click();
+  const moves = page.locator('#rhodium-moves');
+  await expect(moves).toBeInViewport();
+  await page.reload();
+  await expect(moves).toBeInViewport();
+  for (const name of ['Show less character details', 'Show less Rhodium moves']) {
+    await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute('aria-expanded', 'true');
+  }
+  await page.getByRole('navigation', { name: 'Player guide topics' }).getByRole('link', { name: 'Lag-canceling' }).click();
+  await expect(page.locator('#lag-canceling')).toBeInViewport();
+  await page.goBack();
+  await expect(moves).toBeInViewport();
 });
 
 test('fragment links reveal collapsed destinations, including the current fragment', async ({ page }) => {

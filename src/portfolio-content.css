@@ -119,6 +119,37 @@
   margin: 10px 20px 30px 20px;
 }
 
+.character-roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.character-roster dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  border-bottom: 1px solid #30434e;
+}
+
+.character-roster a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 4px;
+}
+
+.character-roster a:first-child {
+  font-weight: 700;
+  color: #bceaf0;
+}
+
+.character-roster dd {
+  margin: 8px 0 0;
+}
+
 .time_range {
   float: right;
   margin: 0 10px 0 30px;

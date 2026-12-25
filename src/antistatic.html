@@ -13,6 +13,13 @@
           Antistatic
           <span class="time_range">Windows &amp; Linux</span>
         </h1>
+        <nav class="section-nav" aria-label="Antistatic sections">
+          <a href="#characters">Characters</a>
+          <a href="#mechanics">Mechanics</a>
+          <a href="#guide">Player guide</a>
+          <a href="#controllers">Controllers</a>
+          <a href="#technical-summary">Technical summary</a>
+        </nav>
         <!-- site:credit:antistatic -->
 
         <p class="description">
@@ -51,45 +58,42 @@
       </article>
 
       <article>
-        <h2 class="section_title">Characters</h2>
+        <h2 class="section_title" id="characters">Characters</h2>
 
         <div class="widest center">
           <!-- site:gallery:characters -->
         </div>
 
-        <div class="labeled_list">
-          <div>Silicon</div>
-          <p>Mobile fastfaller with a lot of combo setups, but often lacks KO power. Can apply pressure with lasers.</p>
-        </div>
-
-        <div class="labeled_list">
-          <div>Carbon</div>
-          <p>High ground movement speed, powerful aerials.</p>
-        </div>
-
-        <div class="labeled_list">
-          <div>Iron</div>
-          <p>Combo-focused heavyweight.</p>
-        </div>
-
-        <div class="labeled_list">
-          <div>Xenon</div>
-          <p>Weird, complicated character; double jump cancels, lots of mechanics.</p>
-        </div>
-
-        <div class="labeled_list">
-          <div>Helium</div>
-          <p>High air speed, initial dash is faster than run speed; has multiple air jumps</p>
-        </div>
-
-        <div class="labeled_list">
-          <div>Rhodium</div>
-          <p>Disjointed moves with limitations. Normal moves must be refreshed with down-special.</p>
-        </div>
+        <dl class="character-roster">
+          <div>
+            <dt><a href="#silicon">Silicon</a><a href="#silicon-moves" aria-label="Moves for Silicon">Moves</a></dt>
+            <dd>A mobile fast-faller who uses lasers to apply pressure and set up combos, but can struggle to land a KO.</dd>
+          </div>
+          <div>
+            <dt><a href="#carbon">Carbon</a><a href="#carbon-moves" aria-label="Moves for Carbon">Moves</a></dt>
+            <dd>Fast on the ground with powerful aerial attacks.</dd>
+          </div>
+          <div>
+            <dt><a href="#iron">Iron</a><a href="#iron-moves" aria-label="Moves for Iron">Moves</a></dt>
+            <dd>A heavyweight who excels at stringing hits together.</dd>
+          </div>
+          <div>
+            <dt><a href="#xenon">Xenon</a><a href="#xenon-moves" aria-label="Moves for Xenon">Moves</a></dt>
+            <dd>Can cancel a double jump, teleport to an orb, and charge alternate attacks.</dd>
+          </div>
+          <div>
+            <dt><a href="#helium">Helium</a><a href="#helium-moves" aria-label="Moves for Helium">Moves</a></dt>
+            <dd>Fast in the air with multiple jumps. The initial dash is faster than a run.</dd>
+          </div>
+          <div>
+            <dt><a href="#rhodium">Rhodium</a><a href="#rhodium-moves" aria-label="Moves for Rhodium">Moves</a></dt>
+            <dd>Can strike from a distance. Use the down special to refresh normal attacks after they burn.</dd>
+          </div>
+        </dl>
 
         <expandable-section aria-label="Show more character details">
           <div class="labeled_list">
-            <h3>Silicon</h3>
+            <h3 id="silicon">Silicon</h3>
             <h4>Advice</h4>
             <ul>
               <li>Space with fair, bair, jab, lasers can be used to apply pressure</li>
@@ -99,7 +103,7 @@
               <li>Pulse semi-reliably combos into grabs and moves</li>
             </ul>
             <expandable-section aria-label="Show more Silicon moves">
-              <h4>Up - Arc</h4>
+              <h4 id="silicon-moves">Up - Arc</h4>
               <ul>
                 <li>Always does two jumps</li>
                 <li>Jumps based on angle and tilt of control stick</li>
@@ -114,7 +118,7 @@
               <h4>Down - Pulse</h4>
               <ul>
                 <li>Frame 1 hit w/ intangibility</li>
-                <li>Jump-canceleble on frame 4</li>
+                <li>Can be jump-canceled on frame 4</li>
                 <li>Can turn around during animation</li>
               </ul>
               <h4>Neutral - Emit</h4>
@@ -125,16 +129,16 @@
           </div>
 
           <div class="labeled_list">
-            <h3>Carbon</h3>
+            <h3 id="carbon">Carbon</h3>
             <h4>Advice</h4>
             <ul>
               <li>Space with bair, nair, fair, dtilt, Bash</li>
               <li>KO with tipper fair, tipper up air, second hit up air, dair, up-tap, down-tap, super Bash</li>
               <li>KO late with down tilt, bair, forward-tap, Slice</li>
-              <li>combo with first hit up air, down tilt, forward throw, up throw, reverse bair, first hit nair</li>
+              <li>Combo with first hit up air, down tilt, forward throw, up throw, reverse bair, first hit nair</li>
             </ul>
             <expandable-section aria-label="Show more Carbon moves">
-              <h4>Up - Slice</h4>
+              <h4 id="carbon-moves">Up - Slice</h4>
               <ul>
                 <li>Quick upwards burst</li>
                 <li>Reversible</li>
@@ -159,7 +163,7 @@
           </div>
 
           <div class="labeled_list">
-            <h3>Iron</h3>
+            <h3 id="iron">Iron</h3>
             <h4>Advice</h4>
             <ul>
               <li>Space with bair, uair, jab, utilt, Spring</li>
@@ -170,7 +174,7 @@
               <li>Second-hit up air is semi-spike</li>
             </ul>
             <expandable-section aria-label="Show more Iron moves">
-              <h4>Up - Grindstone</h4>
+              <h4 id="iron-moves">Up - Grindstone</h4>
               <ul>
                 <li>On ground, can slide around during animation</li>
                 <li>In air, trajectory depends on direction of control stick (up/forward/back/down/neutral)</li>
@@ -196,7 +200,7 @@
           </div>
 
           <div class="labeled_list">
-            <h3>Xenon</h3>
+            <h3 id="xenon">Xenon</h3>
             <h4>Advice</h4>
             <ul>
               <li>Space with fair, dtilt, nair, Orb</li>
@@ -211,7 +215,7 @@
               <li>Down throw can lead into a tech chase</li>
             </ul>
             <expandable-section aria-label="Show more Xenon moves">
-              <h4>Double jump</h4>
+              <h4 id="xenon-moves">Double jump</h4>
               <ul>
                 <li>Can instant land at the start</li>
                 <li>
@@ -255,7 +259,7 @@
           </div>
 
           <div class="labeled_list">
-            <h3>Helium</h3>
+            <h3 id="helium">Helium</h3>
             <h4>Advice</h4>
             <ul>
               <li>Space with fair, bair, nair, forward-tap</li>
@@ -271,7 +275,7 @@
               <li>First hit of dash attack is a spike</li>
             </ul>
             <expandable-section aria-label="Show more Helium moves">
-              <h4>Up - Inflate</h4>
+              <h4 id="helium-moves">Up - Inflate</h4>
               <ul>
                 <li>Consumes double jumps, can be triggered multiple times</li>
                 <li>Reversible</li>
@@ -295,7 +299,7 @@
           </div>
 
           <div class="labeled_list">
-            <h3>Rhodium</h3>
+            <h3 id="rhodium">Rhodium</h3>
 
             <h4 id="refresh">Refresh and Burn</h4>
             <p>
@@ -311,7 +315,7 @@
             </p>
 
             <expandable-section aria-label="Show more Rhodium moves">
-              <h4>Up - Loop Slash</h4>
+              <h4 id="rhodium-moves">Up - Loop Slash</h4>
               <ul>
                 <li>Quickly curve backward and up</li>
               </ul>
@@ -357,7 +361,7 @@
       </article>
 
       <article>
-        <h2 class="section_title">Mechanics</h2>
+        <h2 class="section_title" id="mechanics">Mechanics</h2>
         <ul class="features">
           <li>
             <strong>Online play</strong> &mdash; try Quick Play or connect by match code. Rollback is an experimental option.
@@ -370,21 +374,20 @@
             adapter
           </li>
           <li>
-            <strong>6 characters</strong> &mdash; all with different play styles, and more planned
+            <strong>6 characters</strong> &mdash; each with a different play style
           </li>
           <li>
             <strong>10+ stage layouts</strong> &mdash; version 0.10 introduced new environments and procedural textures
           </li>
         </ul>
 
-        <h2>Comparisons to a familiar game</h2>
+        <h2>What carries over from Melee</h2>
         <expandable-section aria-label="Show more comparison details">
           <p>
-            Uncompromising, in Antistatic's case, describes a commitment to building on familiar mechanics. If it's in Melee, it's
-            probably here. For peace of mind, though, here's most of what to expect:
+            If you’ve played Super Smash Bros. Melee, you can use many of the same techniques in Antistatic.
           </p>
           <ul>
-            <li>Lag-canceling: 66% landing lag</li>
+            <li><a href="#lag-canceling">Lag-canceling</a> to recover faster after landing an aerial</li>
             <li>Wave dashing; air dodges send into free fall</li>
             <li>Moonwalking, charlie walking</li>
             <li>Ledge mechanics, including 100%+ animations</li>
@@ -393,7 +396,7 @@
             <li>Teching</li>
             <li>Shields, light shields, shield dropping</li>
             <li>Wall jumps</li>
-            <li>Powershield, parry (see the guide below)</li>
+            <li>Powershields and parries (see <a href="#differences">how they differ</a>)</li>
             <li>V-canceling</li>
             <li>Crouch canceling (nerfed), ASDI down</li>
             <li>Aerials, charge moves, tilts, etc</li>
@@ -410,23 +413,29 @@
           </ul>
         </expandable-section>
 
-        <h2 id="guide">Guide</h2>
+        <h2 id="guide">Player guide</h2>
+        <nav class="section-nav" aria-label="Player guide topics">
+          <a href="#energy">Energy</a>
+          <a href="#lag-canceling">Lag-canceling</a>
+          <a href="#familiar">Familiar techniques</a>
+          <a href="#differences">Differences from Melee</a>
+          <a href="#shields-and-energy">Shields</a>
+        </nav>
         <expandable-section aria-label="Show more game guide">
           <h3 id="energy">Energy</h3>
+          <p>Shielding, special moves, lag-canceling, and holding an opponent all use energy.</p>
           <p>
-            The biggest new feature is the <strong>Energy</strong> meter. Shields, specials, lag-canceling, and holding opponents all
-            consume Energy.
+            Every character has the same energy capacity and recovery speed. The lighter part of the meter shows the
+            energy you spent most recently. It recovers faster, so try spacing out big specials and giving the meter
+            time to refill before you shield or lag-cancel.
           </p>
+          <h3 id="lag-canceling">Lag-canceling</h3>
           <p>
-            Each character has the same energy pool and regeneration speed. The last chunk of used energy, the ligher chunk on the
-            meter, regenerates more quickly; it can help to space out big specials and avoid lag-canceling or using shield immediately
-            after for the fastest regeneration potential.
+            Press shield or grab just before landing during an aerial attack. A successful lag-cancel shortens
+            landing lag to about two-thirds of its usual duration. Moves with longer landing lag cost more energy.
           </p>
-          <h3 id="familiar">Familiar</h3>
+          <h3 id="familiar">Familiar techniques</h3>
           <ul>
-            <li>
-              Lag-canceling: 50% landing lag, rounded up, plus one frame; costs energy to perform based on move's landing lag
-            </li>
             <li>Wave dashing; air dodges send into free fall</li>
             <li>Moonwalking, charlie walking</li>
             <li>Ledge mechanics, including right-stick options and 100%+ animations</li>
@@ -445,7 +454,7 @@
             <li>Throws use a set weight</li>
             <li>Crouch canceling (nerfed)</li>
           </ul>
-          <h3 id="differences">Differences</h3>
+          <h3 id="differences">Differences from Melee</h3>
           <ul>
             <li>Reverse aerial rush possible during initial dash, but not during run</li>
             <li>Initial dash can be canceled on first two frames</li>
@@ -478,7 +487,7 @@
               Dodge panic: pressing grab (Z) during air dodge will cancel movement into a stall that can grab ledge after a delay
             </li>
           </ul>
-          <h3 id="shields-and-energy">Shields and Energy</h3>
+          <h3 id="shields-and-energy">Shields and energy</h3>
           <ul>
             <li>Powered by energy meter</li>
             <li>More HP</li>
@@ -500,7 +509,8 @@
       <article>
         <h2 class="section_title" id="controllers">Controllers</h2>
         <p>
-          Currently officially supports GameCube (via Wii U/Switch adapter in native mode), 360/XB1 (and compatible), PS4, and keyboard.
+          Play with a keyboard, a GameCube controller using the Wii U or Switch adapter in native mode,
+          an Xbox 360 or Xbox One controller, a compatible gamepad, or a PS4 controller.
         </p>
         <p>
           To get GameCube controllers to work on Windows, Zadig can be used to install a generic driver; see
@@ -520,7 +530,7 @@
       </article>
 
       <article>
-        <h2 class="section_title">Technical Summary</h2>
+        <h2 class="section_title" id="technical-summary">Technical summary</h2>
 
         <p>
           Antistatic has been in development since 2012 as an experimental homage to Super Smash Bros. Melee. It is built in a custom
@@ -585,7 +595,7 @@
         </div>
 
         <div class="labeled_list">
-          <div>All Third-Party Dependencies</div>
+          <div>Selected third-party dependencies</div>
           <ul class="flex_list flex_list__background">
             <li>
               Runtime: <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer">Node.js<span class="link__new-tab"> (opens in a new tab)</span></a>
