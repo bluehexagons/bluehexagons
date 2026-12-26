@@ -8,7 +8,7 @@ import { galleryPreviewPath } from '../build/gallery.ts';
 import { escapeHtml } from '../build/html.ts';
 import { renderProfileMarkdown } from '../build/content.ts';
 import { experience, profile, socialLinks } from '../src/content/profile.ts';
-import { antistaticGallery, githubRepositoryUrl, projects, projectCredits, repositoryGroups } from '../src/content/projects.ts';
+import { antistaticArchive, antistaticGallery, antistaticTrailers, githubRepositoryUrl, projects, projectCredits, repositoryGroups } from '../src/content/projects.ts';
 
 const base = normalizeBasePath(process.env.VITE_BASE_PATH || '/');
 const readOutput = (path: string) => readFileSync(resolve('dist', path), 'utf8');
@@ -143,7 +143,7 @@ test('the catalogue lists every project once and keeps repository links, demos a
   assert.match(html, /id="open-source"/);
 });
 
-test('the detail pages and catalogue share public links and Antistatic has video fallbacks', () => {
+test('the detail pages and catalogue share public links', () => {
   const catalogue = readOutput('projects.html');
   for (const project of [projects.antistatic, projects.blackjack, projects.vectorPose, projects.foodguide, projects.basaltwater]) {
     const detail = readOutput(project.page);
@@ -152,11 +152,31 @@ test('the detail pages and catalogue share public links and Antistatic has video
       for (const html of [catalogue, detail]) assert.ok(html.includes(`href="${href}"`), href);
     }
   }
-  const gallery = readOutput('antistatic.html').split('<image-scroller aria-label="Antistatic">')[1]?.split('</image-scroller>')[0];
-  assert.ok(gallery);
-  for (const image of antistaticGallery) {
-    assert.ok(gallery.includes(`href="${image.video ?? resolveSitePath(image.path, base)}"`), image.path);
+});
+
+test('Antistatic links to 0.10 trailers with local posters and keeps earlier builds separate', () => {
+  const landing = readOutput('antistatic.html');
+  assert.ok(readOutput('index.html').includes(`href="${base}antistatic.html#trailers"`));
+  assert.match(landing, /id="release-notes"[\s\S]*0\.10\.30/);
+  assert.doesNotMatch(landing, /<iframe|<img[^>]+src="https?:/);
+  const links = [...landing.matchAll(/<a class="trailer" href="([^"]+)">([\s\S]*?)<\/a>/g)];
+  assert.equal(links.length, antistaticTrailers.length);
+  for (const [index, { video, title, poster, duration }] of antistaticTrailers.entries()) {
+    const [, href, contents] = links[index];
+    assert.equal(href, video);
+    assert.ok(contents.includes(escapeHtml(title)));
+    assert.ok(contents.includes(duration));
+    assert.ok(contents.includes(`src="${base}${poster.replace('assets/', 'assets/thumbs/')}`));
+    assert.ok(readOutput('llms.txt').includes(video));
   }
+  for (const [label, images] of [['Antistatic 0.10 screenshots', antistaticGallery], ['Earlier Antistatic builds', antistaticArchive]] as const) {
+    const gallery = landing.split(`<image-scroller aria-label="${label}"`)[1]?.split('</image-scroller>')[0];
+    assert.ok(gallery, label);
+    for (const image of images) {
+      assert.ok(gallery.includes(`href="${image.video ?? resolveSitePath(image.path, base)}"`), image.path);
+    }
+  }
+  assert.doesNotMatch(landing.split('<details')[0], /0\.7 combo trailer|GtGyPGYhTdE/);
 });
 
 test('old homepage and game bookmarks have static destinations', () => {
@@ -230,6 +250,9 @@ test('the GitHub profile highlights selected work with current links and credits
   for (const project of [projects.antistatic, projects.blackjack, projects.foodguide, projects.vectorPose, projects.basaltwater]) {
     assert.ok(readme.includes(project.name), project.name);
     for (const { href } of project.links) assert.ok(readme.includes(`](${href})`), href);
+  }
+  for (const { title, video } of antistaticTrailers.slice(0, 2)) {
+    assert.ok(readme.includes(`[${title}](${video})`));
   }
   assert.ok(readme.includes(projects.blackjack.credit.contributors[0].href));
   assert.match(readme, /community contributions/);

@@ -8,8 +8,8 @@ deployment tools I use to run my sites.
 
 ## Released games
 
-- **[Antistatic](https://bluehexagons.com/antistatic.html)** is a platform fighter for Windows and Linux. I built the engine in C and TypeScript and made the game, art, animation, music, and sound.
-  [Steam](https://store.steampowered.com/app/944500/Antistatic) · [itch.io](https://bluehexagons.itch.io/antistatic) · [0.10 release notes](https://bluehexagons.itch.io/antistatic/devlog/1886999/antistatic-010-launch) · [Engine projects](https://bluehexagons.com/#antistatic-repositories)
+- **[Antistatic](https://bluehexagons.com/antistatic.html)** is a platform fighter for Windows and Linux. I built the C and TypeScript engine and created the art, animation, music, and sound. Version 0.10 adds guided training, Stamina matches, and the Reactor stage.
+  [Steam](https://store.steampowered.com/app/944500/Antistatic) · [itch.io](https://bluehexagons.itch.io/antistatic) · [Release trailer](https://youtu.be/yfAsj7hwDug) · [Feature overview](https://youtu.be/_Hz_YC2hBZA) · [0.10 launch post](https://bluehexagons.itch.io/antistatic/devlog/1886999/antistatic-010-launch) · [Engine projects](https://bluehexagons.com/#antistatic-repositories)
 - **[End of Blackjack](https://bluehexagons.com/portfolio.html#end-of-blackjack)** puts you at a mechanical blackjack table after the end of the world. I designed and developed it in Godot, with music by [kikiala](https://kikiala.bandcamp.com/).
   [Try the demo](https://bluehexagons.itch.io/end-of-blackjack) · [Steam](https://store.steampowered.com/app/3884650/End_of_Blackjack/)
 

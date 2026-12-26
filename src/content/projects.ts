@@ -16,10 +16,19 @@ export type Project = {
   links: { href: string; label: string }[];
 };
 
+// Poster stills from the official YouTube uploads. Serve these locally until playback.
+export const antistaticTrailers = [
+  { title: 'Release trailer', duration: '0:30', video: 'https://youtu.be/yfAsj7hwDug', poster: 'assets/antistatic/antistatic-0.10-release.jpg' },
+  { title: 'Feature overview', duration: '1:15', video: 'https://youtu.be/_Hz_YC2hBZA', poster: 'assets/antistatic/antistatic-0.10-overview.jpg' },
+  { title: 'Teaser trailer', duration: '0:15', video: 'https://youtu.be/_JfMRdzcdmc', poster: 'assets/antistatic/antistatic-0.10-teaser.jpg' },
+  { title: 'Vertical teaser', duration: '0:15', video: 'https://www.youtube.com/shorts/O0_uwSSEsc0', poster: 'assets/antistatic/antistatic-0.10-vertical.jpg' },
+];
+
+// Original screenshots from the 0.10 itch.io listing.
 const antistaticClash = {
   path: 'assets/antistatic/antistatic-0.10-clash.png',
   alt: 'A yellow fighter lands a hit on a silver opponent in a metal corridor.',
-  caption: 'Antistatic 0.10. Each stage has a new environment with procedural textures.',
+  caption: 'A close-range hit in one of the rebuilt arenas.',
 };
 const antistaticPlatforms = {
   path: 'assets/antistatic/antistatic-0.10-platforms.png',
@@ -27,11 +36,17 @@ const antistaticPlatforms = {
 };
 
 export const antistaticGallery: ProjectImage[] = [
+  { path: 'assets/antistatic/antistatic-0.10-versus.png', alt: 'Three fighters on platforms against purple mountains, with damage, stocks, and energy visible.', caption: 'Silicon, Iron, and Helium in a three-player match.' },
   antistaticClash,
-  { ...antistaticPlatforms, caption: 'Watch the Antistatic 0.10 launch trailer.', video: 'https://youtu.be/_Hz_YC2hBZA' },
-  { path: 'assets/antistatic/boxart.png', alt: 'Antistatic cover art with the game logo over an arena.' },
+  { path: 'assets/antistatic/antistatic-0.10-sunset.png', alt: 'A green fighter launches an opponent toward a raised platform at sunset.' },
+  antistaticPlatforms,
+  { path: 'assets/antistatic/antistatic-0.10-docks.png', alt: 'A green projectile passes below an airborne fighter on a moonlit dock.' },
+];
+
+export const antistaticArchive: ProjectImage[] = [
   { path: 'assets/antistatic/Screenshot 2023-11-16 135339.png', alt: 'Two fighters on a floating platform.', caption: 'Antistatic 0.8 open alpha, November 2023.' },
-  { path: 'assets/antistatic/eztrailer_4-00.00.01.149.png', alt: 'Antistatic 0.7 gameplay.', caption: 'Watch the Antistatic 0.7 combo trailer.', video: 'https://youtu.be/GtGyPGYhTdE' },
+  { path: 'assets/antistatic/eztrailer_4-00.00.01.149.png', alt: 'Antistatic 0.7 gameplay.', caption: 'Antistatic 0.7 combo trailer.', video: 'https://youtu.be/GtGyPGYhTdE' },
+  { path: 'assets/antistatic/boxart.png', alt: 'Antistatic cover art with the game logo over an arena.' },
   { path: 'assets/antistatic/wheeeemodels.png', alt: 'Graphics engine test with detailed public domain models of a camera and a rolling coffee cart.' },
 ];
 
@@ -73,18 +88,18 @@ const goClickUrl = 'https://clicker.bluehexagons.com/';
 
 export const projects = {
   antistatic: {
-    id: 'antistatic', name: 'Antistatic', category: 'Platform fighter',
+    id: 'antistatic', name: 'Antistatic', category: 'Platform fighter · v0.10',
     page: pages.antistatic.path,
-    work: 'I built the platform fighter and its engine in C and TypeScript. For version 0.10 I added procedural textures and rebuilt the environments for every stage.',
-    intro: 'Six fighters battle over the last shielded landmarks in a crumbling digital world. Practice in training mode, play locally with friends, or try the online alpha.',
+    work: 'I built Antistatic and its engine in C and TypeScript. For 0.10 I rebuilt the lighting and materials for every stage. Training drills use the match simulation to check each hit, block, and landing.',
+    intro: 'Six fighters battle for the last safe ground in a crumbling digital world. Play locally or try the online alpha.',
     pitch: 'Fight for the last safe ground in a crumbling digital world.',
-    description: 'A platform fighter for Windows and Linux, built on a custom C and TypeScript engine.',
+    description: 'A platform fighter for Windows and Linux. Version 0.10 adds guided training, Stamina matches, and the Reactor stage.',
     credit: { label: 'Solo project', detail: 'Game design, programming, custom engine, 3D art, animation, music, and sound by Loren Crain.' },
     images: [antistaticClash, antistaticPlatforms],
     links: [
       { href: antistaticSteam, label: 'Steam' },
       { href: 'https://bluehexagons.itch.io/antistatic', label: 'itch.io' },
-      { href: 'https://bluehexagons.itch.io/antistatic/devlog/1886999/antistatic-010-launch', label: '0.10 release notes' },
+      { href: 'https://bluehexagons.itch.io/antistatic/devlog/1886999/antistatic-010-launch', label: 'Launch post' },
     ],
   },
   blackjack: {

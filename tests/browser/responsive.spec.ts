@@ -46,6 +46,26 @@ test('the archived Antistatic guide fits long code examples on a phone', async (
 test.describe('phone interactions', () => {
   test.use({ isMobile: true, hasTouch: true });
 
+  test('trailer posters stay separate and the vertical player fits after rotation', async ({ page }) => {
+    await page.route('https://www.youtube-nocookie.com/embed/**', route => route.fulfill({ body: 'Video fixture' }));
+    await page.goto('antistatic.html');
+    for (const viewport of [{ width: 800, height: 940 }, { width: 320, height: 568 }]) {
+      await page.setViewportSize(viewport);
+      const title = page.getByRole('heading', { level: 1 });
+      expect((await title.boundingBox())!.height).toBeLessThan(70);
+      const posters = page.locator('.trailer');
+      const [first, second] = await posters.evaluateAll(links => links.map(link => link.getBoundingClientRect().toJSON()));
+      expect(first.right <= second.left || first.bottom <= second.top).toBe(true);
+    }
+    await page.getByRole('link', { name: /Vertical teaser/ }).tap();
+    const player = page.getByRole('dialog', { name: 'Vertical teaser' });
+    for (const viewport of [{ width: 320, height: 568 }, { width: 568, height: 320 }]) {
+      await page.setViewportSize(viewport);
+      await expect(player.getByRole('button', { name: 'Close trailer' })).toBeInViewport({ ratio: 0.99 });
+      await expect(player.locator('iframe')).toBeInViewport({ ratio: 0.99 });
+    }
+  });
+
   test('native touch separates image swipes, page scrolling, and pinch zoom', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('antistatic-guide.html');

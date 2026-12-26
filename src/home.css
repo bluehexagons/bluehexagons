@@ -216,3 +216,17 @@ main svg {
   .selection span span { font-size: 0.875rem; }
   .art { width: 60px; }
 }
+
+@media (max-width: 760px) {
+  #antistatic .actions .primary {
+    padding-inline: 10px;
+  }
+
+  #antistatic .actions a {
+    gap: 3px;
+  }
+
+  #antistatic .actions .primary svg {
+    display: none;
+  }
+}

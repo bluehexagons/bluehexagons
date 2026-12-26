@@ -1,7 +1,24 @@
 import { expect, test, type Page } from '@playwright/test';
+import { antistaticTrailers } from '../../src/content/projects.ts';
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+
+  test('the Antistatic trailers link directly to YouTube and the guide supports direct links', async ({ page }) => {
+    await page.goto('./');
+    await page.getByRole('link', { name: 'Trailers' }).click();
+    const section = page.getByRole('region', { name: 'Antistatic 0.10 trailers' });
+    await expect(section).toBeInViewport();
+    for (const { title, video } of antistaticTrailers) {
+      const link = section.getByRole('link', { name: new RegExp(title) });
+      await expect(link).toHaveAttribute('href', video);
+      await expect(link.locator('img')).toBeVisible();
+    }
+    await page.getByRole('link', { name: 'Courses and Drills' }).click();
+    await expect(page.locator('#training')).toBeInViewport();
+    await page.getByRole('link', { name: 'Replays', exact: true }).click();
+    await expect(page.locator('#replays')).toBeInViewport();
+  });
 
   test('navigation, project credits, resume, and gallery fallbacks remain usable', async ({ page }) => {
     await page.goto('./');
@@ -200,6 +217,39 @@ test('gallery keyboard navigation and modal focus work together', async ({ page 
   await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('');
 });
 
+test('0.10 trailers open the right player only on request and return focus on close', async ({ page }) => {
+  const requests: string[] = [];
+  await page.route('https://www.youtube-nocookie.com/embed/**', async route => {
+    requests.push(new URL(route.request().url()).pathname);
+    await route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Video fixture</title>' });
+  });
+  await page.goto('antistatic.html');
+  const trailers = page.getByRole('region', { name: 'Antistatic 0.10 trailers' });
+  const videos = [
+    ['Release trailer', 'yfAsj7hwDug'], ['Feature overview', '_Hz_YC2hBZA'],
+    ['Teaser trailer', '_JfMRdzcdmc'], ['Vertical teaser', 'O0_uwSSEsc0'],
+  ];
+  await expect(trailers.getByRole('link')).toHaveCount(videos.length);
+  await expect(page.locator('iframe')).toHaveCount(0);
+  expect(requests).toEqual([]);
+  for (const [index, [name, id]] of videos.entries()) {
+    const link = trailers.getByRole('link', { name: new RegExp(name) });
+    await link.press('Enter');
+    const player = page.getByRole('dialog', { name });
+    const close = player.getByRole('button', { name: 'Close trailer' });
+    await expect(close).toBeFocused();
+    await expect(player.getByRole('link', { name: /YouTube/ })).toHaveAttribute('href', (await link.getAttribute('href'))!);
+    await expect(player.locator('iframe')).toHaveAttribute('title', `YouTube player: ${name}`);
+    await expect.poll(() => requests[index]).toBe(`/embed/${id}`);
+    await expect(player.locator('iframe')).toBeInViewport({ ratio: 0.99 });
+    if (index % 2) await close.click();
+    else await page.keyboard.press('Escape');
+    await expect(page.locator('iframe')).toHaveCount(0);
+    await expect(link).toBeFocused();
+  }
+  expect(requests).toHaveLength(videos.length);
+});
+
 test('video playback loads only on activation and stops when changing images', async ({ page }) => {
   let playerRequests = 0;
   await page.route('https://www.youtube-nocookie.com/embed/**', async route => {
@@ -207,21 +257,28 @@ test('video playback loads only on activation and stops when changing images', a
     await route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Video fixture</title>' });
   });
   await page.goto('antistatic.html');
-  const gallery = page.locator('image-scroller[aria-label="Antistatic"]');
+  await page.locator('.archive summary').click();
+  const gallery = page.locator('image-scroller[aria-label="Earlier Antistatic builds"]');
   await gallery.getByRole('button', { name: 'Show video 2:', exact: false }).click();
   await expect(gallery.locator('iframe')).toHaveCount(0);
   expect(playerRequests).toBe(0);
   await gallery.getByRole('button', { name: 'Play video', exact: true }).click();
-  await expect(gallery.locator('iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/_Hz_YC2hBZA\?/);
+  await expect(gallery.locator('iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/GtGyPGYhTdE\?/);
   await expect.poll(() => playerRequests).toBe(1);
   await gallery.getByRole('button', { name: 'Next image', exact: true }).click();
   await expect(gallery.locator('iframe')).toHaveCount(0);
   await expect(gallery.getByRole('link', { name: /^Enlarge image 3:/ })).toBeVisible();
+  await gallery.getByRole('button', { name: /^Show video 2:/ }).click();
+  await gallery.getByRole('button', { name: 'Play video', exact: true }).click();
+  await expect(gallery.locator('iframe')).toBeVisible();
+  await page.locator('.archive summary').click();
+  await expect(gallery.locator('iframe')).toHaveCount(0);
 });
 
 test('keyboard navigation keeps focus when video controls disappear', async ({ page }) => {
   await page.goto('antistatic.html');
-  const gallery = page.locator('image-scroller[aria-label="Antistatic"]');
+  await page.locator('.archive summary').click();
+  const gallery = page.locator('image-scroller[aria-label="Earlier Antistatic builds"]');
   await gallery.getByRole('button', { name: /^Show video 2:/ }).click();
   await gallery.getByRole('button', { name: 'Play video', exact: true }).press('ArrowRight');
   const image = gallery.getByRole('link', { name: /^Enlarge image 3:/ });

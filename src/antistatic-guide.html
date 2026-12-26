@@ -9,16 +9,41 @@
   <body>
     <!-- site:layout-start -->
     <header class="detail-intro">
-      <p class="eyebrow"><a href="%BASE_URL%antistatic.html">← Antistatic</a></p>
+      <p class="eyebrow"><a href="%BASE_URL%antistatic.html">← Antistatic 0.10</a></p>
       <h1>Player guide</h1>
-      <p>Choose a tag in the controls menu and set up your keyboard or controller. Each tag remembers its own bindings.</p>
+      <p>Start with a local match or learn one technique at a time in Training. These tips cover version 0.10.30.</p>
       <nav class="section-nav" aria-label="Antistatic sections">
+        <a href="#first-match">First match</a>
+        <a href="#training">Training</a>
         <a href="#characters">Characters and moves</a>
         <a href="#mechanics">Mechanics</a>
         <a href="#guide">Techniques and energy</a>
-        <a href="#controllers">Controllers</a>
+        <a href="#controllers">Controllers and settings</a>
+        <a href="#netplay">Netplay</a>
+        <a href="#replays">Replays</a>
       </nav>
     </header>
+    <div class="work-list">
+      <section class="work-entry">
+        <h2 id="first-match">Your first match</h2>
+        <p>Choose <strong>Local Versus</strong> on the welcome screen. Press the key or button shown to join,
+          pick a fighter, then choose <strong>Add CPU</strong> or have a friend join.</p>
+        <p>Open <strong>Match Rules</strong> to try Stamina. Set each stock to 50–500 HP. Taking damage still
+          sends you flying farther, and running out of HP costs a stock.</p>
+        <p>Hold <strong>Start</strong> to choose a stage. Try Reactor in the Miscellaneous row.
+          Watch for gusts of wind and check your footing before you dash onto a slippery platform.</p>
+      </section>
+      <section class="work-entry">
+        <h2 id="training">Training</h2>
+        <p>Choose <strong>Courses</strong> to explore seven practice areas. Watch a demonstration, then try
+          the move yourself. The Advanced Course includes a new Perfect Pivot lesson.</p>
+        <p>Choose <strong>Drills</strong> to repeat one technique in sets of three or practice continuously.
+          In the directional influence drill, compare your flight path with the one you’d take without steering.
+          <strong>Retry Attempt</strong> resets the setup and keeps the reps you’ve earned.</p>
+        <p>In <strong>Free Training</strong>, use the Training panel to switch fighters or adjust the camera,
+          even while the action is frozen.</p>
+      </section>
+    </div>
     <article>
       <h2 class="section_title" id="characters">Characters</h2>
 
@@ -114,7 +139,7 @@
             </ul>
             <h4>Down - Bash</h4>
             <ul>
-              <li>After successfully hitting twice, or two targets at once, the next use will be a more powerful version</li>
+              <li>Land two hits, even on two opponents at once, to power up your next Bash. Look for Carbon’s glow and check the charge count on the HUD.</li>
             </ul>
             <h4>Neutral - Fan</h4>
             <ul>
@@ -202,19 +227,16 @@
             </ul>
             <h4>Down - Alternate</h4>
             <ul>
-              <li>Builds charges (up to 6) for variant tap attacks, adding a charge creates a hitbox</li>
+              <li>Hold Special to build up to six charges. Each new charge can hit nearby opponents.</li>
               <li>Can be canceled with shield</li>
-              <li>
-                When there is a charge available for variant tap attacks, all tap attacks get replaced with slightly different moves
-                (WIP on exact moves)
-              </li>
+              <li>Xenon glows while charged. Each alternate tap attack uses one charge. The HUD shows how many remain.</li>
             </ul>
             <h4>Neutral - Compress</h4>
             <ul>
-              <li>When uncharged, gives short burst (4 frames) of strong armor</li>
+              <li>With no charges, Compress gives you four frames of strong armor.</li>
               <li>
-                When charged, maintains strong armor for 4 seconds, can be canceled into Orb, shield, jumps, or ended with shield
-                hard press in air
+                Charged Compress spends all remaining charges for four seconds of strong armor.
+                Cancel into Orb, shield, or a jump. In midair, press shield all the way down to end it.
               </li>
             </ul>
           </expandable-section>
@@ -324,56 +346,14 @@
 
     <article>
       <h2 class="section_title" id="mechanics">Mechanics</h2>
-      <ul class="features">
-        <li>
-          <strong>Online play</strong> &mdash; try Quick Play or connect by match code. Rollback is an experimental option.
-        </li>
-        <li>
-          <strong>Familiar mechanics</strong> &mdash; shields, directional influence, lag-canceling, grabs, wavedashing, and more
-        </li>
-        <li>
-          <strong>Full GameCube controller support</strong> &mdash; play with the iconic platform fighter controller using the official
-          adapter
-        </li>
-        <li>
-          <strong>6 characters</strong> &mdash; each with a different play style
-        </li>
-        <li>
-          <strong>10+ stage layouts</strong> &mdash; version 0.10 introduced new environments and procedural textures
-        </li>
+      <ul>
+        <li><strong>Wavedash.</strong> Press shield during jump startup to buffer an air dodge. Aim diagonally
+          down toward the ground. Your fighter’s traction and the surface determine how far you slide.</li>
+        <li><strong>Ledge grab.</strong> Wavedash toward the edge. In 0.10.30 you lose some speed as you slide
+          off, making it easier to catch the ledge.</li>
+        <li><strong>V-cancel.</strong> Press shield just before a hit in midair to reduce knockback.
+          In 0.10.30 this works during aerial attacks too.</li>
       </ul>
-
-      <h2>What carries over from Melee</h2>
-      <expandable-section aria-label="Show more comparison details">
-        <p>
-          If you’ve played Super Smash Bros. Melee, you can use many of the same techniques in Antistatic.
-        </p>
-        <ul>
-          <li><a href="#lag-canceling">Lag-canceling</a> to recover faster after landing an aerial</li>
-          <li>Wave dashing; air dodges send into free fall</li>
-          <li>Moonwalking, charlie walking</li>
-          <li>Ledge mechanics, including 100%+ animations</li>
-          <li>DI/SDI/ASDI</li>
-          <li>Grabs, throws</li>
-          <li>Teching</li>
-          <li>Shields, light shields, shield dropping</li>
-          <li>Wall jumps</li>
-          <li>Powershields and parries (see <a href="#differences">how they differ</a>)</li>
-          <li>V-canceling</li>
-          <li>Crouch canceling (nerfed), ASDI down</li>
-          <li>Aerials, charge moves, tilts, etc</li>
-        </ul>
-        <p>Some new mechanics include:</p>
-        <ul>
-          <li>Energy system: shields, specials, and holds consume energy; no more mashing</li>
-          <li>
-            Stale DI: certain moves that hit upward (up throws, etc) can be DIed further sideways as they become more stale
-          </li>
-          <li>
-            Shield stun tweaked: lasts longer, but heavy shield stun transitions into light shield stun, which allows rolls and dodges
-          </li>
-        </ul>
-      </expandable-section>
 
       <h2 id="guide">Techniques and energy</h2>
       <nav class="section-nav" aria-label="Player guide topics">
@@ -469,27 +449,56 @@
     </article>
 
     <article>
-      <h2 class="section_title" id="controllers">Controllers</h2>
+      <h2 class="section_title" id="controllers">Controllers and settings</h2>
       <p>
-        Play with a keyboard, a GameCube controller using the Wii U or Switch adapter in native mode,
-        an Xbox 360 or Xbox One controller, a compatible gamepad, or a PS4 controller.
+        Play with a keyboard, an Xbox or PlayStation controller, or another compatible gamepad.
+        For GameCube controllers, use native mode on a supported adapter. You can connect up to four
+        adapters at once, subject to your operating system’s controller limit.
       </p>
       <p>
-        To get GameCube controllers to work on Windows, Zadig can be used to install a generic driver; see
+        On Windows, the official GameCube adapter may need a generic driver. See
         <a href="https://wiki.dolphin-emu.org/index.php?title=How_to_use_the_Official_GameCube_Controller_Adapter_for_Wii_U_in_Dolphin" target="_blank" rel="noopener noreferrer">
-          Dolphin's guide
+          Dolphin’s guide
         <span class="link__new-tab"> (opens in a new tab)</span></a>
         for detailed instructions.
       </p>
 
       <h2 id="control-rebinding">Control rebinding</h2>
       <p>
-        Button and key rebinding is available in the in-game controls menu. Controls are saved per tag.
+        Open <strong>Controls</strong>, select your controller and tag, then choose a layout. Calibrate
+        the sticks and triggers before you adjust bindings. Each tag remembers its own settings and
+        doubles as your netplay nickname.
       </p>
+      <h2>Display and accessibility</h2>
       <p>
-        Tags also serve as your netplay nickname when entering a match.
+        Upgrading from 0.9.125 keeps your controller profiles but selects a new graphics preset.
+        Open <strong>Settings → Video</strong> to adjust detail, lighting, and effects separately.
+        For larger menus or less motion, open <strong>Accessibility</strong> on the welcome screen or in Settings.
       </p>
     </article>
+
+    <div class="work-list">
+      <section class="work-entry">
+        <h2 id="netplay">Netplay</h2>
+        <p>Online play is in alpha. Make sure you and your opponent have the same build. Try
+          <strong>Quick Play</strong> for a random match or open <strong>Netplay → Match by Code</strong>.
+          Exchange codes, enter each other’s code, then both choose <strong>Search</strong>.</p>
+        <p>To practice together, open Training in <strong>Virtual Couch</strong>. You share the exercises
+          but can each adjust your own camera and HUD. Rollback is experimental and off by default.</p>
+        <p>Open <strong>Privacy</strong> at the bottom of Settings to manage networking, crash reports,
+          and anonymous metrics separately.</p>
+      </section>
+      <section class="work-entry">
+        <h2 id="replays">Replays</h2>
+        <p>Mark a moment to revisit it later. Use <strong>Jump In</strong> before the result is announced to
+          take over a fighter and try another approach. Press Back to return to the replay.</p>
+        <p>Export saves the replay data and markers together in a local package.
+          Version 0.10.30 fixes playback for Quick Play recordings from 0.10.26.
+          Older CPU matches can still end differently because the opponents’ behavior changed.</p>
+        <p>For recordings from 0.9.125, switch back to that version. On Steam, open
+          <strong>Properties → Game Versions &amp; Betas → v0.9.x</strong>.</p>
+      </section>
+    </div>
     <!-- site:layout-end -->
   </body>
 </html>

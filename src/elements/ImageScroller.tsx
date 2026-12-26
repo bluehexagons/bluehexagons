@@ -1,3 +1,4 @@
+import { createYouTubePlayer, youtubeVideo } from '../youtube';
 import { BaseElement } from './BaseElement';
 import { sitePath } from '../site-path';
 import imageScrollerStyles from './ImageScroller.css?inline';
@@ -11,24 +12,6 @@ type GalleryItem = {
   button: HTMLButtonElement;
   video: string | null;
 };
-
-// Accept only known YouTube hosts and video IDs; never embed an arbitrary link.
-function youtubeVideo(link: string | null): string | null {
-  if (!link) return null;
-  try {
-    const url = new URL(link);
-    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
-    const host = url.hostname.replace(/^www\./, '');
-    const path = url.pathname.split('/').filter(Boolean);
-    const id = host === 'youtu.be' ? path[0]
-      : ['youtube.com', 'm.youtube.com', 'youtube-nocookie.com'].includes(host)
-        ? (path[0] === 'watch' ? url.searchParams.get('v') : ['embed', 'shorts', 'live'].includes(path[0]) ? path[1] : null)
-        : null;
-    return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
-  } catch {
-    return null;
-  }
-}
 
 export class ImageScrollerElement extends BaseElement {
   private items: GalleryItem[] = [];
@@ -407,13 +390,8 @@ export class ImageScrollerElement extends BaseElement {
     const item = this.items[this.selected];
     if (!item?.video) return;
     this.cancelSwipe();
-    const player = document.createElement('iframe');
+    const player = createYouTubePlayer(item.video, item.caption);
     player.className = 'gallery__player';
-    player.title = `YouTube player: ${item.caption}`;
-    player.src = `https://www.youtube-nocookie.com/embed/${item.video}?playsinline=1&autoplay=1`;
-    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    player.allowFullscreen = true;
-    player.referrerPolicy = 'strict-origin-when-cross-origin';
     const container = this.dialog.open ? this.viewerImage.parentElement! : this.stage.parentElement!;
     container.appendChild(player);
     this.player = player;
@@ -423,7 +401,7 @@ export class ImageScrollerElement extends BaseElement {
     player.focus({ preventScroll: true });
   }
 
-  private stopPlayer() {
+  stopPlayer() {
     if (!this.player) return;
     this.player.remove(); // Removing the frame also stops audio and playback.
     this.player = null;

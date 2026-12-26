@@ -1,5 +1,5 @@
 import {
-  airDashGallery, antistaticGallery, characterArtwork, projects, projectCredits,
+  airDashGallery, antistaticArchive, antistaticGallery, characterArtwork, projects, projectCredits,
   workSamples, zazzleGallery, type Project, type ProjectImage,
 } from '../src/content/projects.ts';
 import { additionalSkills, engineeringAreas, experience, profile, services, skills, socialLinks } from '../src/content/profile.ts';
@@ -35,8 +35,9 @@ export function renderGallery(label: string, images: readonly ProjectImage[], ba
   </image-scroller>`;
 }
 
-const galleries: Record<string, { label: string; images: ProjectImage[] }> = {
-  antistatic: { label: projects.antistatic.name, images: antistaticGallery },
+const galleries: Record<string, { label: string; images: ProjectImage[]; compact?: boolean }> = {
+  antistatic: { label: 'Antistatic 0.10 screenshots', images: antistaticGallery, compact: true },
+  'antistatic-archive': { label: 'Earlier Antistatic builds', images: antistaticArchive },
   blackjack: { label: projects.blackjack.name, images: projects.blackjack.images },
   'vector-pose': { label: projects.vectorPose.name, images: projects.vectorPose.images },
   characters: { label: 'Character artwork', images: characterArtwork },
@@ -49,7 +50,7 @@ const galleries: Record<string, { label: string; images: ProjectImage[] }> = {
 export function renderNamedGallery(id: string, base: string): string {
   const gallery = galleries[id];
   if (!gallery) throw new Error(`Unknown gallery: ${id}`);
-  return renderGallery(gallery.label, gallery.images, base);
+  return renderGallery(gallery.label, gallery.images, base, gallery.compact);
 }
 
 function skillGroups(groups: typeof skills): string {

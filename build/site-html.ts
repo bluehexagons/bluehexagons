@@ -6,7 +6,7 @@ import { artworkCredit, copyrightNotice } from '../src/content/footer.ts';
 import { escapeHtml } from './html.ts';
 import { projects } from '../src/content/projects.ts';
 import { renderNamedGallery, renderCredit, renderPerson, renderProfile, renderProfileMarkdown } from './content.ts';
-import { renderCatalogue, renderHome, renderMovedLinks, renderProjectIntro, renderWork } from './projects.ts';
+import { renderAntistaticTrailers, renderCatalogue, renderHome, renderMovedLinks, renderProjectIntro, renderWork } from './projects.ts';
 
 export function renderHead(page: Page): string {
   // Vite rewrites asset URLs in head links; give it a source-root URL so the
@@ -94,6 +94,7 @@ export function siteHtmlPlugin(sourceRoot: string, registeredPages: readonly Pag
           }
         }
         const result = html.replace('<!-- site:head -->', () => renderHead(page))
+          .replace('<!-- site:antistatic-trailers -->', renderAntistaticTrailers)
           .replace('<!-- site:home -->', () => renderHome(base))
           .replace('<!-- site:catalogue -->', () => renderCatalogue(base))
           .replace('<!-- site:work -->', () => renderWork(base))

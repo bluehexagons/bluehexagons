@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <!-- site:head -->
-    <link rel="stylesheet" href="/portfolio.css" />
-    <script type="module" src="/elements/ImageScroller.tsx"></script>
+    <link rel="stylesheet" href="/antistatic.css" />
+    <script type="module" src="/antistatic.ts"></script>
     <script type="module" src="/moved-links.ts"></script>
   </head>
   <body>
@@ -12,22 +12,51 @@
     <!-- site:moved-links -->
     <!-- site:project-intro:antistatic -->
     <nav class="section-nav" aria-label="Antistatic resources">
+      <a href="#release-notes">What’s new</a>
       <a href="%BASE_URL%antistatic-guide.html">Player guide</a>
       <a href="%BASE_URL%antistatic-engine.html">Inside the engine</a>
-      <a href="https://youtu.be/_Hz_YC2hBZA">Watch the launch trailer</a>
     </nav>
-    <!-- site:gallery:antistatic -->
-    <section class="project-notes">
-      <h2>Learn the game</h2>
-      <p>Try Carbon for speed on the ground, Helium for extra jumps, or Iron for heavyweight combos.
-        Check the <a href="%BASE_URL%antistatic-guide.html#characters">move lists</a> and
-        <a href="%BASE_URL%antistatic-guide.html#controllers">controller setup</a> before your first match.</p>
-      <nav class="page-actions" aria-label="Community">
-        <a href="https://discord.gg/ZGJvA8P">Discord</a>
-        <a href="https://reddit.com/r/antistatic">Reddit</a>
-        <a href="https://trello.com/b/XR4oQwYs/antistatic-roadmap">Roadmap on Trello</a>
-      </nav>
+
+    <section class="trailers" id="trailers" aria-label="Antistatic 0.10 trailers">
+      <!-- site:antistatic-trailers -->
     </section>
+    <p class="player-note">Trailers load from YouTube only when you select one.</p>
+    <dialog class="trailer-player" aria-labelledby="trailer-title">
+      <form method="dialog">
+        <h2 id="trailer-title"></h2>
+        <a target="_blank" rel="noopener noreferrer">YouTube ↗<span class="link__new-tab"> (opens in a new tab)</span></a>
+        <button autofocus aria-label="Close trailer">×</button>
+      </form>
+    </dialog>
+
+    <section id="release-notes" class="release-notes">
+      <div class="project-notes">
+        <h2>What’s new in 0.10</h2>
+        <p>Every arena has new scenery, lighting, and procedural textures. Pick one of six palettes for
+          your fighter and take on <strong>Reactor</strong>, where wind, slick platforms, and timed hazards can turn a fight.</p>
+        <p><a href="%BASE_URL%antistatic-guide.html#training">Courses and Drills</a> let you practice
+          everything from your first jump to a perfect pivot. Try <strong>Stamina</strong> in Versus, or use
+          <a href="%BASE_URL%antistatic-guide.html#netplay">Match by Code</a> to play a friend online.</p>
+        <h3>0.10.30 · <time datetime="2026-12-22">December 22, 2026</time></h3>
+        <p>Arcade opponents now have distinct fighting styles. CPUs chase you across platforms, dodge projectiles,
+          and grab you if you keep shielding. The patch also updates the Versus screen and fixes Quick Play replay timing.</p>
+        <h2>Learn the game</h2>
+        <p>Try Carbon for speed on the ground, Helium for extra jumps, or Iron for heavyweight combos.
+          Check the <a href="%BASE_URL%antistatic-guide.html#characters">move lists</a> and
+          <a href="%BASE_URL%antistatic-guide.html#controllers">controller setup</a> before your first match.</p>
+      </div>
+      <!-- site:gallery:antistatic -->
+    </section>
+
+    <nav class="page-actions" aria-label="Community">
+      <a href="https://discord.gg/ZGJvA8P">Discord</a>
+      <a href="https://reddit.com/r/antistatic">Reddit</a>
+      <a href="https://trello.com/b/XR4oQwYs/antistatic-roadmap">Roadmap on Trello</a>
+    </nav>
+    <details class="archive">
+      <summary>Earlier builds, artwork, and the 0.7 combo trailer</summary>
+      <!-- site:gallery:antistatic-archive -->
+    </details>
     <!-- site:credit:antistatic -->
     <!-- site:layout-end -->
   </body>

@@ -147,6 +147,10 @@ Use the shared content markers in HTML comments such as `<!-- site:credit:antist
 
 - `site:home`, `site:catalogue`, and `site:work` render the three project collections.
 - `site:project-intro:PROJECT-ID` renders the project title, introduction, and actions.
+- `site:antistatic-trailers` renders direct video links from `antistaticTrailers` in
+  [project data](../src/content/projects.ts). Put the official YouTube poster stills in
+  `public/assets/antistatic/`. The first item is the featured trailer. Keep older
+  footage in `antistaticArchive` and current screenshots in `antistaticGallery`.
 - `site:credit:PROJECT-ID` renders the contribution credit.
 - `site:gallery:NAME` renders a named gallery from [the shared renderer](../build/content.ts).
 - `site:moved-links` preserves links to relocated sections.

@@ -12,7 +12,9 @@ Use these sources for specific claims. Client work is described only at a public
 - [Work samples](portfolio.html) covers professional contributions, team projects, and galleries.
 - [Résumé](profile.html) includes experience, skills, availability, and contact information.
 - [Concise profile](profile.md) uses the same career records as the résumé.
-- [Antistatic](antistatic.html) links to the [player guide](antistatic-guide.html) and [engine design](antistatic-engine.html).
+- [Antistatic](antistatic.html) has [0.10 trailers](antistatic.html#trailers) and [0.10.30 changes](antistatic.html#release-notes).
+- [Player guide](antistatic-guide.html) covers characters, training, netplay, and replay compatibility.
+- [Inside the engine](antistatic-engine.html) explains rendering, input, audio, and simulation.
 - [End of Blackjack](end-of-blackjack.html) covers the demo, prototype, and credits.
 - [Don’t Starve Food Guide](foodguide.html) covers the simulator and offline edition.
 - [Vector Pose](vector-pose.html) covers example projects and desktop downloads.
@@ -27,7 +29,8 @@ The Don’t Starve Food Guide is almost entirely his work, with community contri
 
 ## Games and tools
 
-- [Antistatic](https://bluehexagons.itch.io/antistatic) and [0.10 release notes](https://bluehexagons.itch.io/antistatic/devlog/1886999/antistatic-010-launch).
+- [Antistatic](https://bluehexagons.itch.io/antistatic) on itch.io and the [0.10 launch post](https://bluehexagons.itch.io/antistatic/devlog/1886999/antistatic-010-launch).
+- [0.10 release trailer](https://youtu.be/yfAsj7hwDug), [feature overview](https://youtu.be/_Hz_YC2hBZA), [teaser](https://youtu.be/_JfMRdzcdmc), and [vertical teaser](https://www.youtube.com/shorts/O0_uwSSEsc0).
 - [End of Blackjack](https://bluehexagons.itch.io/end-of-blackjack) — Game and demo.
 - [Don’t Starve Food Guide](https://github.com/bluehexagons/foodguide) and [offline desktop edition](https://github.com/bluehexagons/foodguide-app).
 

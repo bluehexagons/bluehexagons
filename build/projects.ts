@@ -1,5 +1,5 @@
 import {
-  antistaticSteam, blackjackDemo, githubRepositoryUrl, projects, repositoryGroups,
+  antistaticSteam, antistaticTrailers, blackjackDemo, githubRepositoryUrl, projects, repositoryGroups,
   type Project, type RepositoryProject,
 } from '../src/content/projects.ts';
 import { pages, resolveSitePath, type Page } from '../src/site.ts';
@@ -31,7 +31,7 @@ export function renderHome(base: string): string {
       </a></h2>
       <p>${escape(game.pitch)}</p>
       <div class="actions">${game === antistatic
-        ? action(page, 'Explore game', true) + action(antistaticSteam, 'Steam')
+        ? action(page, 'Explore game', true) + action(antistaticSteam, 'Steam') + action(`${page}#trailers`, 'Trailers')
         : action(blackjackDemo, 'Try the demo', true) + action(page, 'Game details')}</div>
     </section>`;
   }).join('\n');
@@ -60,6 +60,20 @@ export function renderHome(base: string): string {
       <header class="section-heading"><h2 id="tools-heading">Selected projects</h2>${action(catalogue, 'All projects')}</header>
       ${rows}
     </section>`;
+}
+
+export function renderAntistaticTrailers(): string {
+  return antistaticTrailers.map(({ title, duration, video, poster }, index) => {
+    const image = index === 0 ? galleryPreviewPath(poster) : poster.replace('assets/', 'assets/thumbs/');
+    return `<a class="trailer" href="${escape(video)}">
+      <img src="/${escape(image ?? poster)}" alt="" width="1280" height="720"${index === 0 ? ' fetchpriority="high"' : ''} />
+      <span class="trailer-label">
+        ${index === 0 ? '<span class="play-icon" aria-hidden="true"></span>' : ''}
+        <strong>${escape(title)}</strong>
+        <span class="duration">${duration}</span>
+      </span>
+    </a>`;
+  }).join('\n');
 }
 
 export function renderProjectIntro(id: string): string {
@@ -149,6 +163,6 @@ export function renderMovedLinks(page: Page, base: string): string {
   return moved([
     'characters', 'silicon', 'silicon-moves', 'carbon', 'carbon-moves', 'iron', 'iron-moves', 'xenon', 'xenon-moves',
     'helium', 'helium-moves', 'rhodium', 'refresh', 'rhodium-moves', 'mechanics', 'guide', 'energy', 'lag-canceling',
-    'familiar', 'differences', 'shields-and-energy', 'controllers', 'control-rebinding',
+    'familiar', 'differences', 'shields-and-energy', 'controllers', 'control-rebinding', 'first-match', 'training', 'netplay', 'replays',
   ], pages.guide) + moved(['technical-summary'], pages.engine);
 }

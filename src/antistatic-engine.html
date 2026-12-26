@@ -8,13 +8,16 @@
   <body>
     <!-- site:layout-start -->
     <header class="detail-intro">
-      <p class="eyebrow"><a href="%BASE_URL%antistatic.html">← Antistatic</a></p>
+      <p class="eyebrow"><a href="%BASE_URL%antistatic.html">← Antistatic 0.10</a></p>
       <h1>Inside the engine</h1>
       <p>Antistatic started in a browser. As the game grew, I moved more of the work into native code to get consistent frame times and direct access to controllers.</p>
       <nav class="section-nav" aria-label="Engine sections">
         <a href="#technical-summary">Technical summary</a>
         <a href="#graphics">Graphics</a>
-        <a href="#netcode">Netcode</a>
+        <a href="#simulation">Training</a>
+        <a href="#netcode">Netcode and replays</a>
+        <a href="#hardware">Input and sound</a>
+        <a href="#text">Text</a>
         <a href="%BASE_URL%projects.html#antistatic-repositories">Related repositories</a>
       </nav>
     </header>
@@ -23,55 +26,61 @@
       <p>I started Antistatic in 2012 as an experiment inspired by Super Smash Bros. Melee.
         I first moved the browser game to Electron and added a native module. Moving more of the engine
         into C let me run the game directly on Node.js. Most of the game is still written in TypeScript.</p>
-      <p>The engine handles physics, rendering, and input without a fixed player cap. I wrote PowerShell and Bash
-        scripts to fetch dependencies and build the native binaries from a fresh checkout.</p>
+      <p>I use CMake to build the native code for Windows and Linux. On Windows, vcpkg supplies
+        libraries for the renderer, controllers, sound, and text.</p>
 
       <h2 id="graphics">Drawing a frame</h2>
-      <p>TypeScript handles animation, model manipulation, and much of the vertex work. C handles the
-        lower-level OpenGL calls. I use GLES shaders, GLEW for OpenGL bindings, SDL3 for window management,
-        and SDL3_image to load images. For 0.10 I added procedural textures and gave every stage a new environment.</p>
+      <p>TypeScript handles animation and prepares model data. C submits the work to OpenGL.
+        For 0.10 I rebuilt the stage environments with procedural textures, local lights, fog, and reflections.
+        Each fighter has six palettes. A palette can change how rough, metallic, or translucent a surface is.</p>
+      <p>The renderer calculates lighting in linear HDR, maps the result to SDR, then draws the interface
+        at the display resolution. Low and High models share collision geometry, so switching detail
+        levels never moves the edge of a platform.</p>
+      <p>Temporal anti-aliasing combines samples from several frames for stationary scenery. Fighters
+        use samples from the current frame to keep fast attacks clear. Optional motion interpolation
+        smooths movement between ticks while the simulation runs at a fixed rate.</p>
       <p>I built a <a href="https://bluehexagons.github.io/antistatic-animator/">character animation editor</a>
         for keyframes and hitboxes. Other tools include
         <a href="https://github.com/bluehexagons/trace">Trace</a> for color calculations and
         <a href="https://github.com/bluehexagons/easing">a library of easing functions</a>.</p>
 
-      <h2 id="netcode">From the lobby to a match</h2>
+      <h2 id="simulation">How Training scores a drill</h2>
+      <p>When you practice a power shield, the lesson waits for a real shield contact. For a hit confirm,
+        it checks that your follow-up actually connects. The same simulation handles both practice and
+        live matches. Course and Drill progress travel with the saved game state, so two players can
+        practice together in Virtual Couch while each controls their own camera.</p>
+
+      <h2 id="netcode">From the lobby to a replay</h2>
       <p>A <a href="https://github.com/bluehexagons/antistatic-server">Go server</a> running on Linux
-        manages lobbies. Once a match starts, the players exchange controller snapshots directly over UDP.
-        JSON messages carry coordination information, and a binary stream carries the controller inputs.</p>
+        manages lobbies. Once a match starts, the players exchange controller inputs directly over UDP.
+        The host coordinates scene changes and shared menu actions. Each player keeps their own
+        controller calibration and display settings.</p>
       <p>The game synchronizes start times and input delay, handles dropped packets, and offers an experimental
         rollback option. <a href="https://github.com/bluehexagons/capacitor">Capacitor</a> is the input state machine.</p>
 
-      <h2>Controllers and sound</h2>
-      <p>SDL3 handles gamepads. For the official Wii U and Switch GameCube controller adapter,
-        I used libusb to communicate with the hardware directly. The audio engine uses OpenAL Soft for
-        playback and decodes Ogg Vorbis files.</p>
+      <p>When rollback corrects a frame, the game plays sounds that first appear in the correction
+        and keeps particles from playing twice. Both players need the same build so they agree on
+        CPU decisions, collisions, and stock sharing.</p>
+      <p>Replays reconstruct the fight from recorded inputs. In 0.10.30 I fixed a setup step that
+        put those inputs one frame behind in online and CPU matches. Older 0.10 recordings keep their
+        original wavedash, V-cancel, and Reactor rules until you <a href="%BASE_URL%antistatic-guide.html#replays">jump in</a>.</p>
 
-      <h2>Text and localization</h2>
-      <p>The engine uses FreeType to draw glyphs into a font atlas that grows as new characters appear.
-        Fluent handles localization. The <a href="https://github.com/bluehexagons/antistatic-translations">translation files</a>
+      <h2 id="hardware">Controllers and sound</h2>
+      <p><a href="https://www.libsdl.org/">SDL3</a> handles windows and gamepads. I use
+        <a href="https://github.com/libusb/libusb">libusb</a> to read GameCube controllers directly
+        through native adapters. Each tagged profile stores its own stick and trigger calibration.</p>
+      <p>The audio engine uses <a href="https://github.com/libsdl-org/SDL_mixer">SDL3_mixer</a>.
+        When sounds overlap, hits, techs, and KOs get priority. If your chosen output disappears,
+        the game can fall back to another device and switch back when yours returns.</p>
+
+      <h2 id="text">Text and localization</h2>
+      <p><a href="https://projectfluent.org/">Fluent</a> handles localized messages.
+        <a href="https://github.com/harfbuzz/harfbuzz">HarfBuzz</a> shapes text and
+        <a href="https://github.com/freetype/freetype">FreeType</a> draws the glyphs into a font atlas.
+        Regional Noto fonts cover Chinese, Japanese, and Korean text.</p>
+      <p>The <a href="https://github.com/bluehexagons/antistatic-translations">translation files</a>
         include machine-assisted translations. The <a href="https://bluehexagons.itch.io/antistatic">itch.io listing</a>
         covers supported languages and tool use.</p>
-      <h2>Selected dependencies</h2>
-      <ul class="flex_list flex_list__background">
-        <li>Runtime: <a href="https://nodejs.org">Node.js</a></li>
-        <li>Window: <a href="https://www.libsdl.org/">SDL3</a></li>
-        <li>Gamepads: SDL3</li>
-        <li>Font rendering: <a href="https://github.com/freetype">FreeType</a></li>
-        <li>Fonts: <a href="https://github.com/notofonts/noto-fonts">Noto</a>,
-          <a href="https://github.com/IBM/plex">IBM Plex</a></li>
-        <li>USB: <a href="https://github.com/libusb/libusb">LibUSB</a></li>
-        <li>Audio: <a href="https://github.com/kcat/openal-soft">OpenAL-soft</a></li>
-        <li>Container/codec: <a href="https://github.com/xiph/ogg">Ogg</a>/
-          <a href="https://github.com/xiph/vorbis">Vorbis</a></li>
-        <li>Internationalization: <a href="https://projectfluent.org/">Fluent</a></li>
-        <li>Source control: <a href="https://git-scm.com/">git</a></li>
-        <li><a href="https://github.com/nigels-com/glew">GLEW</a></li>
-        <li><a href="https://github.com/nothings/stb">stb</a></li>
-        <li><a href="https://github.com/toji/gl-matrix">gl-matrix</a></li>
-        <li><a href="https://github.com/microsoft/node-jsonc-parser">jsonc-parser</a></li>
-        <li><a href="https://github.com/sindresorhus/os-locale">os-locale</a></li>
-      </ul>
       <p><a href="%BASE_URL%projects.html#antistatic-repositories">Browse the open-source pieces of Antistatic</a></p>
     </section>
     <!-- site:credit:antistatic -->
