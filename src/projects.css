@@ -45,7 +45,7 @@ search label:first-child {
 search input,
 search select,
 search button {
-  height: 46px;
+  min-height: max(46px, 1.4em + 18px);
   padding: 8px 12px;
   border-radius: 6px;
   border: 1px solid #607789;
@@ -61,6 +61,10 @@ search select {
 }
 
 search input::placeholder { color: #aab7c2; }
+
+search select {
+  padding-inline: 8px 0;
+}
 
 search button {
   cursor: pointer;

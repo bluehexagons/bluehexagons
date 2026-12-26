@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { posix, relative } from 'node:path';
 import type { Plugin } from 'vite';
 import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin, type Page } from '../src/site.ts';
-import { artworkCredit, copyrightNotice } from '../src/content/footer.ts';
+import { artworkCredit, copyrightNotices, trademarkNotice } from '../src/content/footer.ts';
 import { escapeHtml } from './html.ts';
 import { projects } from '../src/content/projects.ts';
 import { renderNamedGallery, renderCredit, renderPerson, renderProfile, renderProfileMarkdown } from './content.ts';
@@ -53,16 +53,26 @@ function renderLayoutStart(page: Page, base: string): string {
 }
 
 function renderLayoutEnd(base: string): string {
+  const notices = copyrightNotices(new Date().getFullYear());
   return `</main>
       <footer class="public-footer">
         <span id="about-heading">Loren Crain, Southwest Missouri</span>
-        <a href="mailto:loren@bluehexagons.com">Email</a>
-        <a href="https://github.com/bluehexagons">GitHub</a>
-        <a href="https://bsky.app/profile/bluehexagons.com">Bluesky</a>
-        <a href="${escapeHtml(resolveSitePath('profile.md', base))}">Concise profile</a>
-        <a href="${escapeHtml(resolveSitePath(pages.privacy.path, base))}">Privacy</a>
-        <small>${escapeHtml(copyrightNotice(new Date().getFullYear()))}
-          <a href="${artworkCredit.href}">${artworkCredit.name}</a>.</small>
+        <nav aria-label="Footer">
+          <div>
+            <a href="mailto:loren@bluehexagons.com">Email</a>
+            <a href="https://github.com/bluehexagons">GitHub</a>
+            <a href="https://bsky.app/profile/bluehexagons.com">Bluesky</a>
+          </div>
+          <div>
+            <a href="${escapeHtml(resolveSitePath('profile.md', base))}">Concise profile</a>
+            <a href="${escapeHtml(resolveSitePath(pages.privacy.path, base))}">Privacy</a>
+          </div>
+        </nav>
+        <small>${notices.map(text => `<span>${escapeHtml(text)}</span>`).join(' ')}</small>
+        <small>
+          <span>${escapeHtml(trademarkNotice)}</span>
+          <span><a href="${escapeHtml(artworkCredit.href)}">${escapeHtml(artworkCredit.name)}</a> ${escapeHtml(artworkCredit.contribution)}</span>
+        </small>
       </footer>
     </div>`;
 }

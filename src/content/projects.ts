@@ -419,7 +419,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
     ],
   },
   {
-    id: 'antistatic-repositories', title: 'Antistatic repositories',
+    id: 'antistatic-repositories', title: 'Antistatic repos',
     projects: [
       {
         name: 'Antistatic Animator', repository: 'antistatic-animator',

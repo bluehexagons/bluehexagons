@@ -1,7 +1,7 @@
 import { BaseElement } from './BaseElement';
 import pageFooterStyles from './PageFooter.css?inline';
 import { sitePath } from '../site-path';
-import { artworkCredit, copyrightNotice } from '../content/footer';
+import { artworkCredit, copyrightNotices, trademarkNotice } from '../content/footer';
 
 export class PageFooter extends BaseElement {
   constructor() {
@@ -14,8 +14,8 @@ export class PageFooter extends BaseElement {
     this.render(
       <footer class="site-footer">
         <div class="copyright">
-          {copyrightNotice(year)}{' '}
-          <site-link href={artworkCredit.href}>{artworkCredit.name}</site-link>.
+          {copyrightNotices(year).join(' ')}{' '}{trademarkNotice}{' '}
+          <site-link href={artworkCredit.href}>{artworkCredit.name}</site-link>{' '}{artworkCredit.contribution}
         </div>
 
         <ul class="links-container">

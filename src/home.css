@@ -198,6 +198,15 @@ main > section {
   filter: brightness(1.12);
 }
 
+/* A filter on the link would lift the image above the frosted title pane. */
+.cover:active {
+  filter: none;
+}
+
+.cover:active img {
+  filter: brightness(0.8);
+}
+
 .section-heading a:hover,
 .playable a:hover,
 .selection:hover strong {

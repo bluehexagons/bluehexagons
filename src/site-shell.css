@@ -55,7 +55,6 @@ main :where(h2, h3, h4) {
 
 .site-nav,
 .site-nav a,
-.public-footer,
 .actions,
 .actions a {
   display: flex;
@@ -189,27 +188,75 @@ main :where(h2, h3, h4) {
 }
 
 .public-footer {
-  gap: 8px 18px;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 4px 24px;
   margin-top: 18px;
-  padding: 16px 20px;
-  color: var(--dim);
+  /* The tap targets add about 12px above the visible text in the first row. */
+  padding: 6px clamp(16px, 2vw, 24px) 18px;
   font-size: 0.875rem;
+  overflow-wrap: anywhere;
 }
 
-.public-footer span {
-  margin-right: auto;
+.public-footer > span {
+  align-self: center;
+  color: #e0e9ed;
+  font-size: 0.9375rem;
 }
 
-.public-footer > a {
+.public-footer nav,
+.public-footer nav div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+}
+
+.public-footer nav {
+  justify-content: end;
+}
+
+.public-footer nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
 }
 
 .public-footer small {
-  flex-basis: 100%;
   color: #c0d0df;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
+  text-wrap: pretty;
+}
+
+@container (min-width: 54rem) {
+  .public-footer small span {
+    display: block;
+  }
+
+  .public-footer small:last-child {
+    text-align: right;
+  }
+}
+
+@container (width < 54rem) {
+  .public-footer small {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (width < 43rem) {
+  .public-footer > span,
+  .public-footer nav {
+    grid-column: 1 / -1;
+  }
+
+  .public-footer > span {
+    margin-top: 10px;
+  }
+
+  .public-footer nav {
+    justify-content: start;
+  }
 }
 
 .moved-link:not(:target) {
@@ -242,8 +289,6 @@ main :where(h2, h3, h4) {
 
   .public-footer {
     margin-top: 12px;
-    gap: 4px 16px;
-    padding: 12px;
   }
 
   .actions {
@@ -252,10 +297,6 @@ main :where(h2, h3, h4) {
 
   .actions a {
     font-size: 0.875rem;
-  }
-
-  .public-footer span {
-    flex-basis: 100%;
   }
 }
 
@@ -294,22 +335,5 @@ main :where(h2, h3, h4) {
 
   .brand strong {
     font-size: 1.125rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .public-footer {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: start;
-  }
-
-  .public-footer > span,
-  .public-footer small {
-    grid-column: 1 / -1;
-  }
-
-  .public-footer > a:nth-last-of-type(2) {
-    grid-column: span 2;
   }
 }

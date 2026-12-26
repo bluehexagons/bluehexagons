@@ -32,6 +32,56 @@ for (const viewport of [
   });
 }
 
+test('footer text has balanced insets and links fit at double text size', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('./');
+  await page.evaluate(() => document.fonts.ready);
+  const footer = page.getByRole('contentinfo');
+  const insets = await footer.evaluate(panel => {
+    // Measure the visible text independently of the larger link targets.
+    const range = document.createRange();
+    const walker = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT);
+    const lines: DOMRect[] = [];
+    while (walker.nextNode()) {
+      if (!walker.currentNode.textContent?.trim()) continue;
+      range.selectNodeContents(walker.currentNode);
+      lines.push(range.getBoundingClientRect());
+    }
+    const bounds = panel.getBoundingClientRect();
+    return {
+      top: Math.min(...lines.map(rect => rect.top)) - bounds.top,
+      bottom: bounds.bottom - Math.max(...lines.map(rect => rect.bottom)),
+    };
+  });
+  expect(Math.abs(insets.top - insets.bottom)).toBeLessThanOrEqual(4);
+
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  const links = footer.getByRole('navigation').getByRole('link');
+  await expect(links).toHaveCount(5);
+  const panel = (await footer.boundingBox())!;
+  for (const link of await links.all()) {
+    const box = (await link.boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.x).toBeGreaterThanOrEqual(panel.x);
+    expect(box.x + box.width).toBeLessThanOrEqual(panel.x + panel.width);
+  }
+});
+
+test('project filters have room for enlarged text inside their padding', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('projects.html');
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await expect(page.getByRole('searchbox')).toBeVisible();
+  const clipped = await page.locator('search :is(input, select, button)').evaluateAll(controls =>
+    controls.filter(control => {
+      const style = getComputedStyle(control);
+      const height = control.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+      return height < parseFloat(style.fontSize);
+    }).map(control => control.tagName));
+  expect(clipped).toEqual([]);
+});
+
 test('the archived Antistatic guide fits long code examples on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('etc/antistatic/guide.html');

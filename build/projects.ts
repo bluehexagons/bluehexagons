@@ -129,7 +129,7 @@ export function renderCatalogue(base: string): string {
     ${groups.map(group => link(`#${group.id}`, group.title, base)).join(' ')}
   </nav>
   <search hidden>
-    <label>Search projects<input type="search" placeholder="Name or description" /></label>
+    <label>Search projects<input type="search" placeholder="Name or topic" /></label>
     <label>Category<select><option value="">All categories</option>
       ${groups.map(group => `<option value="${group.id}">${escape(group.title)}</option>`).join('')}
     </select></label>
