@@ -225,6 +225,18 @@ test('home focuses on playable projects and links to separate career pages', () 
   assert.ok(home.includes(`href="${base}profile.html"`));
 });
 
+test('the GitHub profile highlights selected work with current links and credits', () => {
+  const readme = readFileSync('README.md', 'utf8');
+  for (const project of [projects.antistatic, projects.blackjack, projects.foodguide, projects.vectorPose, projects.basaltwater]) {
+    assert.ok(readme.includes(project.name), project.name);
+    for (const { href } of project.links) assert.ok(readme.includes(`](${href})`), href);
+  }
+  assert.ok(readme.includes(projects.blackjack.credit.contributors[0].href));
+  assert.match(readme, /community contributions/);
+  assert.match(readme, /sole programmer/);
+  assert.ok(readme.includes(`](${siteOrigin}/#open-source)`));
+});
+
 test('profile HTML and Markdown use shared career records and accurate project credits', () => {
   const html = readOutput('profile.html');
   const markdown = readOutput('profile.md');

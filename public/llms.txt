@@ -3,24 +3,26 @@
 > Software engineer and indie game developer building games, web software, and infrastructure.
 
 The primary site is https://bluehexagons.com/.
-Use the sources below for specific claims; client work is described only at a
-public, high level.
+Use these sources for specific claims. Client work is described only at a public, high level.
 
 ## Pages
 
-- [Games and projects](index.html): Games, creative tools, and browser demos.
-- [Portfolio](portfolio.html): Work samples, technical details, and contribution credits.
-- [Profile and resume](profile.html): Experience, skills, contact, and a printable resume.
-- [Concise profile](profile.md): Generated from the same career records as the resume.
-- [Antistatic](antistatic.html): Solo-developed platform fighter and technical guide.
-- [Basaltwater](basaltwater.html): Linux setup, deployment, and development environments.
-- [Public repositories](index.html#open-source): Project descriptions, repository links, and browser demos by category.
+- [Games](index.html) features releases, browser games, and selected projects.
+- [Projects](projects.html) lists the catalogue by category with source repositories and demos.
+- [Work samples](portfolio.html) covers professional contributions, team projects, and galleries.
+- [Résumé](profile.html) includes experience, skills, availability, and contact information.
+- [Concise profile](profile.md) uses the same career records as the résumé.
+- [Antistatic](antistatic.html) links to the [player guide](antistatic-guide.html) and [engine design](antistatic-engine.html).
+- [End of Blackjack](end-of-blackjack.html) covers the demo, prototype, and credits.
+- [Don’t Starve Food Guide](foodguide.html) covers the simulator and offline edition.
+- [Vector Pose](vector-pose.html) covers example projects and desktop downloads.
+- [Basaltwater](basaltwater.html) covers Linux setup, deployment, and development environments.
 
 ## Credits
 
 Loren Crain developed Antistatic solo. End of Blackjack’s music is by
-[kikiala](https://kikiala.bandcamp.com/); Loren handled game development.
-He was Air Dash Online’s sole programmer; teammates handled art and design.
+[kikiala](https://kikiala.bandcamp.com/). Loren handled game development.
+He was Air Dash Online’s sole programmer. Teammates handled art and design.
 The Don’t Starve Food Guide is almost entirely his work, with community contributions.
 
 ## Games and tools

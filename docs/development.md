@@ -72,7 +72,8 @@ npm run check:browser
 ```
 
 The suite starts and stops preview on `127.0.0.1:4175`. It checks desktop and phone
-layouts, navigation without JavaScript, gallery keyboard controls and modal
+layouts, navigation without JavaScript, catalogue filters and history,
+redirects from moved sections, gallery keyboard controls and modal
 focus, video activation, fragment links, and expandable content when resizing,
 reattaching, or printing. Responsive checks cover every public page at phone,
 landscape, tablet, and wide desktop sizes, larger text, rotating an open gallery,
@@ -104,45 +105,57 @@ not been established.
 
 ## Content and architecture
 
-The site uses Vite’s multipage mode. All public pages contain their content and
-navigation in static HTML; the homepage and profile remain usable without JavaScript.
+The site uses Vite’s multipage mode. The public pages include their content and
+navigation in static HTML. Without JavaScript, the catalogue has category links
+and a complete list of projects, and galleries link to original media.
 
 | Source | Purpose |
 | --- | --- |
-| [`src/index.html`](../src/index.html) | Games and projects homepage; retains `#open-source` and `#basaltwater` |
-| [`src/portfolio.html`](../src/portfolio.html) | Detailed work samples and galleries |
-| [`src/profile.html`](../src/profile.html) | Printable resume and contact information |
-| [`src/site.ts`](../src/site.ts) | Page metadata, navigation, and canonical URLs |
-| [`src/content/projects.ts`](../src/content/projects.ts) | Project summaries, media, links, credits, and public repository catalogue |
-| [`src/content/profile.ts`](../src/content/profile.ts) | Career records for the HTML resume and generated `/profile.md` |
+| [Homepage](../src/index.html) | Released games, browser games, and selected projects |
+| [Projects](../src/projects.html) | Full catalogue with [optional filtering](../src/projects.ts) |
+| [Antistatic](../src/antistatic.html) | Game, trailers, [player guide](../src/antistatic-guide.html), and [engine](../src/antistatic-engine.html) |
+| [End of Blackjack](../src/end-of-blackjack.html) | Demo, screenshots, prototype, and credits |
+| [Food Guide](../src/foodguide.html) and [Vector Pose](../src/vector-pose.html) | Browser and desktop editions, examples, and source |
+| [Basaltwater](../src/basaltwater.html) | Infrastructure case study |
+| [Work samples](../src/portfolio.html) | Independent projects, professional contributions, and galleries |
+| [Résumé](../src/profile.html) | Printable résumé and contact information |
+| [Page registry](../src/site.ts) | Metadata, navigation, and canonical URLs |
+| [Project records](../src/content/projects.ts) | Project descriptions, media, links, credits, and repositories |
+| [Career records](../src/content/profile.ts) | HTML résumé and generated `/profile.md` |
 
-Keep detailed narratives in one HTML entry. The shared renderers in
-[`build/content.ts`](../build/content.ts) supply project cards, credits, and the
-profile. [`build/site-html.ts`](../build/site-html.ts) expands markers before Vite
-processes HTML and emits `sitemap.xml` and `profile.md`; do not duplicate these in
-`public/`.
+Keep each detailed narrative in one HTML entry. [Project renderers](../build/projects.ts)
+select featured projects and combine the releases, repositories, and earlier work
+for the catalogue. [Shared renderers](../build/content.ts) supply credits,
+galleries, and résumé content. [The HTML plugin](../build/site-html.ts) expands
+markers before Vite processes HTML and emits `sitemap.xml` and `profile.md`.
+Keep these generated files out of `public/`.
 
-The shared CSS bundles the regular and bold Latin subsets of Fira Sans from
-`@fontsource/fira-sans`. The build includes the font license under `assets/`.
-Public pages load their fonts and preview images locally. The video player
-contacts YouTube only after activation.
+[Catalogue filtering](../src/projects.ts) stores the search and category in
+the `q` and `category` query parameters. To link to a category, include a matching
+fragment so the link also works without scripts, as in
+`projects.html?category=browser-games#browser-games`. Preserve incoming
+bookmarks when moving a section. `renderMovedLinks` generates fallback links on
+the original page. [The bookmark script](../src/moved-links.ts) follows the
+targeted link automatically when JavaScript is available.
 
-Shared content markers:
+The shared CSS bundles the regular, bold, and extra-bold Latin subsets of Fira
+Sans from `@fontsource/fira-sans`. The build includes the font license under
+`assets/`. Public pages load their fonts and preview images locally. The video
+player contacts YouTube only after activation.
 
-- `site:projects:games`, `site:projects:tools`,
-  `site:projects:collaborative`, `site:projects:past`: homepage collections.
-- `site:credit:PROJECT-ID`: contribution credits.
-- `site:project-repositories`: public repositories and category navigation.
-- `site:gallery:NAME` uses a named gallery from [the shared renderer](../build/content.ts).
-  The names are `antistatic`, `characters`, `foodguide`, `zazzle`, `air-dash`, and
-  `work-samples`. Use `site:stores:antistatic` for the game's external links.
-- `site:profile` and `site:person`: the resume and its structured data.
+Use the shared content markers in HTML comments such as `<!-- site:credit:antistatic -->`.
 
-Use these inside HTML comments, for example `<!-- site:credit:antistatic -->`.
-Keep the catalogue in the [GitHub profile README](../README.md) in sync with
-the website. Update [`public/llms.txt`](../public/llms.txt) when public source
-links change. Check new repository links while signed out. Use a public project
-page or storefront when source is private.
+- `site:home`, `site:catalogue`, and `site:work` render the three project collections.
+- `site:project-intro:PROJECT-ID` renders the project title, introduction, and actions.
+- `site:credit:PROJECT-ID` renders the contribution credit.
+- `site:gallery:NAME` renders a named gallery from [the shared renderer](../build/content.ts).
+- `site:moved-links` preserves links to relocated sections.
+- `site:profile` and `site:person` render the résumé and its structured data.
+
+Keep the [GitHub profile README](../README.md) focused on selected work and
+link to the website for the full catalogue. Update [llms.txt](../public/llms.txt)
+when public source links change. Check new repository links while signed out.
+Use a public project page or storefront when source is private.
 
 ## Adding a page
 
@@ -169,11 +182,11 @@ entries.
 
 ## Styles and components
 
-`base.css` holds shared typography and tokens. `portfolio-content.css` holds
-portfolio content styles; `page.css` shares introductions and credits. Page
-stylesheets compose these with layout, link, and footer styles. Components load
+`base.css` holds shared typography and tokens. `site-shell.css` styles public
+navigation, actions, and the footer. `home.css` and `projects.css` cover the
+homepage and catalogue respectively. `portfolio-content.css` holds portfolio
+styles and `page.css` shares introductions and credits. Components load
 `component.css` (reset and accessibility rules) plus their own styles.
-Both page shells share `navigation.css` for wrapping and touch target sizes.
 
 `portfolio.ts` adds galleries and expandable sections without replacing page
 content. The optional shop uses `bootstrap.ts` and the `css.css` compatibility
