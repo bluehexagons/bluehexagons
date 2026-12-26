@@ -40,7 +40,7 @@
 .trailer img {
   width: 49%;
   height: auto;
-  border-radius: 6px;
+  clip-path: var(--bevel);
 }
 
 .trailer-label {
@@ -71,7 +71,6 @@
 .trailer:first-child {
   position: relative;
   grid-row: span 3;
-  background: #0a1524;
   overflow: hidden;
   isolation: isolate;
   width: 100%;
@@ -80,12 +79,17 @@
   align-items: end;
 }
 
+.trailer:first-child:not(:focus-visible) {
+  clip-path: var(--pane);
+}
+
 .trailer:first-child img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  clip-path: none;
   z-index: -1;
 }
 
@@ -95,8 +99,10 @@
   align-items: center;
   gap: 10px;
   width: 100%;
-  padding: 16% 4% 4%;
-  background: linear-gradient(transparent, #040912ed);
+  padding: 12px 5%;
+  background: linear-gradient(105deg, #06111bd9, #07131e96);
+  border-top: 1px solid #d9edff42;
+  backdrop-filter: var(--blur);
 }
 
 .trailer:first-child strong {
@@ -110,15 +116,24 @@
 .trailer:first-child .play-icon {
   display: grid;
   place-items: center;
-  width: 44px;
+  width: 50px;
   height: 44px;
-  background: #ffad55;
-  border-radius: 50%;
+  background: linear-gradient(130deg, #ffdda4, #ff9d47 75%);
+  clip-path: var(--hex);
 }
 
 .trailer:first-child .play-icon::before {
   border-left-color: #221608;
   margin: 0 0 0 3px;
+}
+
+@media (forced-colors: active) {
+  .trailer .duration::before,
+  .trailer:first-child .play-icon::before {
+    /* Preserve the transparent sides of the play triangle. */
+    forced-color-adjust: none;
+    border-left-color: LinkText;
+  }
 }
 
 .trailer:hover strong,
@@ -149,7 +164,8 @@
 }
 
 .trailer-player::backdrop {
-  background: #03060bea;
+  background: #03060baf;
+  backdrop-filter: blur(9px);
 }
 
 .trailer-player iframe {
@@ -261,6 +277,34 @@ summary {
 
   .trailer-label strong {
     font-size: 0.9rem;
+  }
+}
+
+/* Give the caption its own space before it can cover the poster's title. */
+@container (max-width: 33rem) {
+  .trailer:first-child {
+    flex-direction: column;
+    align-items: stretch;
+    aspect-ratio: auto;
+    gap: 0;
+  }
+
+  .trailer:first-child img {
+    position: static;
+  }
+
+  .trailer:first-child .trailer-label {
+    margin-top: -16px;
+    padding-block: 8px;
+    background: #0b182acc;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .trailer:first-child .trailer-label,
+  .trailer-player::backdrop {
+    background: #0b1623;
+    backdrop-filter: none;
   }
 }
 

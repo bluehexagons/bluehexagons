@@ -47,11 +47,11 @@ export function renderHome(base: string): string {
 
   const catalogue = resolveSitePath(pages.projects.path, base);
   return `<div id="games" class="releases">${games}</div>
-    <section>
+    <section class="glass">
       <header class="section-heading"><h2>Play in your browser</h2>${action(`${catalogue}?category=browser-games#browser-games`, 'More games')}</header>
       <div class="playable">${playable}</div>
     </section>
-    <section id="tools">
+    <section id="tools" class="glass">
       <header class="section-heading"><h2 id="tools-heading">Selected projects</h2>${action(catalogue, 'All projects')}</header>
       ${rows}
     </section>`;

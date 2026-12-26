@@ -1,23 +1,31 @@
 @import './base.css';
 @import './links.css';
 @import './fonts.css';
+@import './glass.css';
 
 @media screen {
   :root {
     scrollbar-gutter: stable;
-    background: #16191f;
+    background: #101927;
   }
 }
 
 body {
   --highlight: var(--bluehexagons);
   --ice: #bceaf0;
-  --warm: #e2c9af;
-  --dim: #c4d0d7;
-  --line: #324450;
-  --panel: rgb(11 17 23 / 95%);
+  --warm: #eed4b6;
+  --dim: #cfdbe3;
+  --line: #a1d7f437;
+  --panel: rgb(5 15 27 / 63%);
   --round: 6px;
-  background: linear-gradient(#10172325, #10172388), url('/assets/b6bg_b.png') center top repeat;
+  /* Offset the pattern so different parts of the tile frame the two games. */
+  --wallpaper:
+    url('./hexagons.svg') calc(50% + 140px) 20px / clamp(340px, 34vw, 500px),
+    radial-gradient(ellipse 65rem 45rem at 8% 2rem, #14608782, transparent),
+    radial-gradient(ellipse 52rem 52rem at 96% 32rem, #7650655e, transparent),
+    radial-gradient(ellipse 56rem 38rem at 18% 90rem, #16436870, transparent),
+    #0e1623;
+  background: var(--grain), var(--wallpaper);
   color: #f2f7fa;
   font-family: 'Fira Sans', Arial, sans-serif;
 }
@@ -61,9 +69,7 @@ main :where(h2, h3, h4) {
   gap: 10px;
   padding: 10px 16px;
   margin-bottom: 18px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--round);
+  --panel: rgb(8 22 37 / 49%);
 }
 
 .site-nav a,
@@ -113,21 +119,43 @@ main :where(h2, h3, h4) {
   min-width: 0;
   padding: 3px 2px;
   justify-content: center;
-  border: 1px solid transparent;
-  border-radius: 4px;
+  position: relative;
+  isolation: isolate;
   font-weight: 700;
   text-align: center;
 }
 
 .site-nav nav a:hover {
-  background: #192b35;
   text-decoration: none;
 }
 
 .site-nav nav a[aria-current] {
   color: var(--ice);
-  background: #193540;
-  border-color: #427180;
+}
+
+.site-nav nav a:is(:hover, [aria-current])::before,
+.actions .primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: var(--bevel);
+  background: linear-gradient(130deg, #96ecff33, #58c2ff0d);
+  box-shadow: inset 0 1px #b1f5ff70, inset 0 -1px #72dfff40;
+}
+
+.site-nav nav a[aria-current]::before {
+  background: linear-gradient(125deg, #4ddffd4f, #1b80b23d);
+}
+
+@media (forced-colors: active) {
+  body {
+    background-image: none;
+  }
+
+  .site-nav nav a[aria-current] {
+    text-decoration: underline;
+  }
 }
 
 .actions {
@@ -142,23 +170,28 @@ main :where(h2, h3, h4) {
 
 .actions .primary {
   padding: 8px 16px;
-  border-radius: 6px;
-  background: var(--highlight);
+  position: relative;
+  isolation: isolate;
   color: #061e2e;
+}
+
+.actions .primary::before {
+  background: var(--grain), linear-gradient(115deg, #fff6, transparent 44%), var(--accent, var(--highlight));
+  box-shadow: inset 0 1px #fff9, inset 0 -2px #0002;
 }
 
 .actions .primary:hover {
   color: #061e2e;
-  background: #abebff;
+}
+
+.actions .primary:hover::before {
+  filter: brightness(1.13);
 }
 
 .public-footer {
   gap: 8px 18px;
   margin-top: 18px;
   padding: 16px 20px;
-  border-radius: var(--round);
-  background: var(--panel);
-  border: 1px solid var(--line);
   color: var(--dim);
   font-size: 0.875rem;
 }
@@ -175,7 +208,7 @@ main :where(h2, h3, h4) {
 
 .public-footer small {
   flex-basis: 100%;
-  color: #9faebb;
+  color: #c0d0df;
   font-size: 0.78rem;
 }
 

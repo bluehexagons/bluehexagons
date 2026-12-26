@@ -49,7 +49,7 @@ function renderLayoutStart(page: Page, base: string): string {
         </a>
         <nav aria-label="Primary navigation">${links}</nav>
       </header>
-      <main id="main-content" tabindex="-1">`;
+      <main id="main-content"${page.layout === 'portfolio' && page.path ? ' class="glass"' : ''} tabindex="-1">`;
 }
 
 function renderLayoutEnd(base: string): string {

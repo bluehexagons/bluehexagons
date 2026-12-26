@@ -1,0 +1,93 @@
+/* Keep the artwork sharp in the gaps. The grain sits on the near side
+   of the glass, so only the hexagons behind it are defocused. */
+body {
+  --grain: url('./grain.svg');
+  --rim: url('./glass-rim.svg') 32 / 32px;
+  --pane: polygon(0 0, calc(100% - 24px) 0, 100% 24px,
+     100% 100%, 24px 100%, 0 calc(100% - 24px));
+  --bevel: polygon(0 0, calc(100% - 10px) 0, 100% 10px,
+     100% 100%, 10px 100%, 0 calc(100% - 10px));
+  --hex: polygon(0 50%, 24% 0, 76% 0, 100% 50%, 76% 100%, 24% 100%);
+  --blur: blur(12px) saturate(145%);
+}
+
+/* Same curves as the vector rim. Older browsers retain the straight cuts. */
+@supports (clip-path: shape(from 0 0, line to 1px 1px, close)) {
+  body {
+    --hex: shape(from 1% 46%, line to 22% 4%, curve to 29% 0 with 24% 0,
+      hline to 71%, curve to 78% 4% with 76% 0, line to 99% 46%,
+      curve to 99% 54% with 101% 50%, line to 78% 96%, curve to 71% 100% with 76% 100%,
+      hline to 29%, curve to 22% 96% with 24% 100%, line to 1% 54%, curve to 1% 46% with -1% 50%, close);
+    --pane: shape(from 7px 0, hline to calc(100% - 27px),
+      curve by 5px 2px with 3px 0, line by 20px 20px, curve by 2px 5px with 2px 2px,
+      vline to calc(100% - 7px), curve by -7px 7px with 0 7px,
+      hline to 27px, curve by -5px -2px with -3px 0, line by -20px -20px,
+      curve by -2px -5px with -2px -2px, vline to 7px, curve to 7px 0 with 0 0, close);
+    --bevel: shape(from 5px 0, hline to calc(100% - 12px),
+      curve by 4px 2px with 2px 0, line by 6px 6px, curve by 2px 4px with 2px 2px,
+      vline to calc(100% - 5px), curve by -5px 5px with 0 5px,
+      hline to 12px, curve by -4px -2px with -2px 0, line by -6px -6px,
+      curve by -2px -4px with -2px -2px, vline to 5px, curve to 5px 0 with 0 0, close);
+  }
+}
+
+@media screen {
+  /* Clip the backing only. Links, focus rings and dialogs remain unobstructed. */
+  :is(.glass, .site-nav, .public-footer, .case-study-shell article, .page-panel) {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid transparent;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+
+    &::before,
+    &::after {
+      position: absolute;
+      inset: -1px;
+      pointer-events: none;
+      clip-path: var(--pane);
+    }
+
+    &::before {
+      content: '';
+      z-index: -1;
+      border-image: var(--rim);
+      backdrop-filter: var(--panel-blur, none);
+      background:
+        var(--grain),
+        linear-gradient(119deg, #c5ecff14, transparent 14rem, #bbefff09 27rem, transparent 27.1rem,
+          transparent 28rem, #b3e4ff08 28.1rem, transparent 30rem),
+        linear-gradient(#bfe7ff10, transparent 170px),
+        var(--panel);
+
+      @media (prefers-reduced-transparency: reduce) {
+        background: #0b1623;
+        backdrop-filter: none;
+        border-image: none;
+      }
+
+      @media (forced-colors: active) {
+        display: none;
+      }
+    }
+  }
+
+  .site-nav,
+  .public-footer {
+    --panel-blur: var(--blur);
+  }
+
+  /* A live backdrop spanning the entire catalogue or guide is costly on
+     every scroll. Blur a separate copy of the static wallpaper instead. */
+  :is(.glass, .case-study-shell article, .page-panel)::after {
+    content: '';
+    z-index: -2;
+    background: var(--wallpaper);
+    filter: var(--blur);
+
+    @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+      display: none;
+    }
+  }
+}

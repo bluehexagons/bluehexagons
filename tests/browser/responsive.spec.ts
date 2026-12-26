@@ -56,6 +56,10 @@ test.describe('phone interactions', () => {
       const posters = page.locator('.trailer');
       const [first, second] = await posters.evaluateAll(links => links.map(link => link.getBoundingClientRect().toJSON()));
       expect(first.right <= second.left || first.bottom <= second.top).toBe(true);
+      // The 0.10 lettering runs just below the middle of the release poster.
+      const poster = (await posters.first().locator('img').boundingBox())!;
+      const caption = (await posters.first().locator('.trailer-label').boundingBox())!;
+      expect(caption.y).toBeGreaterThan(poster.y + poster.height * 0.65);
     }
     await page.getByRole('link', { name: /Vertical teaser/ }).tap();
     const player = page.getByRole('dialog', { name: 'Vertical teaser' });

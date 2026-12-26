@@ -146,6 +146,12 @@ Sans from `@fontsource/fira-sans`. The build includes the font license under
 so a late download cannot reflow the page. The video
 player contacts YouTube only after activation.
 
+The [public background](../src/hexagons.svg) is a Potrace vector trace of
+[hobith’s original tile](../public/assets/b6bg_b.png). The shapes that cross
+an edge repeat on the opposite side. Keep the source image and artist credit
+when editing it. [Glass styles](../src/glass.css) apply the grain and border
+separately from the background so the foreground stays sharp.
+
 Use the shared content markers in HTML comments such as `<!-- site:credit:antistatic -->`.
 
 - `site:home`, `site:catalogue`, and `site:work` render the three project collections.

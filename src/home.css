@@ -22,54 +22,88 @@ main h2 {
 }
 
 .release {
-  display: flex;
-  flex-direction: column;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--round);
   --inset: clamp(16px, 1.8vw, 24px);
+  --photo: clamp(185px, 22vw, 268px);
+  --accent: var(--highlight);
+  --tint: #083146;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: var(--photo) auto 1fr auto;
+  grid-template-columns: 100%;
+  clip-path: var(--pane);
+  background: #0a1522;
+}
+
+#end-of-blackjack {
+  --accent: #ffe2b0;
+  --tint: #3d2a23;
+}
+
+.release h2 {
+  grid-area: 1 / 1 / 3;
 }
 
 .release .cover {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: end;
-  min-height: clamp(250px, 30vw, 360px);
-  border-radius: var(--round) var(--round) 0 0;
-  background: #111821;
-  color: var(--highlight);
+  display: block;
+  padding-top: var(--photo);
+  color: var(--accent);
   text-decoration: none;
 }
 
-#end-of-blackjack .cover {
-  color: #ffe2b0;
+.release .cover:focus-visible {
+  outline-offset: -5px;
 }
 
-.cover img,
-.cover::after {
+.cover img {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: inherit;
   z-index: -2;
+  width: 100%;
+  height: calc(var(--photo) + 82px);
+  object-fit: cover;
+  mask-image: linear-gradient(black calc(var(--photo) + 25px), transparent);
 }
 
-.cover::after {
+/* One continuous pane behind the title, pitch and actions. The shared
+   grid line keeps its top edge aligned as titles wrap or text grows. */
+.release::before {
   content: '';
-  background: linear-gradient(0deg, #0b1117, #0b1117c9 23%, transparent 57%);
+  grid-area: 2 / 1 / -1;
   z-index: -1;
+  backdrop-filter: blur(17px) saturate(155%);
+  clip-path: polygon(0 0, 76% 0, calc(76% + 24px) 24px, 100% 24px, 100% 100%, 0 100%);
+  background:
+    var(--grain),
+    linear-gradient(90deg, #edfcff8c, #dff9ff45 62%, #ffffffaa) top left / 76% 1px no-repeat,
+    linear-gradient(45deg, transparent 49%, #fff9 50%, #fff8 52%, transparent 54%) calc(76% + 24px * .76) top / 24px 24px no-repeat,
+    linear-gradient(90deg, #ffffff99, #ffffff20) top 24px right / calc(24% - 24px) 1px no-repeat,
+    linear-gradient(112deg, #ffffff12, transparent 42%, #fff1 80%, transparent 80.2%),
+    linear-gradient(174deg, #0a142450, #08131fd9 70%),
+    color-mix(in srgb, var(--tint) 52%, transparent);
+
+  @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    background: #0b1623;
+    backdrop-filter: none;
+  }
+}
+
+.release::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-image: var(--rim);
 }
 
 .cover-title {
-  padding: var(--inset) var(--inset) 0;
+  display: block;
+  padding: 19px var(--inset) 0;
   font-weight: 800;
   font-size: clamp(1.6rem, 4vw, 3rem);
   letter-spacing: -0.03em;
   line-height: 1.12;
-  text-shadow: 0 1px 10px #0009;
+  text-shadow: 0 1px 10px #0006;
 }
 
 .genre {
@@ -87,29 +121,20 @@ main h2 {
 }
 
 .release p {
+  grid-area: 3 / 1;
   margin: 14px var(--inset) 16px;
   font-size: 1.0625rem;
   color: var(--dim);
 }
 
 .release .actions {
-  margin: auto var(--inset) 18px;
-}
-
-#end-of-blackjack .primary {
-  background: #ffe2b0;
-}
-
-#end-of-blackjack .primary:hover {
-  background: #fff0d7;
+  grid-area: 4 / 1;
+  margin: 0 var(--inset) 20px;
 }
 
 main > section {
   margin-top: 18px;
   padding: clamp(16px, 2vw, 24px);
-  background: var(--panel);
-  border-radius: var(--round);
-  border: 1px solid var(--line);
 }
 
 .section-heading,
@@ -164,7 +189,7 @@ main > section {
   width: 100%;
   aspect-ratio: 1.6;
   object-fit: cover;
-  border-radius: var(--round);
+  clip-path: var(--bevel);
   margin-bottom: 8px;
 }
 
@@ -190,17 +215,17 @@ main > section {
 
 .art {
   width: 84px;
-  aspect-ratio: 1.52;
+  aspect-ratio: 1.22;
   flex-shrink: 0;
   object-fit: cover;
-  border-radius: 6px;
+  clip-path: var(--hex);
 }
 
 .terminal {
   display: grid;
   place-items: center;
   color: #9fe5ff;
-  background: linear-gradient(110deg, #0b2433, #16334d);
+  background: linear-gradient(130deg, #3a6179, #113247 65%);
 }
 
 .selection strong {
@@ -217,7 +242,7 @@ main > section {
 
 @media (max-width: 640px) {
   .releases { grid-template-columns: 1fr; gap: 12px; }
-  .release .cover { min-height: 0; aspect-ratio: 1.62; }
+  .release { --photo: 44vw; }
   .cover-title { font-size: clamp(1.6rem, 7.7vw, 2.25rem); }
   .release p { margin-block: 9px 11px; font-size: 1rem; }
   main > section { margin-top: 12px; padding: 12px; }

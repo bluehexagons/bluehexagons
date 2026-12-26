@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <!-- A 32px border-image slice keeps the rounded cuts and the one-pixel
+       reflection the same size on a small toolbar and a tall page. -->
+  <linearGradient id="edge" x2=".56" y2="1">
+    <stop stop-color="#d7f9ff" stop-opacity=".62"/>
+    <stop offset=".28" stop-color="#8dcef1" stop-opacity=".28"/>
+    <stop offset=".39" stop-color="#d4faff" stop-opacity=".55"/>
+    <stop offset=".53" stop-color="#83bee9" stop-opacity=".2"/>
+    <stop offset=".83" stop-color="#81c2e5" stop-opacity=".39"/>
+    <stop offset="1" stop-color="#93bcdd" stop-opacity=".15"/>
+  </linearGradient>
+  <path fill="none" stroke="url(#edge)"
+        d="M7 .5H53Q56 .5 58 2.5L77.5 22Q79.5 24 79.5 27V73Q79.5 79.5 73 79.5H27Q24 79.5 22 77.5L2.5 58Q.5 56 .5 53V7Q.5 .5 7 .5Z"/>
+</svg>

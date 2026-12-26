@@ -89,9 +89,6 @@ image-scroller .gallery__stage:focus-visible {
 @media screen {
   main {
     padding: clamp(16px, 3vw, 32px);
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--round);
   }
 
   main > article,

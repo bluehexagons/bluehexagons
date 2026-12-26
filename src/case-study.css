@@ -6,16 +6,6 @@
   margin-inline: auto;
 }
 
-@media screen {
-  .case-study-shell :is(article, .page-panel) {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--round);
-    box-shadow: none;
-    backdrop-filter: none;
-  }
-}
-
 .case-study {
   padding: clamp(18px, 4vw, 46px);
 }

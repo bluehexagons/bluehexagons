@@ -161,7 +161,13 @@
 }
 
 .viewer::backdrop {
-  background: rgba(3, 6, 10, 0.92);
+  background: #03060baf;
+  backdrop-filter: blur(9px);
+
+  @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    background: #0b1623;
+    backdrop-filter: none;
+  }
 }
 
 .viewer__layout {
