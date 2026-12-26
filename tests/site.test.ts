@@ -18,14 +18,14 @@ test('navigation handles project hosting, index aliases, fragments, and dedicate
     for (const home of [prefix, `${prefix}index.html`]) {
       const links = navigationLinks(prefix, home);
       assert.deepEqual(links.filter(link => link.current).map(link => link.href), [prefix]);
-      assert.equal(links.find(link => link.label === 'Public repositories')?.href, `${prefix}#open-source`);
-      assert.equal(links.find(link => link.label === 'Portfolio')?.href, `${prefix}portfolio.html`);
-      assert.equal(links.find(link => link.label === 'Profile / resume')?.href, `${prefix}profile.html`);
+      assert.equal(links.find(link => link.label === 'Projects')?.href, `${prefix}projects.html`);
+      assert.equal(links.find(link => link.label === 'Work samples')?.href, `${prefix}portfolio.html`);
+      assert.equal(links.find(link => link.label === 'Résumé')?.href, `${prefix}profile.html`);
     }
-    const links = navigationLinks(prefix, `${prefix}basaltwater.html`);
-    assert.deepEqual(links.filter(link => link.current).map(link => link.label), ['Basaltwater']);
+    const links = navigationLinks(prefix, `${prefix}projects.html`);
+    assert.deepEqual(links.filter(link => link.current).map(link => link.label), ['Projects']);
     assert.equal(navigationLinks(prefix, `${prefix}privacy.html`).some(link => link.current), false);
-    assert.equal(navigationLinks(prefix, `${prefix}profile.html`).find(link => link.current)?.label, 'Profile / resume');
+    assert.equal(navigationLinks(prefix, `${prefix}profile.html`).find(link => link.current)?.label, 'Résumé');
   }
   assert.equal(resolveSitePath('/assets/icon.png', '/bluehexagons'), '/bluehexagons/assets/icon.png');
 });
@@ -39,7 +39,8 @@ test('every public page has complete generated metadata and base-aware assets', 
     assert.ok(html.includes(`rel="canonical" href="${siteOrigin}/${page.path}"`), page.path);
     assert.ok(html.includes(`property="og:url" content="${siteOrigin}/${page.path}"`), page.path);
     assert.ok(html.includes(`property="og:title" content="${escapeHtml(page.title)}"`), page.path);
-    const image = page === pages.antistatic ? projects.antistatic.images[0].path : 'assets/b6.png';
+    const featured = [projects.antistatic, projects.blackjack, projects.foodguide, projects.vectorPose];
+    const image = featured.find(item => item.page === page.path)?.images[0].path ?? 'assets/b6.png';
     assert.ok(existsSync(resolve('dist', image)), image);
     assert.ok(html.includes(`property="og:image" content="${siteOrigin}/${image}"`), page.path);
     assert.ok(html.includes(`name="twitter:image" content="${siteOrigin}/${image}"`), page.path);
@@ -97,35 +98,36 @@ test('all public pages ship content and accessible navigation without JavaScript
     assert.match(html, /<main id="main-content"[^>]*tabindex="-1">/);
     assert.match(html, /href="#main-content">Skip to main content/);
     assert.match(html, /<nav\b[^>]*aria-label="Primary navigation">/);
-    assert.ok(html.includes(`href="${base}basaltwater.html"`));
+    assert.ok(html.includes(`href="${base}projects.html"`));
     assert.ok(html.includes(`href="${base}portfolio.html"`));
     assert.ok(html.includes(`href="${base}profile.html"`));
-    assert.ok(html.includes(`href="${base}#open-source"`));
+    assert.ok(html.includes(`href="${base}"`));
     assert.doesNotMatch(html, /<site-link|<content-area|<page-header|<page-footer|id="app"/);
     if (page.layout === 'article') assert.doesNotMatch(html, /<script[^>]+type="module"/);
   }
   assert.match(readOutput('privacy.html'), /<h1>Privacy Policy<\/h1>/);
   assert.match(readOutput('privacy.html'), /Effective Date: April 11, 2025/);
-  assert.ok(readOutput('basaltwater.html').includes(`href="${base}basaltwater.html" aria-current="page"`));
+  assert.ok(readOutput('projects.html').includes(`href="${base}projects.html" aria-current="page"`));
 });
 
-test('homepage and profile README include the same repository catalogue and demos', () => {
-  const html = readOutput('index.html');
-  const readme = readFileSync('README.md', 'utf8').replace(/\s+/g, ' ');
+test('the catalogue lists every project once and keeps repository links, demos and screenshots', () => {
+  const html = readOutput('projects.html');
+  assert.equal(html.match(/<li id=/g)?.length, repositoryGroups.flatMap(group => group.projects).length + 5);
+  for (const project of Object.values(projects)) {
+    assert.ok(html.includes(`id="${project.id}"`), project.name);
+    assert.ok(html.includes(escapeHtml(project.description)), project.name);
+  }
   for (const group of repositoryGroups) {
     assert.ok(html.includes(`href="#${group.id}"`), group.title);
-    assert.ok(readme.includes(`### ${group.title}`), group.title);
-    const listing = html.match(new RegExp(`<article aria-labelledby="${group.id}">([\\s\\S]*?)</article>`))?.[1];
+    const listing = html.match(new RegExp(`<section class="catalogue-group" aria-labelledby="${group.id}">([\\s\\S]*?)</section>`))?.[1];
     assert.ok(listing, group.title);
     for (const project of group.projects) {
       const url = githubRepositoryUrl(project);
       assert.ok(listing.includes(`href="${url}"`), project.name);
       assert.ok(listing.includes(escapeHtml(project.description)), project.name);
-      assert.ok(readme.includes(`[${project.name}](${url}) — ${project.description}`), project.name);
       if (project.id) assert.ok(listing.includes(`id="${project.id}"`), project.name);
       if (project.demo) {
         assert.ok(listing.includes(`href="${project.demo}"`), project.name);
-        assert.ok(readme.includes(`](${project.demo})`), project.name);
       }
       if (project.screenshot) {
         const galleryLabel = escapeHtml(`${project.name} screenshot`);
@@ -141,22 +143,34 @@ test('homepage and profile README include the same repository catalogue and demo
   assert.match(html, /id="open-source"/);
 });
 
-test('game listings share public links and the Antistatic gallery has working video fallbacks', () => {
-  const readme = readFileSync('README.md', 'utf8');
+test('the detail pages and catalogue share public links and Antistatic has video fallbacks', () => {
+  const catalogue = readOutput('projects.html');
+  for (const project of [projects.antistatic, projects.blackjack, projects.vectorPose, projects.foodguide, projects.basaltwater]) {
+    const detail = readOutput(project.page);
+    assert.ok(catalogue.includes(`href="${base}${project.page}"`));
+    for (const { href } of project.links) {
+      for (const html of [catalogue, detail]) assert.ok(html.includes(`href="${href}"`), href);
+    }
+  }
+  const gallery = readOutput('antistatic.html').split('<image-scroller aria-label="Antistatic">')[1]?.split('</image-scroller>')[0];
+  assert.ok(gallery);
+  for (const image of antistaticGallery) {
+    assert.ok(gallery.includes(`href="${image.video ?? resolveSitePath(image.path, base)}"`), image.path);
+  }
+});
+
+test('old homepage and game bookmarks have static destinations', () => {
   const home = readOutput('index.html');
-  for (const [game, detail] of [[projects.antistatic, 'antistatic.html'], [projects.blackjack, 'portfolio.html']] as const) {
-    for (const { href } of game.links.filter(link => link.href.startsWith('https://'))) {
-      assert.ok(readme.includes(`](${href})`), href);
-      for (const html of [home, readOutput(detail)]) assert.ok(html.includes(`href="${href}"`), href);
-    }
+  const landing = readOutput('antistatic.html');
+  for (const id of ['open-source', 'collaborations', 'air-dash-online', 'past-projects', 'clicker', ...repositoryGroups.map(group => group.id)]) {
+    assert.ok(home.includes(`id="${id}" href="${base}projects.html#`), id);
   }
-  for (const path of ['antistatic.html', 'portfolio.html']) {
-    const gallery = readOutput(path).split('<image-scroller aria-label="Antistatic">')[1]?.split('</image-scroller>')[0];
-    assert.ok(gallery, path);
-    for (const image of antistaticGallery) {
-      assert.ok(gallery.includes(`href="${image.video ?? resolveSitePath(image.path, base)}"`), image.path);
-    }
+  const guide = readOutput('antistatic-guide.html');
+  for (const [, id] of guide.matchAll(/ id="([^"]+)"/g)) {
+    if (id === 'main-content' || id === 'about-heading') continue;
+    assert.ok(landing.includes(`id="${id}" href="${base}antistatic-guide.html#${id}"`), id);
   }
+  assert.ok(landing.includes(`id="technical-summary" href="${base}antistatic-engine.html#technical-summary"`));
 });
 
 test('portfolio content retains career details, guide anchors, and usable gallery fallbacks', () => {
@@ -166,11 +180,11 @@ test('portfolio content retains career details, guide anchors, and usable galler
   for (const id of ['antistatic', 'end-of-blackjack', 'vector-pose', 'basaltwater', 'foodguide', 'website', 'zazzle', 'dexter', 'air-dash-online', 'work-samples']) {
     assert.ok(portfolio.includes(`id="${id}"`), id);
   }
-  const game = readOutput('antistatic.html');
+  const game = readOutput('antistatic-guide.html');
   for (const id of ['refresh', 'guide', 'energy', 'familiar', 'differences', 'shields-and-energy', 'controllers', 'control-rebinding']) {
     assert.ok(game.includes(`id="${id}"`), id);
   }
-  for (const html of [portfolio, game, readOutput('index.html')]) {
+  for (const html of [portfolio, game, ...['antistatic', 'projects', 'end-of-blackjack', 'foodguide', 'vector-pose'].map(name => readOutput(`${name}.html`))]) {
     const fallbackImages = [...html.matchAll(/<image-scroller\b[^>]*>([\s\S]*?)<\/image-scroller>/g)];
     assert.ok(fallbackImages.length > 0);
     for (const [, gallery] of fallbackImages) {
@@ -195,12 +209,16 @@ test('portfolio content retains career details, guide anchors, and usable galler
 
 test('home focuses on playable projects and links to separate career pages', () => {
   const home = readOutput('index.html');
-  for (const project of Object.values(projects)) {
+  for (const project of [projects.antistatic, projects.blackjack, projects.vectorPose, projects.foodguide, projects.basaltwater]) {
     assert.ok(home.includes(`id="${project.id}"`), project.name);
     assert.ok(home.includes(escapeHtml(project.name)), project.name);
-    assert.ok(home.includes(escapeHtml(project.description)), project.name);
-    assert.ok(home.includes(escapeHtml(project.credit.label)), project.name);
+    assert.ok(home.includes(escapeHtml(project.pitch)), project.name);
+    assert.ok(home.includes(`href="${base}${project.page}"`), project.page);
+    assert.ok(readOutput('portfolio.html').includes(`href="${base}${project.page}"`), project.page);
   }
+  assert.doesNotMatch(home, /<image-scroller|class="repository-list"|class="contribution"/);
+  const demos = repositoryGroups.flatMap(group => group.projects).filter(project => project.demo && home.includes(`href="${project.demo}"`));
+  assert.deepEqual(demos.map(project => project.name).sort(), ['Go Click', 'Snake 3D', 'Three in a Row']);
   assert.doesNotMatch(home, /Senior UI Engineer|Application Developer/);
   assert.ok(home.indexOf('id="games"') < home.indexOf('id="tools"'));
   assert.ok(home.includes(`href="${base}portfolio.html"`));
@@ -223,7 +241,7 @@ test('profile HTML and Markdown use shared career records and accurate project c
   for (const social of socialLinks) assert.ok(html.includes(social.href));
   assert.match(html, /application\/ld\+json/);
   assert.ok(html.includes(`"url":"${siteOrigin}/profile.html"`));
-  for (const content of [html, markdown, readOutput('portfolio.html'), readOutput('index.html')]) {
+  for (const content of [html, markdown, readOutput('portfolio.html'), readOutput('end-of-blackjack.html')]) {
     assert.ok(content.includes('https://kikiala.bandcamp.com/'));
     assert.ok(content.includes('kikiala'));
   }

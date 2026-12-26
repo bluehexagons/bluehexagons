@@ -5,15 +5,16 @@ import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin, type Pag
 import { artworkCredit, copyrightNotice } from '../src/content/footer.ts';
 import { escapeHtml } from './html.ts';
 import { projects } from '../src/content/projects.ts';
-import { renderNamedGallery, renderGameLinks, renderBlackjackDetail, renderCredit, renderPerson, renderProfile, renderProfileMarkdown, renderProjectRepositories, renderProjects, renderRepositoryLinks } from './content.ts';
+import { renderNamedGallery, renderCredit, renderPerson, renderProfile, renderProfileMarkdown } from './content.ts';
+import { renderCatalogue, renderHome, renderMovedLinks, renderProjectIntro, renderWork } from './projects.ts';
 
 export function renderHead(page: Page): string {
   // Vite rewrites asset URLs in head links; give it a source-root URL so the
   // hosting base is applied exactly once in development as well as production.
   const icon = '/assets/icon.png';
   const canonical = escapeHtml(`${siteOrigin}/${page.path}`);
-  const gamePage = page.path === pages.antistatic.path;
-  const image = gamePage ? projects.antistatic.images[0] : { path: 'assets/b6.png', alt: 'Blue hexagonal logo for bluehexagons' };
+  const featured = [projects.antistatic, projects.blackjack, projects.foodguide, projects.vectorPose].find(item => item.page === page.path);
+  const image = featured?.images[0] ?? { path: 'assets/b6.png', alt: 'Blue hexagonal logo for bluehexagons' };
   const imageUrl = escapeHtml(new URL(image.path, siteOrigin).href);
   return `<title>${escapeHtml(page.title)}</title>
     <meta name="description" content="${escapeHtml(page.description)}" />
@@ -26,7 +27,7 @@ export function renderHead(page: Page): string {
     <meta property="og:url" content="${canonical}" />
     <meta property="og:image" content="${imageUrl}" />
     <meta property="og:image:alt" content="${escapeHtml(image.alt)}" />
-    <meta name="twitter:card" content="${gamePage ? 'summary_large_image' : 'summary'}" />
+    <meta name="twitter:card" content="${featured ? 'summary_large_image' : 'summary'}" />
     <meta name="twitter:title" content="${escapeHtml(page.title)}" />
     <meta name="twitter:description" content="${escapeHtml(page.description)}" />
     <meta name="twitter:image" content="${imageUrl}" />
@@ -39,44 +40,29 @@ function renderLayoutStart(page: Page, base: string): string {
   const links = navigationLinks(base, resolveSitePath(page.path, base))
     .map(link => `<a href="${escapeHtml(link.href)}"${link.current ? ' aria-current="page"' : ''}>${escapeHtml(link.label)}</a>`)
     .join('\n');
-  const header = `<header class="site-nav page-panel"><nav aria-label="Primary navigation">${links}</nav></header>`;
-  if (page.layout === 'portfolio') {
-    return `<a class="skip-link" href="#main-content">Skip to main content</a>
-      <div class="content_area">
-        <div class="content_area__background" aria-hidden="true"></div>
-        <div class="content_wrapper">
-          ${header}
-          <main id="main-content" class="content_main" tabindex="-1">`;
-  }
   return `<a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="case-study-shell">
-      ${header}
+    <div class="site-shell${page.layout === 'article' ? ' case-study-shell' : ''}">
+      <header class="site-nav">
+        <a class="brand" href="${escapeHtml(base)}">
+          <img src="/assets/icon.png" width="38" height="38" alt="" />
+          <span><strong>bluehexagons</strong><small>Games by Loren Crain</small></span>
+        </a>
+        <nav aria-label="Primary navigation">${links}</nav>
+      </header>
       <main id="main-content" tabindex="-1">`;
 }
 
-function renderLayoutEnd(page: Page, base: string): string {
-  if (page.layout === 'portfolio') {
-    return `</main></div></div>
-      <footer class="site-footer">
-        <div class="copyright">
-          ${escapeHtml(copyrightNotice(new Date().getFullYear()))}
-          <a href="${artworkCredit.href}" target="_blank" rel="noopener noreferrer">${artworkCredit.name}<span class="link__new-tab"> (opens in a new tab)</span></a>.
-        </div>
-        <ul class="links-container">
-          <li><a href="${escapeHtml(resolveSitePath(pages.profile.path, base))}">Profile / resume</a></li>
-          <li><a href="${escapeHtml(resolveSitePath('profile.md', base))}">Concise profile</a></li>
-          <li><a href="${escapeHtml(resolveSitePath(pages.privacy.path, base))}">Privacy</a></li>
-        </ul>
-      </footer>`;
-  }
+function renderLayoutEnd(base: string): string {
   return `</main>
-      <footer class="case-study-footer">
-        <a href="${escapeHtml(resolveSitePath('', base))}">Games &amp; projects</a> ·
-        <a href="${escapeHtml(resolveSitePath(pages.portfolio.path, base))}">Portfolio</a> ·
-        <a href="${escapeHtml(resolveSitePath(pages.profile.path, base))}">Profile / resume</a> ·
-        <a href="${escapeHtml(resolveSitePath('profile.md', base))}">Concise profile</a> ·
-        <a href="${escapeHtml(resolveSitePath(pages.privacy.path, base))}">Privacy</a> ·
-        <a href="mailto:loren@bluehexagons.com">Contact Loren</a>
+      <footer class="public-footer">
+        <span id="about-heading">Loren Crain · Southwest Missouri</span>
+        <a href="mailto:loren@bluehexagons.com">Email</a>
+        <a href="https://github.com/bluehexagons">GitHub</a>
+        <a href="https://bsky.app/profile/bluehexagons.com">Bluesky</a>
+        <a href="${escapeHtml(resolveSitePath('profile.md', base))}">Concise profile</a>
+        <a href="${escapeHtml(resolveSitePath(pages.privacy.path, base))}">Privacy</a>
+        <small>${escapeHtml(copyrightNotice(new Date().getFullYear()))}
+          <a href="${artworkCredit.href}">${artworkCredit.name}</a>.</small>
       </footer>
     </div>`;
 }
@@ -108,17 +94,17 @@ export function siteHtmlPlugin(sourceRoot: string, registeredPages: readonly Pag
           }
         }
         const result = html.replace('<!-- site:head -->', () => renderHead(page))
-          .replace('<!-- site:repository-links -->', () => renderRepositoryLinks(base))
-          .replace('<!-- site:project-repositories -->', () => renderProjectRepositories(base))
-          .replace(/<!-- site:projects:([a-z-]+) -->/g, (_, group: string) => renderProjects(group, base))
+          .replace('<!-- site:home -->', () => renderHome(base))
+          .replace('<!-- site:catalogue -->', () => renderCatalogue(base))
+          .replace('<!-- site:work -->', () => renderWork(base))
+          .replace('<!-- site:moved-links -->', () => renderMovedLinks(page, base))
+          .replace(/<!-- site:project-intro:([a-z-]+) -->/g, (_, id: string) => renderProjectIntro(id))
           .replace(/<!-- site:credit:([a-z-]+) -->/g, (_, id: string) => renderCredit(id))
           .replace('<!-- site:profile -->', () => renderProfile(base))
           .replace('<!-- site:person -->', renderPerson)
-          .replace('<!-- site:project-detail:blackjack -->', () => renderBlackjackDetail(base))
-          .replace('<!-- site:stores:antistatic -->', () => renderGameLinks(projects.antistatic, base))
           .replace(/<!-- site:gallery:([a-z-]+) -->/g, (_, id: string) => renderNamedGallery(id, base))
           .replace('<!-- site:layout-start -->', () => renderLayoutStart(page, base))
-          .replace('<!-- site:layout-end -->', () => renderLayoutEnd(page, base));
+          .replace('<!-- site:layout-end -->', () => renderLayoutEnd(base));
         if (result.includes('<!-- site:')) throw new Error(`Unknown site marker in ${path || 'index.html'}`);
         return result;
       },

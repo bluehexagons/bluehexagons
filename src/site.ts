@@ -14,17 +14,25 @@ export const pages = {
   home: {
     layout: 'portfolio',
     path: '',
-    title: 'bluehexagons - Loren Crain',
-    description: 'Games, tools, and infrastructure projects by Loren Crain, also known as bluehexagons, with public repositories and browser demos.',
-    label: 'Games & projects',
+    title: 'bluehexagons — Games by Loren Crain',
+    description: 'Explore Antistatic and End of Blackjack, play browser games, and discover selected projects by indie game developer Loren Crain.',
+    label: 'Home',
+    sitemap: true,
+  },
+  projects: {
+    layout: 'portfolio',
+    path: 'projects.html',
+    title: 'All projects — bluehexagons',
+    description: 'Browse games, applications, creative tools, infrastructure, and experiments by Loren Crain, with demos, screenshots, and source code.',
+    label: 'Projects',
     sitemap: true,
   },
   portfolio: {
     layout: 'portfolio',
     path: 'portfolio.html',
-    title: 'Portfolio — Loren Crain / bluehexagons',
+    title: 'Work samples — Loren Crain / bluehexagons',
     description: 'Selected game development, web engineering, and infrastructure work by Loren Crain, with work samples and individual contribution credits.',
-    label: 'Portfolio',
+    label: 'Work samples',
     sitemap: true,
   },
   profile: {
@@ -32,7 +40,7 @@ export const pages = {
     path: 'profile.html',
     title: 'Profile & resume — Loren Crain',
     description: 'Loren Crain is a software engineer and indie game developer in southwest Missouri. Experience, skills, work interests, and contact information.',
-    label: 'Profile / resume',
+    label: 'Résumé',
     sitemap: true,
   },
   antistatic: {
@@ -41,6 +49,46 @@ export const pages = {
     title: 'Antistatic - bluehexagons',
     description: 'A platform fighter for Windows and Linux by Loren Crain. Find the game, character moves, controller setup, and details of its custom C and TypeScript engine.',
     label: 'Antistatic',
+    sitemap: true,
+  },
+  guide: {
+    layout: 'portfolio',
+    path: 'antistatic-guide.html',
+    title: 'Antistatic player guide — bluehexagons',
+    description: 'Learn the six fighters’ moves, manage energy, practice lag-canceling, and set up controllers in Antistatic.',
+    label: 'Player guide',
+    sitemap: true,
+  },
+  engine: {
+    layout: 'portfolio',
+    path: 'antistatic-engine.html',
+    title: 'Inside the Antistatic engine — bluehexagons',
+    description: 'How Loren Crain built Antistatic with TypeScript, C, OpenGL, and Node.js. Explore the rendering, networking, and open-source tools.',
+    label: 'Inside the engine',
+    sitemap: true,
+  },
+  blackjack: {
+    layout: 'portfolio',
+    path: 'end-of-blackjack.html',
+    title: 'End of Blackjack — bluehexagons',
+    description: 'Try the demo of this first-person blackjack game set after the end of the world. See the prototype, final game, and credits.',
+    label: 'End of Blackjack',
+    sitemap: true,
+  },
+  foodguide: {
+    layout: 'portfolio',
+    path: 'foodguide.html',
+    title: 'Don’t Starve Food Guide — bluehexagons',
+    description: 'Simulate crock pot meals and find recipes for your inventory in the unofficial Don’t Starve Food Guide. Use the web or offline desktop edition.',
+    label: 'Don’t Starve Food Guide',
+    sitemap: true,
+  },
+  vectorPose: {
+    layout: 'portfolio',
+    path: 'vector-pose.html',
+    title: 'Vector Pose — bluehexagons',
+    description: 'Rig and pose vector characters with Vector Pose. Try example projects in your browser or download the Windows editor.',
+    label: 'Vector Pose',
     sitemap: true,
   },
   basaltwater: {
@@ -61,16 +109,7 @@ export const pages = {
   },
 } as const satisfies Record<string, Page>;
 
-type NavigationItem = { label: string } & ({ path: string } | { href: string });
-
-export const primaryNavigation: readonly NavigationItem[] = [
-  { path: pages.home.path, label: pages.home.label },
-  { path: pages.portfolio.path, label: pages.portfolio.label },
-  { path: pages.profile.path, label: pages.profile.label },
-  { path: pages.antistatic.path, label: pages.antistatic.label },
-  { path: pages.basaltwater.path, label: pages.basaltwater.label },
-  { path: '#open-source', label: 'Public repositories' },
-];
+export const primaryNavigation = [pages.home, pages.projects, pages.portfolio, pages.profile];
 
 export function resolveSitePath(path: string, base: string): string {
   return `${base.replace(/\/*$/, '/')}${path.replace(/^\/+/, '')}`;
@@ -83,7 +122,7 @@ export function pageFile(path: string): string {
 export function navigationLinks(base: string, currentPath: string) {
   const normalizedPath = currentPath.replace(/(^|\/)index\.html$/, '$1');
   return primaryNavigation.map(item => {
-    const href = 'path' in item ? resolveSitePath(item.path, base) : item.href;
-    return { label: item.label, href, current: !href.includes('#') && href === normalizedPath };
+    const href = resolveSitePath(item.path, base);
+    return { label: item.label, href, current: href === normalizedPath };
   });
 }

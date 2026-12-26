@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- site:head -->
+    <link rel="stylesheet" href="/portfolio.css" />
+  </head>
+  <body>
+    <!-- site:layout-start -->
+    <header class="detail-intro">
+      <p class="eyebrow"><a href="%BASE_URL%antistatic.html">← Antistatic</a></p>
+      <h1>Inside the engine</h1>
+      <p>Antistatic started in a browser. As the game grew, I moved more of the work into native code to get consistent frame times and direct access to controllers.</p>
+      <nav class="section-nav" aria-label="Engine sections">
+        <a href="#technical-summary">Technical summary</a>
+        <a href="#graphics">Graphics</a>
+        <a href="#netcode">Netcode</a>
+        <a href="%BASE_URL%projects.html#antistatic-repositories">Related repositories</a>
+      </nav>
+    </header>
+    <section class="project-notes" id="technical-summary">
+      <h2>From a browser prototype to a native engine</h2>
+      <p>I started Antistatic in 2012 as an experiment inspired by Super Smash Bros. Melee.
+        I first moved the browser game to Electron and added a native module. Moving more of the engine
+        into C let me run the game directly on Node.js. Most of the game is still written in TypeScript.</p>
+      <p>The engine handles physics, rendering, and input without a fixed player cap. I wrote PowerShell and Bash
+        scripts to fetch dependencies and build the native binaries from a fresh checkout.</p>
+
+      <h2 id="graphics">Drawing a frame</h2>
+      <p>TypeScript handles animation, model manipulation, and much of the vertex work. C handles the
+        lower-level OpenGL calls. I use GLES shaders, GLEW for OpenGL bindings, SDL3 for window management,
+        and SDL3_image to load images. For 0.10 I added procedural textures and gave every stage a new environment.</p>
+      <p>I built a <a href="https://bluehexagons.github.io/antistatic-animator/">character animation editor</a>
+        for keyframes and hitboxes. Other tools include
+        <a href="https://github.com/bluehexagons/trace">Trace</a> for color calculations and
+        <a href="https://github.com/bluehexagons/easing">a library of easing functions</a>.</p>
+
+      <h2 id="netcode">From the lobby to a match</h2>
+      <p>A <a href="https://github.com/bluehexagons/antistatic-server">Go server</a> running on Linux
+        manages lobbies. Once a match starts, the players exchange controller snapshots directly over UDP.
+        JSON messages carry coordination information, and a binary stream carries the controller inputs.</p>
+      <p>The game synchronizes start times and input delay, handles dropped packets, and offers an experimental
+        rollback option. <a href="https://github.com/bluehexagons/capacitor">Capacitor</a> is the input state machine.</p>
+
+      <h2>Controllers and sound</h2>
+      <p>SDL3 handles gamepads. For the official Wii U and Switch GameCube controller adapter,
+        I used libusb to communicate with the hardware directly. The audio engine uses OpenAL Soft for
+        playback and decodes Ogg Vorbis files.</p>
+
+      <h2>Text and localization</h2>
+      <p>The engine uses FreeType to draw glyphs into a font atlas that grows as new characters appear.
+        Fluent handles localization. The <a href="https://github.com/bluehexagons/antistatic-translations">translation files</a>
+        include machine-assisted translations. The <a href="https://bluehexagons.itch.io/antistatic">itch.io listing</a>
+        covers supported languages and tool use.</p>
+      <h2>Selected dependencies</h2>
+      <ul class="flex_list flex_list__background">
+        <li>Runtime: <a href="https://nodejs.org">Node.js</a></li>
+        <li>Window: <a href="https://www.libsdl.org/">SDL3</a></li>
+        <li>Gamepads: SDL3</li>
+        <li>Font rendering: <a href="https://github.com/freetype">FreeType</a></li>
+        <li>Fonts: <a href="https://github.com/notofonts/noto-fonts">Noto</a>,
+          <a href="https://github.com/IBM/plex">IBM Plex</a></li>
+        <li>USB: <a href="https://github.com/libusb/libusb">LibUSB</a></li>
+        <li>Audio: <a href="https://github.com/kcat/openal-soft">OpenAL-soft</a></li>
+        <li>Container/codec: <a href="https://github.com/xiph/ogg">Ogg</a>/
+          <a href="https://github.com/xiph/vorbis">Vorbis</a></li>
+        <li>Internationalization: <a href="https://projectfluent.org/">Fluent</a></li>
+        <li>Source control: <a href="https://git-scm.com/">git</a></li>
+        <li><a href="https://github.com/nigels-com/glew">GLEW</a></li>
+        <li><a href="https://github.com/nothings/stb">stb</a></li>
+        <li><a href="https://github.com/toji/gl-matrix">gl-matrix</a></li>
+        <li><a href="https://github.com/microsoft/node-jsonc-parser">jsonc-parser</a></li>
+        <li><a href="https://github.com/sindresorhus/os-locale">os-locale</a></li>
+      </ul>
+      <p><a href="%BASE_URL%projects.html#antistatic-repositories">Browse the open-source pieces of Antistatic</a></p>
+    </section>
+    <!-- site:credit:antistatic -->
+    <!-- site:layout-end -->
+  </body>
+</html>

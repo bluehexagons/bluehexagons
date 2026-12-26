@@ -5,28 +5,92 @@ test.describe('without JavaScript', () => {
 
   test('navigation, project credits, resume, and gallery fallbacks remain usable', async ({ page }) => {
     await page.goto('./');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Games & projects');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Games by Loren Crain');
+    await page.getByRole('link', { name: 'Game details' }).click();
     await expect(page.getByRole('link', { name: 'Music by kikiala' })).toHaveAttribute('href', 'https://kikiala.bandcamp.com/');
-    const homeImage = page.locator('image-scroller[aria-label="Antistatic gallery"] a').first();
-    await expect(homeImage).toBeVisible();
-    expect((await page.request.get((await homeImage.getAttribute('href'))!)).ok()).toBe(true);
+    const detailImage = page.locator('image-scroller[aria-label="End of Blackjack"] a').first();
+    await expect(detailImage).toBeVisible();
+    expect((await page.request.get((await detailImage.getAttribute('href'))!)).ok()).toBe(true);
+    await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Projects' }).click();
+    await expect(page.getByRole('searchbox')).toHaveCount(0);
+    await page.getByRole('link', { name: 'Browser games' }).click();
+    await expect(page.locator('#browser-games')).toBeInViewport();
     const repositoryImage = page.locator('image-scroller[aria-label="Go Click screenshot"] a');
     await expect(repositoryImage).toBeVisible();
     await expect(repositoryImage).toHaveAttribute('href', /\/assets\/project-screenshots\/goclick\.webp$/);
-    await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Portfolio', exact: true }).click();
+    await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Work samples', exact: true }).click();
     const gallery = page.locator('image-scroller').first();
     const original = gallery.locator('a').first();
     await expect(original).toBeVisible();
     const response = await page.request.get((await original.getAttribute('href'))!);
     expect(response.ok()).toBe(true);
-    await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Profile / resume' }).click();
+    await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Résumé' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Loren Crain');
     await expect(page.getByRole('heading', { name: 'Professional experience' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.goto('antistatic.html');
+    await page.goto('antistatic.html#characters');
+    await page.getByRole('link', { name: 'Continue to Player guide' }).click();
+    await expect(page).toHaveURL(/antistatic-guide\.html#characters$/);
     await page.getByRole('link', { name: 'Moves for Rhodium' }).click();
     await expect(page.locator('#rhodium-moves')).toBeInViewport();
   });
+});
+
+test('home links lead to releases, playable games, and selected projects', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: 'Explore game' }).click();
+  await expect(page).toHaveURL(/antistatic\.html$/);
+  await page.getByRole('link', { name: 'Inside the engine' }).click();
+  await expect(page.locator('#netcode')).toBeVisible();
+  await page.getByRole('link', { name: 'Home', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Try the demo' })).toHaveAttribute('href', 'https://bluehexagons.itch.io/end-of-blackjack');
+  await expect(page.locator('.playable a')).toHaveCount(3);
+  await page.locator('#vector-pose').click();
+  await expect(page.getByRole('link', { name: 'Open in browser' })).toHaveAttribute('href', 'https://bluehexagons.github.io/vector-pose/');
+});
+
+test('catalogue filters work together and survive navigation and reload', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: 'More games' }).click();
+  const query = page.getByRole('searchbox', { name: 'Search projects' });
+  const category = page.getByRole('combobox', { name: 'Category' });
+  const entries = page.locator('.repository-list > li:visible');
+  await expect(category).toHaveValue('browser-games');
+  await expect(entries).toHaveCount(10);
+  await query.fill('snake');
+  await expect(entries).toHaveCount(2);
+  await expect(page).toHaveURL(/category=browser-games&q=snake$/);
+  await page.reload();
+  await expect(entries).toHaveCount(2);
+  await category.selectOption('creative-tools');
+  await expect(page.locator('search [role="status"]')).toContainText('No projects match');
+  await expect(page.locator('.catalogue-group:visible')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(query).toBeFocused();
+  await expect(entries).toHaveCount(43);
+  await expect(page).toHaveURL(/projects\.html$/);
+  await query.fill("DON'T STARVE crock");
+  await expect(entries).toHaveCount(1);
+  await entries.getByRole('link', { name: 'Don’t Starve Food Guide', exact: true }).click();
+  await expect(page).toHaveURL(/foodguide\.html$/);
+  await page.goBack();
+  await expect(query).toHaveValue("DON'T STARVE crock");
+  await expect(entries).toHaveCount(1);
+});
+
+test('old bookmarks redirect to the exact section under the hosting base', async ({ page, baseURL }) => {
+  for (const [old, destination] of [
+    ['./#browser-games', 'projects.html#browser-games'],
+    ['antistatic.html#technical-summary', 'antistatic-engine.html#technical-summary'],
+    ['antistatic.html#rhodium-moves', 'antistatic-guide.html#rhodium-moves'],
+  ]) {
+    await page.goto(old, { waitUntil: 'commit' });
+    await expect(page).toHaveURL(new URL(destination, baseURL).href);
+    await expect(page.locator(':target')).toBeInViewport();
+  }
+  await page.goto('./');
+  await page.evaluate(() => { location.hash = 'open-source'; });
+  await expect(page).toHaveURL(new URL('projects.html#open-source', baseURL).href);
 });
 
 test('the skip link moves keyboard focus past primary navigation', async ({ page }) => {
@@ -54,34 +118,34 @@ test('the printable profile keeps project credits and full web addresses', async
   expect(addresses).toContain('https://github.com/bluehexagons');
 });
 
-test('home galleries browse images and open the original in the viewer', async ({ page }) => {
+test('project galleries browse images and open the original in the viewer', async ({ page }) => {
   const originals: string[] = [];
   page.on('request', request => {
-    if (/\/assets\/antistatic\/antistatic-0\.10-.*\.png$/.test(request.url())) originals.push(request.url());
+    if (/\/assets\/bluehexagons\/(early_prototype_card_game\.png|end_of_blackjack\.jpg)$/.test(request.url())) originals.push(request.url());
   });
-  await page.goto('./');
-  const gallery = page.getByRole('region', { name: 'Antistatic gallery' });
+  await page.goto('end-of-blackjack.html');
+  const gallery = page.getByRole('region', { name: 'End of Blackjack' });
   await gallery.getByRole('button', { name: 'Next image', exact: true }).click();
   const stage = gallery.getByRole('link', { name: /^Enlarge image 2:/ });
-  await expect(stage.locator('img')).toHaveAttribute('src', /antistatic-0\.10-platforms\.png\.preview\.webp$/);
+  await expect(stage.locator('img')).toHaveAttribute('src', /early_prototype_card_game\.png\.preview\.webp$/);
   await expect.poll(() => stage.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   expect(originals).toEqual([]);
   await stage.click();
-  const dialog = page.getByRole('dialog', { name: 'Antistatic gallery — enlarged view' });
-  await expect(dialog.getByRole('link', { name: 'Open original image (opens in a new tab)' })).toHaveAttribute('href', /\/assets\/antistatic\/antistatic-0\.10-platforms\.png$/);
-  await expect.poll(() => dialog.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1170);
+  const dialog = page.getByRole('dialog', { name: 'End of Blackjack — enlarged view' });
+  await expect(dialog.getByRole('link', { name: 'Open original image (opens in a new tab)' })).toHaveAttribute('href', /\/assets\/bluehexagons\/early_prototype_card_game\.png$/);
+  await expect.poll(() => dialog.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1966);
   expect(originals).toEqual([await stage.getAttribute('href')]);
   await dialog.getByRole('button', { name: 'Close enlarged view' }).click();
   await expect(stage).toBeFocused();
 });
 
 test('a missing preview falls back to the original without losing the gallery controls', async ({ page }) => {
-  await page.route('**/antistatic-0.10-clash.png.preview.webp', route => route.fulfill({ status: 404 }));
-  await page.goto('./');
-  const gallery = page.getByRole('region', { name: 'Antistatic gallery' });
+  await page.route('**/end_of_blackjack.jpg.preview.webp', route => route.fulfill({ status: 404 }));
+  await page.goto('end-of-blackjack.html');
+  const gallery = page.getByRole('region', { name: 'End of Blackjack' });
   const stage = gallery.getByRole('link', { name: /^Enlarge image 1:/ });
   await stage.scrollIntoViewIfNeeded();
-  await expect(stage.locator('img')).toHaveAttribute('src', /\/assets\/antistatic\/antistatic-0\.10-clash\.png$/);
+  await expect(stage.locator('img')).toHaveAttribute('src', /\/assets\/bluehexagons\/end_of_blackjack\.jpg$/);
   await expect.poll(() => stage.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await expect(gallery.getByRole('status')).toBeHidden();
   await stage.press('ArrowRight');
@@ -89,7 +153,7 @@ test('a missing preview falls back to the original without losing the gallery co
 });
 
 test('repository screenshots enlarge in place with the single-image gallery viewer', async ({ page }) => {
-  await page.goto('./#open-source');
+  await page.goto('projects.html#open-source');
   const gallery = page.getByRole('region', { name: 'Go Click screenshot', exact: true });
   const stage = gallery.getByRole('link', { name: /^Enlarge image 1: Go Click/ });
   await expect(stage).toHaveAttribute('aria-haspopup', 'dialog');
@@ -106,7 +170,7 @@ test('repository screenshots enlarge in place with the single-image gallery view
 });
 
 test('gallery keyboard navigation and modal focus work together', async ({ page }) => {
-  await page.goto('antistatic.html');
+  await page.goto('antistatic-guide.html');
   const gallery = page.locator('image-scroller[aria-label="Character artwork"]');
   const first = gallery.getByRole('button', { name: 'Show image 1: Silicon', exact: true });
   await first.focus();
@@ -187,7 +251,7 @@ test('browsing to Air Dash Online loads the still thumbnail until the animation 
 });
 
 test('guide links reveal nested moves on click, reload, and history navigation', async ({ page }) => {
-  await page.goto('antistatic.html');
+  await page.goto('antistatic-guide.html');
   await page.getByRole('link', { name: 'Moves for Rhodium' }).click();
   const moves = page.locator('#rhodium-moves');
   await expect(moves).toBeInViewport();
@@ -203,7 +267,7 @@ test('guide links reveal nested moves on click, reload, and history navigation',
 });
 
 test('fragment links reveal collapsed destinations, including the current fragment', async ({ page }) => {
-  await page.goto('antistatic.html#refresh');
+  await page.goto('antistatic-guide.html#refresh');
   const target = page.locator('#refresh');
   const section = page.locator('expandable-section').filter({ has: target }).last();
   const toggle = section.getByRole('button', { name: /^Show (more|less) character details$/, exact: true });
@@ -308,7 +372,7 @@ test('expandable sections preserve controls and keep resizing after reattachment
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {
   test(`long sections keep the main control in place and return focus when collapsed (${reducedMotion})`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
-    await page.goto('antistatic.html#guide');
+    await page.goto('antistatic-guide.html#guide');
     const section = page.locator('expandable-section').filter({ has: page.locator('#energy') });
     const toggle = section.getByRole('button', { name: /^Show (more|less) game guide$/, exact: true });
     const collapse = section.getByRole('button', { name: 'Collapse section and return to start: game guide', exact: true });
@@ -337,7 +401,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
 }
 
 test('collapsing a nested section leaves its parent open', async ({ page }) => {
-  await page.goto('antistatic.html#refresh');
+  await page.goto('antistatic-guide.html#refresh');
   const parent = page.locator('expandable-section').filter({ has: page.locator('#refresh') });
   const parentToggle = parent.getByRole('button', { name: 'Show less character details', exact: true });
   const childToggle = parent.getByRole('button', { name: /^Show (more|less) Silicon moves$/, exact: true });
@@ -368,7 +432,7 @@ test('keyboard focus reveals clipped content without moving focus to the control
 
 test('printing reveals all expandable content and preserves screen state', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('antistatic.html');
+  await page.goto('antistatic-guide.html');
   await page.getByRole('button', { name: 'Show more character details', exact: true }).click();
   await page.getByRole('button', { name: 'Show more Carbon moves', exact: true }).click();
   const sections = page.locator('expandable-section');

@@ -1,4 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { pages } from '../../src/site.ts';
+
+// End on Work samples for the enlarged gallery checks below.
+const paths = [...Object.values(pages).filter(page => page !== pages.portfolio), pages.portfolio].map(page => page.path || './');
 
 for (const viewport of [
   { width: 320, height: 568 },
@@ -8,7 +12,7 @@ for (const viewport of [
 ]) {
   test(`public pages reflow at ${viewport.width} × ${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    for (const path of ['./', 'portfolio.html', 'profile.html', 'antistatic.html', 'basaltwater.html', 'privacy.html']) {
+    for (const path of paths) {
       await page.goto(path);
       const navigation = page.getByRole('navigation', { name: 'Primary navigation' });
       for (const link of await navigation.getByRole('link').all()) {
@@ -21,7 +25,7 @@ for (const viewport of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path).toBe(true);
       const clippedText = await page.locator('main').evaluate(main =>
         [...main.querySelectorAll<HTMLElement>('h1, h2, h3, h4, p, li, dt, dd')]
-          .filter(element => element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 2)
+          .filter(element => !element.classList.contains('visually-hidden') && element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 2)
           .map(element => element.textContent!.trim().slice(0, 80)));
       expect(clippedText, `${path}: clipped text`).toEqual([]);
     }
@@ -44,7 +48,7 @@ test.describe('phone interactions', () => {
 
   test('native touch separates image swipes, page scrolling, and pinch zoom', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('antistatic.html');
+    await page.goto('antistatic-guide.html');
     const gallery = page.locator('image-scroller[aria-label="Character artwork"]');
     const stage = gallery.locator('.gallery__stage');
     await stage.scrollIntoViewIfNeeded();
@@ -89,14 +93,14 @@ test.describe('phone interactions', () => {
   test('larger text reflows and keeps the gallery description and Close control usable', async ({ page }) => {
     for (const viewport of [{ width: 320, height: 568 }, { width: 568, height: 320 }]) {
       await page.setViewportSize(viewport);
-      for (const path of ['./', 'profile.html', 'antistatic.html', 'basaltwater.html', 'privacy.html', 'portfolio.html']) {
+      for (const path of paths) {
         await page.goto(path);
         await page.evaluate(async () => {
           document.documentElement.style.fontSize = '200%';
           await document.fonts.ready;
         });
         const clipped = await page.locator('nav a, main h1, main h2, main h3, main h4, main p, main li').evaluateAll(elements =>
-          elements.filter(element => element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 2)
+          elements.filter(element => !element.classList.contains('visually-hidden') && element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 2)
             .map(element => element.textContent!.trim().slice(0, 80)));
         expect(clipped, `${path} at ${viewport.width}px with larger text`).toEqual([]);
       }

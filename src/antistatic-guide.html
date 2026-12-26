@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- site:head -->
+    <link rel="stylesheet" href="/portfolio.css" />
+    <script type="module" src="/portfolio.ts"></script>
+  </head>
+  <body>
+    <!-- site:layout-start -->
+    <header class="detail-intro">
+      <p class="eyebrow"><a href="%BASE_URL%antistatic.html">← Antistatic</a></p>
+      <h1>Player guide</h1>
+      <p>Choose a tag in the controls menu and set up your keyboard or controller. Each tag remembers its own bindings.</p>
+      <nav class="section-nav" aria-label="Antistatic sections">
+        <a href="#characters">Characters and moves</a>
+        <a href="#mechanics">Mechanics</a>
+        <a href="#guide">Techniques and energy</a>
+        <a href="#controllers">Controllers</a>
+      </nav>
+    </header>
+    <article>
+      <h2 class="section_title" id="characters">Characters</h2>
+
+      <div class="widest center">
+        <!-- site:gallery:characters -->
+      </div>
+
+      <dl class="character-roster">
+        <div>
+          <dt><a href="#silicon">Silicon</a><a href="#silicon-moves" aria-label="Moves for Silicon">Moves</a></dt>
+          <dd>A mobile fast-faller who uses lasers to apply pressure and set up combos, but can struggle to land a KO.</dd>
+        </div>
+        <div>
+          <dt><a href="#carbon">Carbon</a><a href="#carbon-moves" aria-label="Moves for Carbon">Moves</a></dt>
+          <dd>Fast on the ground with powerful aerial attacks.</dd>
+        </div>
+        <div>
+          <dt><a href="#iron">Iron</a><a href="#iron-moves" aria-label="Moves for Iron">Moves</a></dt>
+          <dd>A heavyweight who excels at stringing hits together.</dd>
+        </div>
+        <div>
+          <dt><a href="#xenon">Xenon</a><a href="#xenon-moves" aria-label="Moves for Xenon">Moves</a></dt>
+          <dd>Can cancel a double jump, teleport to an orb, and charge alternate attacks.</dd>
+        </div>
+        <div>
+          <dt><a href="#helium">Helium</a><a href="#helium-moves" aria-label="Moves for Helium">Moves</a></dt>
+          <dd>Fast in the air with multiple jumps. The initial dash is faster than a run.</dd>
+        </div>
+        <div>
+          <dt><a href="#rhodium">Rhodium</a><a href="#rhodium-moves" aria-label="Moves for Rhodium">Moves</a></dt>
+          <dd>Can strike from a distance. Use the down special to refresh normal attacks after they burn.</dd>
+        </div>
+      </dl>
+
+      <expandable-section aria-label="Show more character details">
+        <div class="labeled_list">
+          <h3 id="silicon">Silicon</h3>
+          <h4>Advice</h4>
+          <ul>
+            <li>Space with fair, bair, jab, lasers can be used to apply pressure</li>
+            <li>KO with bair, nair, forward-tap, up-tilt, tipper up-tap, sweetspot ftilt</li>
+            <li>Late KO with ftilt, up air, forward throw, down-tap, up-tap</li>
+            <li>Combo with Pulse, down tilt, down throw, up throw, up tilt, jab 1/2, dair, up air, late hit neutral air</li>
+            <li>Pulse semi-reliably combos into grabs and moves</li>
+          </ul>
+          <expandable-section aria-label="Show more Silicon moves">
+            <h4 id="silicon-moves">Up - Arc</h4>
+            <ul>
+              <li>Always does two jumps</li>
+              <li>Jumps based on angle and tilt of control stick</li>
+            </ul>
+            <h4>Side - Trace</h4>
+            <ul>
+              <li>Pseudojump</li>
+              <li>Can be angled up/side/down</li>
+              <li>Applies a status that hits several times after a short delay</li>
+              <li>If shield is activated during status, all hits trigger instantly and can be powershielded</li>
+            </ul>
+            <h4>Down - Pulse</h4>
+            <ul>
+              <li>Frame 1 hit w/ intangibility</li>
+              <li>Can be jump-canceled on frame 4</li>
+              <li>Can turn around during animation</li>
+            </ul>
+            <h4>Neutral - Emit</h4>
+            <ul>
+              <li>Projectile that can be land-canceled, does little damage but causes flinching</li>
+            </ul>
+          </expandable-section>
+        </div>
+
+        <div class="labeled_list">
+          <h3 id="carbon">Carbon</h3>
+          <h4>Advice</h4>
+          <ul>
+            <li>Space with bair, nair, fair, dtilt, Bash</li>
+            <li>KO with tipper fair, tipper up air, second hit up air, dair, up-tap, down-tap, super Bash</li>
+            <li>KO late with down tilt, bair, forward-tap, Slice</li>
+            <li>Combo with first hit up air, down tilt, forward throw, up throw, reverse bair, first hit nair</li>
+          </ul>
+          <expandable-section aria-label="Show more Carbon moves">
+            <h4 id="carbon-moves">Up - Slice</h4>
+            <ul>
+              <li>Quick upwards burst</li>
+              <li>Reversible</li>
+              <li>If backward is held at the end of the animation, character will turn around</li>
+            </ul>
+            <h4>Side - Slam</h4>
+            <ul>
+              <li>Can grab ledge during very start of fall</li>
+              <li>Replenishes double jump</li>
+              <li>Can be tilted forward/back</li>
+            </ul>
+            <h4>Down - Bash</h4>
+            <ul>
+              <li>After successfully hitting twice, or two targets at once, the next use will be a more powerful version</li>
+            </ul>
+            <h4>Neutral - Fan</h4>
+            <ul>
+              <li>Rapidly throw out several hits, fanned vertically</li>
+              <li>Decent shield pressure</li>
+            </ul>
+          </expandable-section>
+        </div>
+
+        <div class="labeled_list">
+          <h3 id="iron">Iron</h3>
+          <h4>Advice</h4>
+          <ul>
+            <li>Space with bair, uair, jab, utilt, Spring</li>
+            <li>Cross-up with nair</li>
+            <li>Combo with up air, up tilt, dair, forward throw, bair</li>
+            <li>KO with fair, nair, ftilt, dtilt, f-tap, u-tap</li>
+            <li>Late KO with nair, uair, f-tap, u-tap, up throw, Clobber</li>
+            <li>Second-hit up air is semi-spike</li>
+          </ul>
+          <expandable-section aria-label="Show more Iron moves">
+            <h4 id="iron-moves">Up - Grindstone</h4>
+            <ul>
+              <li>On ground, can slide around during animation</li>
+              <li>In air, trajectory depends on direction of control stick (up/forward/back/down/neutral)</li>
+            </ul>
+            <h4>Side - Spring</h4>
+            <ul>
+              <li>Pseudojump</li>
+              <li>Can be angled up/down</li>
+              <li>Hurtbox extends before hitbox</li>
+            </ul>
+            <h4>Down - Clobber</h4>
+            <ul>
+              <li>Two fast hits</li>
+              <li>Pushes forward, and can turn around mid-animation for the second hit</li>
+            </ul>
+            <h4>Neutral - Bear Trap</h4>
+            <ul>
+              <li>Hold to become a trap, release to attack</li>
+              <li>Gives small upward boost when attacking, but ends in free fall</li>
+              <li>Can grab ledge</li>
+            </ul>
+          </expandable-section>
+        </div>
+
+        <div class="labeled_list">
+          <h3 id="xenon">Xenon</h3>
+          <h4>Advice</h4>
+          <ul>
+            <li>Space with fair, dtilt, nair, Orb</li>
+            <li>
+              Combo with up air, dair, bair, up tilt, normal up-tap, tipper fair (low percents), up throw, first hit nair
+            </li>
+            <li>KO with tipper fair, variant f-tap, f-tap, ftilt</li>
+            <li>KO late with sourspot fair, variant down-tap, variant up-tap, up air, normal down-tap</li>
+            <li>Down tilt is a set-knockback semi-spike</li>
+            <li>Flash hitbox is also a set-knockback semi-spike</li>
+            <li>Back air hits at a few different angles</li>
+            <li>Down throw can lead into a tech chase</li>
+          </ul>
+          <expandable-section aria-label="Show more Xenon moves">
+            <h4 id="xenon-moves">Double jump</h4>
+            <ul>
+              <li>Can instant land at the start</li>
+              <li>
+                Loses momentum at the end of the animation, so can gain extra height by using a move at the right time to cancel it
+              </li>
+              <li>Can turn around with jump, and grab ledge</li>
+              <li>Has strong armor for a few frames at the start of the animation</li>
+            </ul>
+            <h4>Up - Flash</h4>
+            <ul>
+              <li>Can be canceled with shield before the jump</li>
+              <li>Can grab ledge during animation</li>
+              <li>Reduces gravity slightly</li>
+            </ul>
+            <h4>Side - Orb</h4>
+            <ul>
+              <li>Shoots a slow projectile</li>
+              <li>Projectile can be angled up or down</li>
+              <li>If projectile is out, using move again will teleport to the projectile</li>
+              <li>Projectile bounces off of shields and the stage</li>
+              <li>Projectile can be destroyed if attacked by a strong enough move</li>
+            </ul>
+            <h4>Down - Alternate</h4>
+            <ul>
+              <li>Builds charges (up to 6) for variant tap attacks, adding a charge creates a hitbox</li>
+              <li>Can be canceled with shield</li>
+              <li>
+                When there is a charge available for variant tap attacks, all tap attacks get replaced with slightly different moves
+                (WIP on exact moves)
+              </li>
+            </ul>
+            <h4>Neutral - Compress</h4>
+            <ul>
+              <li>When uncharged, gives short burst (4 frames) of strong armor</li>
+              <li>
+                When charged, maintains strong armor for 4 seconds, can be canceled into Orb, shield, jumps, or ended with shield
+                hard press in air
+              </li>
+            </ul>
+          </expandable-section>
+        </div>
+
+        <div class="labeled_list">
+          <h3 id="helium">Helium</h3>
+          <h4>Advice</h4>
+          <ul>
+            <li>Space with fair, bair, nair, forward-tap</li>
+            <li>Combo with dair, up air, late nair, d-tilt, f-tilt, dash attack</li>
+            <li>KO with bair, nair 2, d-tap, gimps, f-tap</li>
+            <li>Late KO with utilt, second hit uair, f-tap</li>
+            <li>Nair has an optional second hit if A is pressed at the end of the animation</li>
+            <li>Up throw leaves open to counter attacks, but does massive damage</li>
+            <li>Back hit of up air always pulls forward, can be used to drag off stage</li>
+            <li>Charging f-tap will slide forward further</li>
+            <li>Utilt has a spike at the end of its animation</li>
+            <li>Jab is a spike</li>
+            <li>First hit of dash attack is a spike</li>
+          </ul>
+          <expandable-section aria-label="Show more Helium moves">
+            <h4 id="helium-moves">Up - Inflate</h4>
+            <ul>
+              <li>Consumes double jumps, can be triggered multiple times</li>
+              <li>Reversible</li>
+              <li>Slightly better recovery per jump than normal air jumps</li>
+            </ul>
+            <h4>Side - Spark</h4>
+            <ul>
+              <li>Pseudojump</li>
+              <li>Multi-hit; first hit triggers behind and can be used as a single hit</li>
+              <li>Holding special will prolong the attack</li>
+            </ul>
+            <h4>Down - Swoop</h4>
+            <ul>
+              <li>Bounces back on hit with significantly less lag</li>
+            </ul>
+            <h4>Neutral - Seek</h4>
+            <ul>
+              <li>Hits where the control stick is pointing when the hitbox comes out</li>
+            </ul>
+          </expandable-section>
+        </div>
+
+        <div class="labeled_list">
+          <h3 id="rhodium">Rhodium</h3>
+
+          <h4 id="refresh">Refresh and Burn</h4>
+          <p>
+            Every normal move (taps, tilts, aerials, grabs, throws) has some hitbubbles that only activate while it's refreshed.
+            Using a move burns it. All moves are restored whenever Refresh (down-special) is used. Many attacks gain a sweetspot or
+            additional range, like forward-tap or grabs. Some take on new trajectories, like throws.
+          </p>
+          <p>
+            Each time a move is burned (once per animation between refreshes), the burn counter increases by 1, which is used by Burn
+            (neutral-special). Using Refresh fully resets this counter. A consequence of animations is that moves spanning multiple
+            animations, like forward tilt (e.g. ftilt -&gt; ftilt-up) or tap attacks (f-tap -&gt; charge -&gt; release), count multiple times
+            and can be exploited to quickly reach a given number.
+          </p>
+
+          <expandable-section aria-label="Show more Rhodium moves">
+            <h4 id="rhodium-moves">Up - Loop Slash</h4>
+            <ul>
+              <li>Quickly curve backward and up</li>
+            </ul>
+            <h4>Side - Memory</h4>
+            <ul>
+              <li>Perform a hit in place, then quickly attack horizontally</li>
+              <li>
+                If attack lands, or an attack hit shortly before activation, then Rhodium remembers and moves toward that target
+              </li>
+              <li>If the horizontal leap connects, then Rhodium may act after the move; otherwise, become helpless</li>
+              <li>
+                Tip: Immediately using side-B after connecting with fast move, like nair, to home in for a follow up
+              </li>
+            </ul>
+            <h4>Down - Refresh</h4>
+            <ul>
+              <li>Rhodium's primary mechanic: using down-B refreshes every normal move</li>
+              <li>Can be jumped out of start on frame 4, and is intangible on frame 1</li>
+              <li>If no moves have been burned, has a frame 1 hit with weak knockback and horizontal trajectory</li>
+              <li>
+                Tip: Can double-Refresh to get out a hit even if moves have been burned; Refresh -&gt; Jump -&gt; Refresh before leaving
+                ground (3-frame window; frame 4-6)
+              </li>
+              <li>
+                See <a href="#refresh">Refresh and Burn section</a>
+              </li>
+            </ul>
+            <h4>Neutral - Burn</h4>
+            <ul>
+              <li>
+                See <a href="#refresh">Refresh and Burn section</a>
+              </li>
+              <li>Shakes as it adds to the burn counter, until a move condition is met</li>
+            </ul>
+            <ul>
+              <li>Divisible by 5: Kick</li>
+              <li>Divisible by 9: Spin</li>
+              <li>Divisible by 13: Back Stab</li>
+            </ul>
+          </expandable-section>
+        </div>
+      </expandable-section>
+    </article>
+
+    <article>
+      <h2 class="section_title" id="mechanics">Mechanics</h2>
+      <ul class="features">
+        <li>
+          <strong>Online play</strong> &mdash; try Quick Play or connect by match code. Rollback is an experimental option.
+        </li>
+        <li>
+          <strong>Familiar mechanics</strong> &mdash; shields, directional influence, lag-canceling, grabs, wavedashing, and more
+        </li>
+        <li>
+          <strong>Full GameCube controller support</strong> &mdash; play with the iconic platform fighter controller using the official
+          adapter
+        </li>
+        <li>
+          <strong>6 characters</strong> &mdash; each with a different play style
+        </li>
+        <li>
+          <strong>10+ stage layouts</strong> &mdash; version 0.10 introduced new environments and procedural textures
+        </li>
+      </ul>
+
+      <h2>What carries over from Melee</h2>
+      <expandable-section aria-label="Show more comparison details">
+        <p>
+          If you’ve played Super Smash Bros. Melee, you can use many of the same techniques in Antistatic.
+        </p>
+        <ul>
+          <li><a href="#lag-canceling">Lag-canceling</a> to recover faster after landing an aerial</li>
+          <li>Wave dashing; air dodges send into free fall</li>
+          <li>Moonwalking, charlie walking</li>
+          <li>Ledge mechanics, including 100%+ animations</li>
+          <li>DI/SDI/ASDI</li>
+          <li>Grabs, throws</li>
+          <li>Teching</li>
+          <li>Shields, light shields, shield dropping</li>
+          <li>Wall jumps</li>
+          <li>Powershields and parries (see <a href="#differences">how they differ</a>)</li>
+          <li>V-canceling</li>
+          <li>Crouch canceling (nerfed), ASDI down</li>
+          <li>Aerials, charge moves, tilts, etc</li>
+        </ul>
+        <p>Some new mechanics include:</p>
+        <ul>
+          <li>Energy system: shields, specials, and holds consume energy; no more mashing</li>
+          <li>
+            Stale DI: certain moves that hit upward (up throws, etc) can be DIed further sideways as they become more stale
+          </li>
+          <li>
+            Shield stun tweaked: lasts longer, but heavy shield stun transitions into light shield stun, which allows rolls and dodges
+          </li>
+        </ul>
+      </expandable-section>
+
+      <h2 id="guide">Techniques and energy</h2>
+      <nav class="section-nav" aria-label="Player guide topics">
+        <a href="#energy">Energy</a>
+        <a href="#lag-canceling">Lag-canceling</a>
+        <a href="#familiar">Familiar techniques</a>
+        <a href="#differences">Differences from Melee</a>
+        <a href="#shields-and-energy">Shields</a>
+      </nav>
+      <expandable-section aria-label="Show more game guide">
+        <h3 id="energy">Energy</h3>
+        <p>Shielding, special moves, lag-canceling, and holding an opponent all use energy.</p>
+        <p>
+          Every character has the same energy capacity and recovery speed. The lighter part of the meter shows the
+          energy you spent most recently. It recovers faster, so try spacing out big specials and giving the meter
+          time to refill before you shield or lag-cancel.
+        </p>
+        <h3 id="lag-canceling">Lag-canceling</h3>
+        <p>
+          Press shield or grab just before landing during an aerial attack. A successful lag-cancel shortens
+          landing lag to about two-thirds of its usual duration. Moves with longer landing lag cost more energy.
+        </p>
+        <h3 id="familiar">Familiar techniques</h3>
+        <ul>
+          <li>Wave dashing; air dodges send into free fall</li>
+          <li>Moonwalking, charlie walking</li>
+          <li>Ledge mechanics, including right-stick options and 100%+ animations</li>
+          <li>DI/SDI/ASDI</li>
+          <li>Grabs, throws</li>
+          <li>Teching (wall, ground, ceiling)</li>
+          <li>
+            Shields, light shields, shield dropping, 20XXTE-style Axe method support, command shield drop if control stick is down and
+            Special (B) is pressed
+          </li>
+          <li>Wall jumping</li>
+          <li>Powershield, parry (see differences)</li>
+          <li>All throws can be buffered with right-stick (not just down throw)</li>
+          <li>Shield options can be buffered with right-stick</li>
+          <li>V-canceling</li>
+          <li>Throws use a set weight</li>
+          <li>Crouch canceling (nerfed)</li>
+        </ul>
+        <h3 id="differences">Differences from Melee</h3>
+        <ul>
+          <li>Reverse aerial rush possible during initial dash, but not during run</li>
+          <li>Initial dash can be canceled on first two frames</li>
+          <li>Most specials require energy to use, based on the amount of impact they have</li>
+          <li>
+            Holding consumes energy, grabs cannot be mashed out of; pummeling accelerates energy use
+          </li>
+          <li>
+            Certain moves that hit upward (up throws, etc) can be DIed further sideways as they become more stale
+          </li>
+          <li>
+            Ledge invincibility begins later the more times the ledge is regrabbed; always ends on the same frame
+          </li>
+          <li>If grabs collide, they will cancel out</li>
+          <li>
+            If a grab trades with an attack, grab is released if hit is above a knockback threshold
+          </li>
+          <li>Powershield window is shorter</li>
+          <li>
+            Powershield still takes heavy shield stun but removes light stun, and consumes no energy
+          </li>
+          <li>
+            Parry window after releasing shield: only provides enhanced super armor; take damage, but suffer no hit stun
+          </li>
+          <li>Powershield and parry both negate projectiles</li>
+          <li>
+            If hit during first few frames of a double jump, jump will be refreshed
+          </li>
+          <li>
+            Dodge panic: pressing grab (Z) during air dodge will cancel movement into a stall that can grab ledge after a delay
+          </li>
+        </ul>
+        <h3 id="shields-and-energy">Shields and energy</h3>
+        <ul>
+          <li>Powered by energy meter</li>
+          <li>More HP</li>
+          <li>Regenerate slower</li>
+          <li>When shield breaks, character crumples and falls to the ground</li>
+          <li>Shield stun has two phases: heavy (full) stun, and light stun</li>
+          <li>During light shield stun, character can spot dodge and roll</li>
+          <li>
+            Lag-canceling can be performed regardless of how much energy is available and will consume energy down to 0
+          </li>
+          <li>Specials cannot be used with insufficient available energy</li>
+          <li>
+            Holding consumes energy, and will release when energy reaches 0
+          </li>
+        </ul>
+      </expandable-section>
+    </article>
+
+    <article>
+      <h2 class="section_title" id="controllers">Controllers</h2>
+      <p>
+        Play with a keyboard, a GameCube controller using the Wii U or Switch adapter in native mode,
+        an Xbox 360 or Xbox One controller, a compatible gamepad, or a PS4 controller.
+      </p>
+      <p>
+        To get GameCube controllers to work on Windows, Zadig can be used to install a generic driver; see
+        <a href="https://wiki.dolphin-emu.org/index.php?title=How_to_use_the_Official_GameCube_Controller_Adapter_for_Wii_U_in_Dolphin" target="_blank" rel="noopener noreferrer">
+          Dolphin's guide
+        <span class="link__new-tab"> (opens in a new tab)</span></a>
+        for detailed instructions.
+      </p>
+
+      <h2 id="control-rebinding">Control rebinding</h2>
+      <p>
+        Button and key rebinding is available in the in-game controls menu. Controls are saved per tag.
+      </p>
+      <p>
+        Tags also serve as your netplay nickname when entering a match.
+      </p>
+    </article>
+    <!-- site:layout-end -->
+  </body>
+</html>

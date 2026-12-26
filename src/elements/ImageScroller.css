@@ -123,6 +123,18 @@
   pointer-events: none;
 }
 
+:host([compact][data-single-image]) .gallery__stage[aria-haspopup] .gallery__open {
+  right: 6px;
+  bottom: 6px;
+  padding: 3px 6px;
+  font-size: 0;
+}
+
+:host([compact][data-single-image]) .gallery__stage[aria-haspopup] .gallery__open::before {
+  content: '⤢';
+  font-size: 1rem;
+}
+
 .gallery__stage:hover .gallery__open {
   border-color: var(--gallery-accent);
   color: var(--gallery-accent);

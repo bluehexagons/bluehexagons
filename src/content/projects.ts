@@ -1,9 +1,15 @@
+import { pages } from '../site.ts';
+
 export type Credit = { label: string; detail: string; contributors?: { label: string; href: string }[] };
 export type ProjectImage = { path: string; alt: string; caption?: string; video?: string };
 export type Project = {
   id: string;
   name: string;
   category: string;
+  page?: string;
+  pitch?: string;
+  intro?: string;
+  work?: string;
   description: string;
   credit: Credit;
   images?: [ProjectImage, ...ProjectImage[]];
@@ -61,24 +67,32 @@ export const zazzleGallery: ProjectImage[] = [
   },
 ];
 
+export const antistaticSteam = 'https://store.steampowered.com/app/944500/Antistatic';
+export const blackjackDemo = 'https://bluehexagons.itch.io/end-of-blackjack';
 const goClickUrl = 'https://clicker.bluehexagons.com/';
 
 export const projects = {
   antistatic: {
-    id: 'antistatic', name: 'Antistatic', category: 'Game · C and TypeScript',
+    id: 'antistatic', name: 'Antistatic', category: 'Platform fighter',
+    page: pages.antistatic.path,
+    work: 'I built the platform fighter and its engine in C and TypeScript. For version 0.10 I added procedural textures and rebuilt the environments for every stage.',
+    intro: 'Six fighters battle over the last shielded landmarks in a crumbling digital world. Practice in training mode, play locally with friends, or try the online alpha.',
+    pitch: 'Fight for the last safe ground in a crumbling digital world.',
     description: 'A platform fighter for Windows and Linux, built on a custom C and TypeScript engine.',
     credit: { label: 'Solo project', detail: 'Game design, programming, custom engine, 3D art, animation, music, and sound by Loren Crain.' },
     images: [antistaticClash, antistaticPlatforms],
     links: [
-      { href: 'antistatic.html', label: 'Game page' },
-      { href: 'https://store.steampowered.com/app/944500/Antistatic', label: 'Steam' },
+      { href: antistaticSteam, label: 'Steam' },
       { href: 'https://bluehexagons.itch.io/antistatic', label: 'itch.io' },
       { href: 'https://bluehexagons.itch.io/antistatic/devlog/1886999/antistatic-010-launch', label: '0.10 release notes' },
-      { href: '#antistatic-repositories', label: 'Repositories' },
     ],
   },
   blackjack: {
-    id: 'end-of-blackjack', name: 'End of Blackjack', category: 'Game · Godot',
+    id: 'end-of-blackjack', name: 'End of Blackjack', category: 'First-person blackjack',
+    page: pages.blackjack.path,
+    work: 'I designed the game and built the first-person table, cards, and controls in Godot.',
+    intro: 'Sit down at a mechanical blackjack table after the end of the world. The lights are still on, and the machine is ready to deal.',
+    pitch: 'The world ended. The blackjack machine still works.',
     description: 'A first-person blackjack game set in a post-apocalyptic world, built in Godot.',
     credit: { label: 'Solo development · Guest music', detail: 'Game design and development by Loren Crain.', contributors: [{ label: 'Music by kikiala', href: 'https://kikiala.bandcamp.com/' }] },
     images: [
@@ -86,13 +100,16 @@ export const projects = {
       { path: 'assets/bluehexagons/early_prototype_card_game.png', alt: 'An early prototype of End of Blackjack.' },
     ],
     links: [
+      { href: blackjackDemo, label: 'Try the demo on itch.io' },
       { href: 'https://store.steampowered.com/app/3884650/End_of_Blackjack/', label: 'Steam' },
-      { href: 'https://bluehexagons.itch.io/end-of-blackjack', label: 'itch.io & demo' },
-      { href: 'portfolio.html#end-of-blackjack', label: 'Work samples' },
     ],
   },
   foodguide: {
-    id: 'foodguide', name: "Don’t Starve Food Guide", category: 'Game companion · JavaScript',
+    id: 'foodguide', name: "Don’t Starve Food Guide", category: 'Game companion',
+    page: pages.foodguide.path,
+    work: 'I wrote the crock pot simulator and the inventory search in JavaScript. I also packaged the guide for offline use with Electron.',
+    intro: 'Pick four ingredients to see what the crock pot will make, or start with your inventory and find recipes you can cook.',
+    pitch: 'Find recipes you can cook with what’s in your inventory.',
     description: 'An unofficial guide to the Don’t Starve games. Simulate a crock pot meal or find recipes you can make with the ingredients you have.',
     credit: { label: 'Primarily solo · Community contributions', detail: 'Created, maintained, and almost entirely developed by Loren Crain, with community contributions. An unofficial companion to Klei Entertainment’s Don’t Starve games.' },
     images: [
@@ -102,12 +119,17 @@ export const projects = {
     ],
     links: [
       { href: 'https://foodguide.bluehexagons.com', label: 'Open the guide' },
+      { href: 'https://github.com/bluehexagons/foodguide-app/releases', label: 'Windows & Linux downloads' },
       { href: 'https://github.com/bluehexagons/foodguide', label: 'Source' },
-      { href: 'https://github.com/bluehexagons/foodguide-app', label: 'Desktop edition' },
+      { href: 'https://github.com/bluehexagons/foodguide-app', label: 'Desktop source' },
     ],
   },
   vectorPose: {
-    id: 'vector-pose', name: 'Vector Pose', category: 'Creative tool · Electron and browser',
+    id: 'vector-pose', name: 'Vector Pose', category: 'Creative tool',
+    page: pages.vectorPose.path,
+    work: 'I built an editor for rigging vector artwork in React and Electron. The same example characters work in the browser and Windows editions.',
+    intro: 'Build a character from vector shapes, connect its joints, and move them to see how the whole figure responds.',
+    pitch: 'Rig and pose vector characters right in your browser.',
     description: 'A vector-based skeletal rigging and posing editor for desktop and browser.',
     credit: { label: 'Solo project', detail: 'Vector posing tool developed by Loren Crain for game and animation work.' },
     images: [{ path: 'assets/project-screenshots/vector-pose.webp', alt: 'Vector Pose showing the Robot puppet example, its rig controls, and node list.' }],
@@ -119,10 +141,12 @@ export const projects = {
   },
   basaltwater: {
     id: 'basaltwater', name: 'Basaltwater', category: 'Infrastructure · Linux',
+    page: pages.basaltwater.path,
+    work: 'I built a toolkit for setting up Debian machines and Proxmox guests. I use it to stage, check, and deploy this site.',
+    pitch: 'The Linux toolkit I built to manage my servers and deploy this site.',
     description: 'A toolkit for configuring Debian machines and Proxmox guests, deploying web services, and managing development environments.',
     credit: { label: 'Solo project', detail: 'Loren Crain designed and maintains Basaltwater and uses it to run this site, internal services, and workstations.' },
     links: [
-      { href: 'basaltwater.html', label: 'Case study' },
       { href: 'https://github.com/bluehexagons/basaltwater', label: 'Source' },
     ],
   },
@@ -158,7 +182,8 @@ export const airDashGallery: ProjectImage[] = [
   projects.airDash.images[1],
 ];
 
-type RepositoryProject = {
+export type RepositoryProject = {
+  page?: string;
   id?: string;
   name: string;
   repository: string;
@@ -196,7 +221,7 @@ export const workSamples: ProjectImage[] = [
 
 export const repositoryGroups: { id: string; title: string; projects: RepositoryProject[] }[] = [
   {
-    id: 'browser-games', title: 'Games and prototypes',
+    id: 'browser-games', title: 'Browser games',
     projects: [
       {
         name: 'Go Click', repository: 'goclick',
@@ -266,7 +291,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
       {
         id: projects.vectorPose.id, name: projects.vectorPose.name, repository: 'vector-pose',
         description: projects.vectorPose.description,
-        links: projects.vectorPose.links,
+        page: projects.vectorPose.page, links: projects.vectorPose.links,
         screenshot: projects.vectorPose.images[0],
       },
       {
@@ -366,7 +391,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
       {
         id: projects.basaltwater.id, name: projects.basaltwater.name, repository: 'basaltwater',
         description: projects.basaltwater.description,
-        links: projects.basaltwater.links,
+        page: projects.basaltwater.page, links: projects.basaltwater.links,
       },
       {
         name: 'Basaltwater Guacamole', repository: 'basaltwater-guacamole',
@@ -410,7 +435,7 @@ export const repositoryGroups: { id: string; title: string; projects: Repository
     ],
   },
   {
-    id: 'experiments', title: 'Other experiments',
+    id: 'experiments', title: 'Experiments',
     projects: [
       {
         name: 'terminalarg', repository: 'terminalarg',

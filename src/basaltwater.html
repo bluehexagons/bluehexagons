@@ -73,11 +73,17 @@
           </section>
 
           <section aria-labelledby="case-study-practice">
-            <h2 id="case-study-practice">Used in practice</h2>
+            <h2 id="case-study-practice">How I deploy this site</h2>
             <p>
-              I use Basaltwater to manage this website and my internal tools, services, and workstations.
-              This site's <a href="https://github.com/bluehexagons/bluehexagons/blob/main/basaltwater.json">deployment manifest</a>
-              is one public example of that setup.
+              I use the same toolkit for this site, my internal services, and my workstations.
+              The <a href="https://github.com/bluehexagons/bluehexagons/blob/main/basaltwater.json">site manifest</a>
+              declares a single static component. Basaltwater installs the locked dependencies in staging, runs
+              the build, and publishes the generated HTML and assets from <code>dist</code>.
+            </p>
+            <p>
+              A site can work at the root of a domain and still lose its links and images when served under a
+              directory. My checks build it both ways and follow the generated links. I also test the optional
+              shop separately so a normal build leaves those routes out.
             </p>
           </section>
 

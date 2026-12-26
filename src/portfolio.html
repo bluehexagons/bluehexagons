@@ -8,201 +8,31 @@
   </head>
   <body>
     <!-- site:layout-start -->
-<header class="page-intro page-panel">
-  <p class="eyebrow">Loren Crain / Selected work</p>
-  <h1>Portfolio</h1>
-  <p>Games, web applications, and the systems behind them. Here’s a closer look at what I built, how I built it, and where I worked with a team.</p>
-  <div class="page-actions"><a href="%BASE_URL%profile.html">Experience &amp; resume</a><a href="%BASE_URL%#open-source">Public repositories</a></div>
-  <nav class="section-nav" aria-label="Portfolio sections"><a href="#independent-work">Independent work</a><a href="#team-work">Team &amp; client work</a><a href="#work-samples">Work samples</a></nav>
+<header class="detail-intro">
+  <p class="eyebrow">Loren Crain · Software engineering</p>
+  <h1>Work samples</h1>
+  <p>My contributions to games, creative tools, web applications, and infrastructure.</p>
+  <nav class="section-nav" aria-label="Work samples">
+    <a href="#independent-work">Independent work</a>
+    <a href="#team-work">Team &amp; client work</a>
+    <a href="#work-samples">Gallery</a>
+    <a href="%BASE_URL%profile.html">Experience &amp; résumé</a>
+  </nav>
 </header>
 <section id="independent-work" aria-labelledby="independent-heading">
   <header class="collection-header"><h2 class="collection-heading" id="independent-heading">Independent work</h2></header>
-<!-- site:project-detail:blackjack -->
-<!-- site:projects:vector-pose -->
-<article id="antistatic">
-        <h3 class="section_title">
-          Antistatic
-          <span class="time_range">2012 - Present</span>
-        </h3>
-<!-- site:credit:antistatic -->
-
-        <p class="description">
-          I built a platform fighter in C and TypeScript. For version 0.10, I overhauled the graphics engine,
-          added procedural textures, and gave each stage a new environment.
-          <a href="%BASE_URL%antistatic.html">Explore the game and its mechanics.</a>
-        </p>
-
-        <div class="widest center">
-          <!-- site:gallery:antistatic -->
-        </div>
-
-        <ul class="flex_list flex_list__background">
-          <li>Built from Scratch</li>
-          <li>Main language: TypeScript</li>
-          <li>Native code: C</li>
-          <li>Server language: Go</li>
-        </ul>
-
-        <expandable-section aria-label="Show more Antistatic details">
-          <ul class="flex_list flex_list__background">
-            <li>Shaders: GLES</li>
-            <li>Server OS: Linux</li>
-            <li>Graphics: OpenGL</li>
-            <li>Bespoke graphics engine</li>
-            <li>Dynamic sound engine</li>
-            <li>Custom physics engine</li>
-            <li>Uncapped player count</li>
-            <li>Latency-optimized rendering and input processing</li>
-            <li>Dynamic font atlas in C</li>
-            <li>Peer-to-peer UDP with experimental rollback</li>
-            <li>Custom build system: Bash, PowerShell</li>
-          </ul>
-
-          <div class="labeled_list">
-            <div>Open-Source Pieces</div>
-            <ul class="flex_list flex_list__background">
-              <li>
-                Lobby server:
-                <a href="https://github.com/bluehexagons/antistatic-server" target="_blank" rel="noopener noreferrer">antistatic-server<span class="link__new-tab"> (opens in a new tab)</span></a>
-              </li>
-              <li>
-                Input state machine:
-                <a href="https://github.com/bluehexagons/capacitor" target="_blank" rel="noopener noreferrer">capacitor<span class="link__new-tab"> (opens in a new tab)</span></a>
-              </li>
-              <li>
-                Color math scripting language:
-                <a href="https://github.com/bluehexagons/trace" target="_blank" rel="noopener noreferrer">trace<span class="link__new-tab"> (opens in a new tab)</span></a>
-              </li>
-              <li>
-                Animator:
-                <a href="https://github.com/bluehexagons/antistatic-animator" target="_blank" rel="noopener noreferrer">antistatic-animator<span class="link__new-tab"> (opens in a new tab)</span></a>
-              </li>
-              <li>
-                Translations:
-                <a href="https://github.com/bluehexagons/antistatic-translations" target="_blank" rel="noopener noreferrer">antistatic-translations<span class="link__new-tab"> (opens in a new tab)</span></a>
-              </li>
-              <li>
-                Easing library:
-                <a href="https://github.com/bluehexagons/easing" target="_blank" rel="noopener noreferrer">@bluehexagons/easing<span class="link__new-tab"> (opens in a new tab)</span></a>
-              </li>
-            </ul>
-          </div>
-        </expandable-section>
-      </article>
-<article id="basaltwater" class="systems_feature">
-        <div class="systems_feature__intro">
-          <p class="systems_feature__eyebrow">Open-source systems engineering</p>
-          <h3 class="section_title">Basaltwater</h3>
-<!-- site:credit:basaltwater -->
-          <p>
-            I designed and maintain Basaltwater, a toolkit for setting up and operating Debian machines,
-            Proxmox guests, web services, and development workstations. It turns repeatable operations into
-            inspectable commands with diagnostics and recovery paths. I use it to manage this website and my
-            internal tools, services, and workstations.
-          </p>
-          <div class="systems_feature__links">
-            <a href="%BASE_URL%basaltwater.html">Read the case study</a>
-            <a href="https://github.com/bluehexagons/basaltwater" target="_blank" rel="noopener noreferrer">Explore the source<span class="link__new-tab"> (opens in a new tab)</span></a>
-            <a href="https://github.com/bluehexagons/basaltwater/blob/main/docs/getting-started/getting-started.md" target="_blank" rel="noopener noreferrer">Getting started<span class="link__new-tab"> (opens in a new tab)</span></a>
-          </div>
-        </div>
-
-        <div class="systems_feature__grid">
-          <section>
-            <h4>Machine setup</h4>
-            <p>
-              Compose server and workstation capabilities, provision Proxmox guests, manage service and network
-              configuration, and diagnose hosts after setup.
-            </p>
-            <span>Linux · Python · Proxmox · systemd</span>
-          </section>
-          <section>
-            <h4>Safe deployments</h4>
-            <p>
-              Stage builds before release, isolate service accounts and writable state, check health at activation,
-              and retain a path to roll back. SQLite services can receive consistent backups.
-            </p>
-            <a href="https://github.com/bluehexagons/basaltwater/blob/main/docs/services/deployment-safety.md" target="_blank" rel="noopener noreferrer">Deployment design<span class="link__new-tab"> (opens in a new tab)</span></a>
-          </section>
-          <section>
-            <h4>Development environments</h4>
-            <p>
-              Prepare coding VMs with managed Git workspaces, browser testing, credentials, and clear privilege
-              boundaries so changes can be developed, reviewed, and checked against running systems.
-            </p>
-            <a href="https://github.com/bluehexagons/basaltwater/blob/main/docs/agents/agentic-vms.md" target="_blank" rel="noopener noreferrer">Coding VM guide<span class="link__new-tab"> (opens in a new tab)</span></a>
-          </section>
-        </div>
-
-        <p class="systems_feature__closing">
-          This work draws on the same skills I bring to a team: designing reliable interfaces, automating operations,
-          testing failure paths, and keeping systems understandable for the next person who has to run them.
-        </p>
-      </article>
-<article id="foodguide">
-        <h3 class="section_title">
-          Don't Starve Food Guide
-          <span class="time_range">Jan 2013 - Present</span>
-        </h3>
-<!-- site:credit:foodguide -->
-
-        <p class="description">
-          Pick four ingredients to see what the crock pot will make, or enter your inventory to find possible recipes.
-          The guide also compares the health and hunger benefits of different combinations.
-        </p>
-
-        <div class="widest center">
-          <!-- site:gallery:foodguide -->
-        </div>
-
-        <ul class="flex_list flex_list__background">
-          <li>JavaScript</li>
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>Open-source</li>
-          <li>
-            <a href="https://github.com/bluehexagons/foodguide" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="link__new-tab"> (opens in a new tab)</span></a>
-          </li>
-        </ul>
-
-        <expandable-section aria-label="Show more Food Guide details">
-          <p>
-            I started the <a href="https://foodguide.bluehexagons.com">Food Guide</a> while Don’t Starve was in Early Access.
-            The <a href="https://github.com/bluehexagons/foodguide-app">Electron desktop edition</a> bundles the guide for offline use.
-          </p>
-        </expandable-section>
-      </article>
-<article id="website">
-        <h3 class="section_title">
-          bluehexagons.com
-          <span class="time_range">2015 - Present</span>
-        </h3>
-<!-- site:credit:website -->
-
-        <p class="description">I built this portfolio so you can read it, browse screenshots, and print my resume with JavaScript turned off.</p>
-
-        <ul class="flex_list flex_list__background">
-          <li>TypeScript</li>
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>Web Components</li>
-          <li>Vite</li>
-          <li>Node.js</li>
-          <li>Linux</li>
-          <li>Bash</li>
-          <li>
-            <a href="https://github.com/bluehexagons/bluehexagons" target="_blank" rel="noopener noreferrer">On GitHub<span class="link__new-tab"> (opens in a new tab)</span></a>
-          </li>
-        </ul>
-
-        <expandable-section aria-label="Show more website details">
-          <p>
-            Vite builds static HTML for the main site and GitHub Pages. Web Components add keyboard navigation,
-            swipe gestures, and enlarged views to the image galleries. One set of career records generates both the
-            <a href="%BASE_URL%profile.html">printable resume</a> and its <a href="%BASE_URL%profile.md">Markdown version</a>.
-          </p>
-        </expandable-section>
-      </article></section>
+  <div class="work-list">
+    <!-- site:work -->
+    <section class="work-entry" id="website">
+      <h3><a href="https://github.com/bluehexagons/bluehexagons">bluehexagons.com</a></h3>
+      <p>I built this site with Vite and TypeScript. The HTML works without JavaScript, and Web Components
+        add keyboard controls and swipe gestures to the galleries. The
+        <a href="%BASE_URL%profile.html">printable résumé</a> and <a href="%BASE_URL%profile.md">Markdown version</a>
+        share one set of career records.</p>
+      <!-- site:credit:website -->
+    </section>
+  </div>
+</section>
 <section id="team-work" aria-labelledby="team-heading">
   <header class="collection-header">
     <h2 class="collection-heading" id="team-heading">Team &amp; client work</h2>

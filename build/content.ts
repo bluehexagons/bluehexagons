@@ -1,13 +1,13 @@
 import {
-  airDashGallery, antistaticGallery, characterArtwork, githubRepositoryUrl, projects, projectCredits,
-  repositoryGroups, workSamples, zazzleGallery, type Project, type ProjectImage,
+  airDashGallery, antistaticGallery, characterArtwork, projects, projectCredits,
+  workSamples, zazzleGallery, type Project, type ProjectImage,
 } from '../src/content/projects.ts';
 import { additionalSkills, engineeringAreas, experience, profile, services, skills, socialLinks } from '../src/content/profile.ts';
 import { pages, resolveSitePath, siteOrigin } from '../src/site.ts';
 import { galleryPreviewPath } from './gallery.ts';
 import { escapeHtml as escape } from './html.ts';
 
-function link(href: string, label: string, base: string, context?: string): string {
+export function link(href: string, label: string, base: string, context?: string): string {
   const path = /^(https?:|mailto:|#)/.test(href) ? href : resolveSitePath(href, base);
   return `<a href="${escape(path)}"${context ? ` aria-label="${escape(`${label}: ${context}`)}"` : ''}>${escape(label)}</a>`;
 }
@@ -15,14 +15,14 @@ function link(href: string, label: string, base: string, context?: string): stri
 export function renderCredit(id: string, compact = false): string {
   const credit = projectCredits[id];
   if (!credit) throw new Error(`Unknown project credit: ${id}`);
-  return `<div class="contribution${compact ? ' contribution--compact' : ''}" aria-label="Contribution credits">
+  return `<div role="group" class="contribution${compact ? ' contribution--compact' : ''}" aria-label="Contribution credits">
     <strong>${escape(credit.label)}</strong>
     ${compact ? '' : `<p>${escape(credit.detail)}</p>`}
     ${credit.contributors?.map(person => link(person.href, person.label, '/')).join(' · ') || ''}
   </div>`;
 }
 
-function renderGallery(label: string, images: readonly ProjectImage[], base: string, compact = false): string {
+export function renderGallery(label: string, images: readonly ProjectImage[], base: string, compact = false): string {
   return `<image-scroller aria-label="${escape(label)}"${compact ? ' compact' : ''}>
     ${images.map(image => {
       const preview = galleryPreviewPath(image.path);
@@ -35,75 +35,10 @@ function renderGallery(label: string, images: readonly ProjectImage[], base: str
   </image-scroller>`;
 }
 
-function renderProjectMedia(project: Project, base: string): string {
-  if (!project.images) return '';
-  if (project.images.length > 1) {
-    return `<div class="project-gallery">${renderGallery(`${project.name} gallery`, project.images, base, true)}</div>`;
-  }
-  const [image] = project.images;
-  const primary = project.links[0];
-  return `<a class="project-image" href="${escape(/^(https?:)/.test(primary.href) ? primary.href : resolveSitePath(primary.href, base))}" aria-label="${escape(`${primary.label}: ${project.name}`)}">
-    <img src="/${escape(image.path)}" alt="${escape(image.alt)}" width="960" height="540" loading="lazy" decoding="async" />
-  </a>`;
-}
-
-function renderProject(project: Project, base: string, featured = false): string {
-  return `<article id="${project.id}" class="project-entry">
-    <div class="project-entry__body">
-      <p class="eyebrow">${escape(project.category)}</p>
-      <h3 class="section_title">${escape(project.name)}</h3>
-      <p class="project-summary">${escape(project.description)}</p>
-      ${renderCredit(project.id, !featured && project.id !== 'air-dash-online')}
-      <div class="page-actions">${project.links.map(item => link(item.href, item.label, base, project.name)).join(' ')}</div>
-    </div>
-    ${renderProjectMedia(project, base)}
-  </article>`;
-}
-
-export function renderProjects(group: string, base: string): string {
-  const groups: Record<string, Project[]> = {
-    games: [projects.antistatic, projects.blackjack],
-    tools: [projects.foodguide],
-    'vector-pose': [projects.vectorPose],
-    collaborative: [projects.airDash],
-    past: [projects.clicker],
-  };
-  if (!groups[group]) throw new Error(`Unknown project group: ${group}`);
-  return groups[group].map(project => renderProject(project, base, group === 'games')).join('\n');
-}
-
-export function renderRepositoryLinks(base: string): string {
-  return repositoryGroups.map(group => link(`#${group.id}`, group.title, base)).join('\n');
-}
-
-export function renderProjectRepositories(base: string): string {
-  return repositoryGroups.map(group => `<article aria-labelledby="${group.id}">
-    <h3 id="${group.id}" class="section_title">${escape(group.title)}</h3>
-    <ul class="repository-list" role="list">${group.projects.map(project => {
-    const links = project.links ?? [
-      { href: githubRepositoryUrl(project), label: 'GitHub' },
-      ...(project.demo ? [{ href: project.demo, label: project.demoLabel || 'Open in browser' }] : []),
-    ];
-    return `<li${project.id ? ` id="${escape(project.id)}"` : ''}>
-      <h4>${escape(project.name)}</h4>
-      <p>${escape(project.description)}</p>
-      ${project.id ? renderCredit(project.id, true) : ''}
-      ${project.screenshot ? `<div class="repository-screenshot">
-        ${renderGallery(`${project.name} screenshot`, [project.screenshot], base, true)}
-      </div>` : ''}
-      <div class="page-actions">${links.map(item => link(item.href, item.label, base, project.name)).join(' ')}</div>
-    </li>`;
-  }).join('\n')}</ul>
-  </article>`).join('\n');
-}
-
-export function renderGameLinks(project: Project, base: string): string {
-  const links = project.links.filter(item => item.href.startsWith('https://'));
-  return `<ul class="flex_list">${links.map(item => `<li>${link(item.href, item.label, base)}</li>`).join(' ')}</ul>`;
-}
-
 const galleries: Record<string, { label: string; images: ProjectImage[] }> = {
   antistatic: { label: projects.antistatic.name, images: antistaticGallery },
+  blackjack: { label: projects.blackjack.name, images: projects.blackjack.images },
+  'vector-pose': { label: projects.vectorPose.name, images: projects.vectorPose.images },
   characters: { label: 'Character artwork', images: characterArtwork },
   foodguide: { label: projects.foodguide.name, images: projects.foodguide.images },
   zazzle: { label: 'Zazzle web and editing tools', images: zazzleGallery },
@@ -117,23 +52,12 @@ export function renderNamedGallery(id: string, base: string): string {
   return renderGallery(gallery.label, gallery.images, base);
 }
 
-export function renderBlackjackDetail(base: string): string {
-  const project = projects.blackjack;
-  return `<article id="${project.id}">
-    <h3 class="section_title">${escape(project.name)}</h3>
-    ${renderCredit(project.id)}
-    <p class="description">${escape(project.description)}</p>
-    ${renderGallery('End of Blackjack work samples', project.images, base)}
-    ${renderGameLinks(project, base)}
-  </article>`;
-}
-
 function skillGroups(groups: typeof skills): string {
   return groups.map(group => `<section><h3>${escape(group.title)}</h3>
     <ul>${group.items.map(item => `<li>${escape(item)}</li>`).join('')}</ul></section>`).join('\n');
 }
 
-const selectedProjects: Project[] = [projects.antistatic, projects.blackjack, projects.basaltwater, projects.foodguide];
+const selectedProjects: (Project & { page: string })[] = [projects.antistatic, projects.blackjack, projects.basaltwater, projects.foodguide];
 
 export function renderProfile(base: string): string {
   return `<header class="page-intro page-panel profile-heading">
@@ -144,7 +68,7 @@ export function renderProfile(base: string): string {
       ${profile.contacts.map(contact => `<li><span>${contact.label}</span> ${link(contact.href, contact.text, base)}</li>`).join('')}
       <li class="print-only"><span>Portfolio</span> ${link(`${siteOrigin}/${pages.portfolio.path}`, 'Portfolio', base)}</li>
     </ul>
-    <div class="page-actions">${link(pages.portfolio.path, 'View my portfolio', base)} ${link('profile.md', 'Text / Markdown version', base)}</div>
+    <div class="page-actions">${link(pages.portfolio.path, 'View work samples', base)} ${link('profile.md', 'Text / Markdown version', base)}</div>
     <p class="print-hint">Use your browser’s Print command to print this resume or save a PDF.</p>
     <nav class="section-nav" aria-label="Profile sections"><a href="#experience">Experience</a><a href="#selected-projects">Selected projects</a><a href="#skills">Skills</a><a href="#interests">Interests &amp; services</a></nav>
   </header>
@@ -157,9 +81,9 @@ export function renderProfile(base: string): string {
     </section>`).join('\n')}
   </article>
   <article class="resume-section" id="selected-projects"><h2>Selected independent work</h2>
-    ${selectedProjects.map(project => `<section class="resume-project"><h3>${link(project.id === 'end-of-blackjack' ? 'portfolio.html#end-of-blackjack' : project.links[0].href, project.name, base)}</h3>
+    ${selectedProjects.map(project => `<section class="resume-project"><h3>${link(project.page, project.name, base)}</h3>
       <p>${escape(project.description)}</p>${renderCredit(project.id)}</section>`).join('\n')}
-    <p class="screen-only">${link(pages.home.path, 'Explore more games and projects', base)}</p>
+    <p class="screen-only">${link(pages.projects.path, 'Explore more games and projects', base)}</p>
   </article>
   <article class="resume-section" id="skills"><h2>Skills &amp; engineering areas</h2>
     <div class="resume-skills">${skillGroups(skills)}</div>
@@ -197,9 +121,9 @@ ${experience.map(job => `### ${job.title}\n\n${job.period} · ${job.context}\n\n
 
 ## Selected projects and credits
 
-${selectedProjects.map(project => `- [${project.name}](${project.id === 'end-of-blackjack' ? 'portfolio.html#end-of-blackjack' : project.links[0].href}): ${project.description} **${project.credit.label}.** ${project.credit.detail}${project.credit.contributors ? ` ${project.credit.contributors.map(person => `[${person.label}](${person.href})`).join('; ')}.` : ''}`).join('\n')}
+${selectedProjects.map(project => `- [${project.name}](${project.page}): ${project.description} **${project.credit.label}.** ${project.credit.detail}${project.credit.contributors ? ` ${project.credit.contributors.map(person => `[${person.label}](${person.href})`).join('; ')}.` : ''}`).join('\n')}
 
-[Browse public repositories](index.html#open-source) or [view detailed work samples](portfolio.html).
+[Browse all projects](projects.html) or [view detailed work samples](portfolio.html).
 
 ## Engineering areas
 
