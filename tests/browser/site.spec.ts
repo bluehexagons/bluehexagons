@@ -23,6 +23,12 @@ test.describe('without JavaScript', () => {
   test('navigation, project credits, resume, and gallery fallbacks remain usable', async ({ page }) => {
     await page.goto('./');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Games by Loren Crain');
+    await page.getByRole('link', { name: 'More games' }).click();
+    const categories = page.getByRole('navigation', { name: 'Project categories' });
+    await expect(categories.getByRole('link', { name: 'Browser games' })).toBeInViewport();
+    await categories.getByRole('link', { name: 'Browser games' }).click();
+    await expect(page.getByRole('heading', { name: 'Browser games' })).toBeInViewport();
+    await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Home', exact: true }).click();
     await page.getByRole('link', { name: 'Game details' }).click();
     await expect(page.getByRole('link', { name: 'Music by kikiala' })).toHaveAttribute('href', 'https://kikiala.bandcamp.com/');
     const detailImage = page.locator('image-scroller[aria-label="End of Blackjack"] a').first();
@@ -72,6 +78,8 @@ test('catalogue filters work together and survive navigation and reload', async 
   const query = page.getByRole('searchbox', { name: 'Search projects' });
   const category = page.getByRole('combobox', { name: 'Category' });
   const entries = page.locator('.repository-list > li:visible');
+  await expect(query).toBeInViewport({ ratio: 1 });
+  await expect(category).toBeInViewport({ ratio: 1 });
   await expect(category).toHaveValue('browser-games');
   await expect(entries).toHaveCount(10);
   await query.fill('snake');
@@ -95,6 +103,8 @@ test('catalogue filters work together and survive navigation and reload', async 
   await expect(entries).toHaveCount(1);
   await page.getByRole('link', { name: 'Back to top' }).click();
   await expect(page.locator('.site-nav')).toBeInViewport({ ratio: 1 });
+  await expect(entries).toHaveCount(1);
+  await query.fill('dont starve crock');
   await expect(entries).toHaveCount(1);
 });
 
@@ -293,11 +303,12 @@ test('keyboard navigation keeps focus when video controls disappear', async ({ p
   await expect(dialog.getByRole('link', { name: /^Open original image/ })).toBeFocused();
 });
 
-test('browsing to Air Dash Online loads the still thumbnail until the animation is selected', async ({ page }) => {
+test('Air Dash Online loads the animation only when selected and motion is enabled', async ({ page }) => {
   const requests: string[] = [];
   page.on('request', request => {
     if (request.url().endsWith('.gif')) requests.push(new URL(request.url()).pathname);
   });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('portfolio.html#air-dash-online');
   const gallery = page.locator('image-scroller[aria-label="Air Dash Online"]');
   const animation = gallery.getByRole('button', { name: /^Show image 2:/ });
@@ -306,8 +317,20 @@ test('browsing to Air Dash Online loads the still thumbnail until the animation 
   expect(requests).toHaveLength(1);
   expect(requests[0]).toContain('/assets/thumbs/ado/');
   await animation.click();
+  const stage = gallery.getByRole('link', { name: /^Enlarge image 2:/ });
+  await expect(stage.locator('img')).toHaveAttribute('src', /\/assets\/thumbs\/ado\/.+\.gif$/);
+  await stage.click();
+  const viewer = gallery.getByRole('dialog');
+  await expect(viewer.locator('img')).toHaveAttribute('src', /\/assets\/thumbs\/ado\/.+\.gif$/);
+  await expect(viewer.getByRole('link', { name: /Open original image/ })).toHaveAttribute('href', /\/assets\/ado\/.+\.gif$/);
+  expect(requests).toHaveLength(1);
+
+  await viewer.getByRole('button', { name: 'Close enlarged view' }).click();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(gallery.locator('.gallery__image')).toHaveAttribute('src', /\/assets\/ado\/.+\.gif$/);
   await expect.poll(() => requests.length).toBe(2);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(stage.locator('img')).toHaveAttribute('src', /\/assets\/thumbs\/ado\/.+\.gif$/);
 });
 
 test('guide links reveal nested moves on click, reload, and history navigation', async ({ page }) => {

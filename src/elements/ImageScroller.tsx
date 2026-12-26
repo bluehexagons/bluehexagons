@@ -6,6 +6,7 @@ import imageScrollerStyles from './ImageScroller.css?inline';
 type GalleryItem = {
   source: string;
   preview: string;
+  still: string | null;
   caption: string;
   alt: string;
   link: string | null;
@@ -35,9 +36,13 @@ export class ImageScrollerElement extends BaseElement {
   private player: HTMLIFrameElement | null = null;
   private gestureTarget: HTMLElement | null = null;
 
-  private get reducedMotion() {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
+  private motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  private updateAnimatedPreview = () => {
+    const item = this.items[this.selected];
+    if (!item?.still) return;
+    this.setImage(this.image, item);
+    if (this.dialog.open) this.setImage(this.viewerImage, item);
+  };
 
   constructor() {
     super(imageScrollerStyles);
@@ -49,6 +54,7 @@ export class ImageScrollerElement extends BaseElement {
       this.initialized = true;
     }
     this.consumeChildren();
+    this.motionPreference.addEventListener('change', this.updateAnimatedPreview);
     this.mutationObserver = new MutationObserver(() => this.consumeChildren());
     this.mutationObserver.observe(this, { childList: true });
     this.resizeObserver = new ResizeObserver(() => {
@@ -58,6 +64,7 @@ export class ImageScrollerElement extends BaseElement {
   }
 
   disconnectedCallback() {
+    this.motionPreference.removeEventListener('change', this.updateAnimatedPreview);
     this.mutationObserver?.disconnect();
     this.mutationObserver = null;
     this.resizeObserver?.disconnect();
@@ -246,7 +253,9 @@ export class ImageScrollerElement extends BaseElement {
       button.setAttribute('aria-label', `Show video ${index + 1}: ${caption}`);
     }
     const preview = image.dataset.preview ? new URL(image.dataset.preview, document.baseURI).href : source;
-    this.items.push({ source, preview, caption, alt, link: destination, video, button });
+    // The generated GIF thumbnail contains just the first frame.
+    const still = source !== image.src && /\.gif$/i.test(source) ? image.src : null;
+    this.items.push({ source, preview, still, caption, alt, link: destination, video, button });
   }
 
   private select(index: number, reveal = true) {
@@ -294,7 +303,8 @@ export class ImageScrollerElement extends BaseElement {
 
   private setImage(image: HTMLImageElement, item: GalleryItem) {
     image.alt = item.alt;
-    const src = image === this.image ? item.preview : item.source;
+    const preview = image === this.image ? item.preview : item.source;
+    const src = this.motionPreference.matches && item.still ? item.still : preview;
     if (image.src === src) return;
     image.hidden = false;
     (image.nextElementSibling as HTMLElement).hidden = true;
@@ -452,7 +462,7 @@ export class ImageScrollerElement extends BaseElement {
   private trackPointer(event: PointerEvent) {
     const target = event.currentTarget as HTMLElement;
     if (!this.pointerStart) {
-      if (event.pointerType === 'mouse' && target === this.stage && !this.reducedMotion) {
+      if (event.pointerType === 'mouse' && target === this.stage && !this.motionPreference.matches) {
         const rect = target.getBoundingClientRect();
         target.style.setProperty('--pointer-x', `${(event.clientX - rect.left) / rect.width * 100}%`);
         target.style.setProperty('--pointer-y', `${(event.clientY - rect.top) / rect.height * 100}%`);
@@ -471,7 +481,7 @@ export class ImageScrollerElement extends BaseElement {
       target.setPointerCapture(event.pointerId);
       target.dataset.dragging = 'true';
     }
-    if (this.swiped && !this.reducedMotion) target.style.setProperty('--drag-x', `${Math.max(-100, Math.min(100, x * 0.45))}px`);
+    if (this.swiped && !this.motionPreference.matches) target.style.setProperty('--drag-x', `${Math.max(-100, Math.min(100, x * 0.45))}px`);
   }
 
   private cancelSwipe() {

@@ -4,7 +4,7 @@ const controls = document.querySelector('search')!;
 const query = controls.querySelector('input')!;
 const category = controls.querySelector('select')!;
 const count = controls.querySelector('[role="status"]')!;
-const normalize = (text: string) => text.toLowerCase().replaceAll('’', "'").trim();
+const normalize = (text: string) => text.toLowerCase().replace(/['’]/g, '').trim();
 
 const groups = Array.from(document.querySelectorAll<HTMLElement>('.catalogue-group'), section => ({
   section,

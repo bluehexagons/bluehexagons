@@ -48,7 +48,7 @@ export function renderHome(base: string): string {
   const catalogue = resolveSitePath(pages.projects.path, base);
   return `<div id="games" class="releases">${games}</div>
     <section class="glass">
-      <header class="section-heading"><h2>Play in your browser</h2>${action(`${catalogue}?category=browser-games#browser-games`, 'More games')}</header>
+      <header class="section-heading"><h2>Play in your browser</h2>${action(`${catalogue}?category=browser-games#project-filters`, 'More games')}</header>
       <div class="playable">${playable}</div>
     </section>
     <section id="tools" class="glass">
@@ -124,7 +124,7 @@ export function renderCatalogue(base: string): string {
     })),
     { id: 'past-projects', title: 'Earlier work', projects: [airDash, clicker] },
   ];
-  return `<div class="catalogue-tools">
+  return `<div class="catalogue-tools" id="project-filters">
   <nav class="section-nav" aria-label="Project categories">
     ${groups.map(group => link(`#${group.id}`, group.title, base)).join(' ')}
   </nav>
