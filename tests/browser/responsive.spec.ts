@@ -191,3 +191,64 @@ test.describe('phone interactions', () => {
     await expect(gallery.locator('.gallery__stage')).toBeFocused();
   });
 });
+
+test('primary navigation stays put across layouts and font availability', async ({ page }) => {
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 950 });
+    const positions = async (path: string) => {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      return page.locator('.site-nav img, .site-nav nav a').evaluateAll(elements => elements.map(element => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        return [x, y, width, height];
+      }));
+    };
+
+    await page.route('**/*.woff2', route => route.abort());
+    const first = await positions('./');
+    await page.unroute('**/*.woff2');
+    for (const path of ['projects.html', 'portfolio.html', 'profile.html', 'antistatic.html']) {
+      expect(await positions(path), path).toEqual(first);
+    }
+  }
+});
+
+test('slow scripts do not push the catalogue or gallery content down the page', async ({ page }) => {
+  for (const [path, selector] of [
+    ['projects.html', '#releases, #antistatic, #end-of-blackjack'],
+    ['antistatic.html', '.release-notes image-scroller, .page-actions'],
+    ['end-of-blackjack.html', 'image-scroller, .project-notes'],
+    ['vector-pose.html', 'image-scroller, .project-notes'],
+  ]) {
+    const gate = Promise.withResolvers<void>();
+    await page.route('**/*.js', async route => {
+      await gate.promise;
+      await route.continue();
+    });
+    await page.goto(path, { waitUntil: 'commit' });
+    const positions = () => page.locator(selector).evaluateAll(els => els.map(el => {
+      const { y, height } = el.getBoundingClientRect();
+      return [y, height];
+    }));
+    const dimensions = new Map<number, number[][]>();
+    try {
+      await page.locator('image-scroller:not(:defined)').first().waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [390, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        const before = await positions();
+        expect(before.length, path).toBeGreaterThan(1);
+        dimensions.set(width, before);
+      }
+    } finally {
+      gate.resolve();
+    }
+    await page.waitForLoadState();
+    await page.locator('image-scroller:defined').first().waitFor();
+    await page.unroute('**/*.js');
+    for (const [width, before] of dimensions) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await positions(), `${path} at ${width}px`).toEqual(before);
+    }
+  }
+});

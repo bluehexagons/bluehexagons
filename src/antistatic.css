@@ -206,7 +206,7 @@ html:has(.trailer-player[open]) {
   margin-top: 0;
 }
 
-.release-notes p {
+.release-notes .project-notes p {
   font-size: 1rem;
 }
 
@@ -296,10 +296,6 @@ summary {
 
   .detail-intro .primary {
     padding-inline: 10px;
-  }
-
-  .detail-intro .actions a {
-    gap: 3px;
   }
 
   .section-nav {

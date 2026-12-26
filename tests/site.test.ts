@@ -67,6 +67,11 @@ test('site fonts and their license ship locally under the hosting base', () => {
     assert.ok(font.startsWith(base), font);
     assert.ok(existsSync(resolve('dist', font.slice(base.length))), font);
   }
+  for (const page of Object.values(pages)) {
+    const html = readOutput(pageFile(page.path));
+    const preloads = [...html.matchAll(/<link rel="preload" as="font"[^>]*href="([^"]+)"/g)];
+    assert.deepEqual(new Set(preloads.map(match => match[1])), new Set(fonts), page.path);
+  }
   assert.match(readOutput('assets/fira-sans-license.txt'), /SIL OPEN FONT LICENSE/);
 });
 
@@ -210,14 +215,19 @@ test('portfolio content retains career details, guide anchors, and usable galler
     for (const [, gallery] of fallbackImages) {
       const images = [...gallery.matchAll(/<img\b([^>]+)>/g)];
       assert.ok(images.length > 0);
+      assert.equal(images.filter(([, attrs]) => attrs.includes('srcset=')).length, 1);
       assert.equal((gallery.match(/<a\b/g) || []).length, images.length);
-      for (const [, attrs] of images) {
+      for (const [index, [, attrs]] of images.entries()) {
         assert.match(attrs, /alt="[^"]+"/);
         const source = attrs.match(/src="([^"]+)"/)![1];
         assert.ok(source.startsWith(`${base}assets/thumbs/`), source);
         assert.ok(existsSync(resolve('dist', decodeURIComponent(source.slice(base.length)))), source);
         const original = decodeURIComponent(source.slice(base.length)).replace('assets/thumbs/', 'assets/');
         const preview = galleryPreviewPath(original);
+        if (index === 0) {
+          const initial = attrs.match(/srcset="([^"]+)"/)?.[1];
+          assert.equal(decodeURIComponent(initial ?? ''), base + (preview ?? original), original);
+        }
         const declared = attrs.match(/data-preview="([^"]+)"/)?.[1];
         assert.equal(declared, preview ? base + preview : undefined, original);
         if (preview) assert.ok(existsSync(resolve('dist', preview)), preview);

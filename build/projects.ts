@@ -11,13 +11,8 @@ const { antistatic, blackjack, foodguide, vectorPose, basaltwater, airDash, clic
 const releases = [antistatic, blackjack];
 const selected = [foodguide, vectorPose, basaltwater];
 
-function arrow(external = false): string {
-  const path = external ? 'M5 15 15 5H6M15 5v9' : 'M3 10h14m-6-6 6 6-6 6';
-  return `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
-}
-
 function action(href: string, label: string, primary = false): string {
-  return `<a class="action${primary ? ' primary' : ''}" href="${escape(href)}">${escape(label)} ${arrow(href.startsWith('https:'))}</a>`;
+  return `<a class="action${primary ? ' primary' : ''}" href="${escape(href)}">${escape(label)}</a>`;
 }
 
 export function renderHome(base: string): string {
@@ -27,7 +22,7 @@ export function renderHome(base: string): string {
     return `<section id="${game.id}" class="release" aria-labelledby="${game.id}-title">
       <h2 id="${game.id}-title"><a class="cover" href="${escape(page)}">
         <img src="/${escape(galleryPreviewPath(image.path) ?? image.path)}" alt="" fetchpriority="high" />
-        <span class="cover-title"><span class="genre">${escape(game.category)}</span>${escape(game.name)}</span>
+        <span class="cover-title">${escape(game.name)}<span class="genre">${escape(game.category)}</span></span>
       </a></h2>
       <p>${escape(game.pitch)}</p>
       <div class="actions">${game === antistatic
@@ -40,14 +35,14 @@ export function renderHome(base: string): string {
   const playable = ['snakeproject', 'goclick', 'three-in-a-row'].map(repository => {
     const game = browserGames.find(item => item.repository === repository);
     if (!game?.screenshot || !game.demo) throw new Error(`Missing playable game: ${repository}`);
-    return `<a href="${escape(game.demo)}"><img src="/${escape(game.screenshot.path)}" alt="" />${escape(game.name)} ${arrow(true)}</a>`;
+    return `<a href="${escape(game.demo)}"><img src="/${escape(game.screenshot.path)}" alt="" />${escape(game.name)}</a>`;
   }).join('\n');
 
   const rows = selected.map(project => {
     const art = 'images' in project ? `<img class="art" src="/${escape(project.images[0].path)}" alt="" loading="lazy" />`
       : '<span class="art terminal"><svg aria-hidden="true" viewBox="0 0 32 24" width="28" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4 8 8-8 8M15 20h13"/></svg></span>';
     return `<a id="${project.id}" class="selection" href="${escape(resolveSitePath(project.page, base))}">${art}
-      <span><strong>${escape(project.name)}</strong><span>${escape(project.pitch)}</span></span>${arrow()}</a>`;
+      <span><strong>${escape(project.name)}</strong><span>${escape(project.pitch)}</span></span></a>`;
   }).join('\n');
 
   const catalogue = resolveSitePath(pages.projects.path, base);
@@ -129,7 +124,8 @@ export function renderCatalogue(base: string): string {
     })),
     { id: 'past-projects', title: 'Earlier work', projects: [airDash, clicker] },
   ];
-  return `<nav class="section-nav" aria-label="Project categories">
+  return `<div class="catalogue-tools">
+  <nav class="section-nav" aria-label="Project categories">
     ${groups.map(group => link(`#${group.id}`, group.title, base)).join(' ')}
   </nav>
   <search hidden>
@@ -138,10 +134,11 @@ export function renderCatalogue(base: string): string {
       ${groups.map(group => `<option value="${group.id}">${escape(group.title)}</option>`).join('')}
     </select></label>
     <button type="button">Clear filters</button>
-    <p role="status"></p>
+    <p role="status">${groups.reduce((total, group) => total + group.projects.length, 0)} projects</p>
   </search>
+  </div>
   ${groups.map(group => `<section class="catalogue-group" aria-labelledby="${group.id}">
-    <header><h2 id="${group.id}">${escape(group.title)}</h2><a href="#open-source">Back to top ↑</a></header>
+    <header><h2 id="${group.id}">${escape(group.title)}</h2><a href="#">Back to top</a></header>
     <ul class="repository-list" role="list">${group.projects.map(project => renderListing(project, base)).join('\n')}</ul>
   </section>`).join('\n')}`;
 }

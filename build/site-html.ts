@@ -44,7 +44,7 @@ function renderLayoutStart(page: Page, base: string): string {
     <div class="site-shell${page.layout === 'article' ? ' case-study-shell' : ''}">
       <header class="site-nav">
         <a class="brand" href="${escapeHtml(base)}">
-          <img src="/assets/icon.png" width="38" height="38" alt="" />
+          <img src="/assets/icon.png" width="44" height="44" alt="" />
           <span><strong>bluehexagons</strong><small>Games by Loren Crain</small></span>
         </a>
         <nav aria-label="Primary navigation">${links}</nav>
@@ -55,7 +55,7 @@ function renderLayoutStart(page: Page, base: string): string {
 function renderLayoutEnd(base: string): string {
   return `</main>
       <footer class="public-footer">
-        <span id="about-heading">Loren Crain · Southwest Missouri</span>
+        <span id="about-heading">Loren Crain, Southwest Missouri</span>
         <a href="mailto:loren@bluehexagons.com">Email</a>
         <a href="https://github.com/bluehexagons">GitHub</a>
         <a href="https://bsky.app/profile/bluehexagons.com">Bluesky</a>

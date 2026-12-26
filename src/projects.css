@@ -1,5 +1,30 @@
 @import './portfolio.css';
 
+/* Reserve the taller of the working category links and the filter form.
+   With scripts blocked, the links remain visible and usable. */
+.catalogue-tools {
+  display: grid;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.catalogue-tools > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.catalogue-tools > [hidden] {
+  display: flex !important;
+  visibility: hidden;
+}
+
+.catalogue-tools .section-nav {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
 search {
   display: flex;
   flex-wrap: wrap;
@@ -9,7 +34,7 @@ search {
 }
 
 search label {
-  flex: 1 1 13rem;
+  flex: 1 1 11rem;
   min-width: 0;
 }
 
@@ -74,6 +99,7 @@ search p {
 
 .catalogue-group h2 {
   margin: 0;
+  color: var(--ice);
   font-size: 1.5rem;
   letter-spacing: -0.02em;
 }
@@ -104,20 +130,8 @@ search p {
 }
 
 .repository-screenshot {
-  flex: 0 0 12rem;
+  flex: 0 0 15rem;
   min-width: 0;
-}
-
-.repository-screenshot image-scroller:not(:defined) {
-  display: block;
-  margin: 0;
-}
-
-.repository-screenshot img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  background: #080b10;
 }
 
 .repository-list .page-actions {
@@ -127,6 +141,10 @@ search p {
 }
 
 @media (max-width: 640px) {
+  .catalogue-tools .section-nav {
+    gap: 0 12px;
+  }
+
   .repository-list li {
     flex-direction: column;
     gap: 12px;

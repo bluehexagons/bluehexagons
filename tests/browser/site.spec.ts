@@ -93,6 +93,9 @@ test('catalogue filters work together and survive navigation and reload', async 
   await page.goBack();
   await expect(query).toHaveValue("DON'T STARVE crock");
   await expect(entries).toHaveCount(1);
+  await page.getByRole('link', { name: 'Back to top' }).click();
+  await expect(page.locator('.site-nav')).toBeInViewport({ ratio: 1 });
+  await expect(entries).toHaveCount(1);
 });
 
 test('old bookmarks redirect to the exact section under the hosting base', async ({ page, baseURL }) => {

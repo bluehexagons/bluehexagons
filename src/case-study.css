@@ -1,8 +1,19 @@
 @import './site-shell.css';
 
-.case-study-shell {
-  width: min(940px, calc(100% - 32px));
-  margin: 0 auto;
+/* Narrow the reading column without moving the shared header or footer. */
+.case-study-shell main {
+  max-width: 940px;
+  margin-inline: auto;
+}
+
+@media screen {
+  .case-study-shell :is(article, .page-panel) {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--round);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
 }
 
 .case-study {

@@ -1,32 +1,32 @@
 @import './site-shell.css';
 @import './portfolio-content.css';
 @import './page.css';
+@import './elements/gallery-layout.css';
 
 expandable-section:not(:defined) {
   display: block;
 }
 
-/* A usable gallery if JavaScript is unavailable or still loading. */
-image-scroller:not(:defined) {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 16px;
-  margin-block: 20px;
+@media (scripting: none) {
+  image-scroller .gallery__navigation {
+    display: none;
+  }
 }
 
-.gallery-fallback-caption {
-  display: block;
-  padding-block: 8px;
-  font-size: 0.85rem;
+image-scroller .gallery__stage {
+  cursor: pointer;
+}
+
+image-scroller .gallery__stage:focus-visible {
+  outline-offset: -3px;
 }
 
 .detail-intro {
-  margin: 12px 0 24px;
+  margin: 0 0 24px;
 }
 
 .detail-intro h1 {
-  color: inherit;
-  font-size: clamp(2rem, 5vw, 2.875rem);
+  font-size: clamp(min(2rem, 15vw), 5vw, 3.25rem);
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
@@ -48,7 +48,7 @@ image-scroller:not(:defined) {
 }
 
 .project-notes h2 {
-  color: #f5f8fc;
+  color: var(--ice);
   font-size: 1.4rem;
   margin: 24px 0 10px;
 }
@@ -84,4 +84,30 @@ image-scroller:not(:defined) {
 .work-entry .contribution--compact strong {
   display: inline;
   margin-right: 10px;
+}
+
+@media screen {
+  main {
+    padding: clamp(16px, 3vw, 32px);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--round);
+  }
+
+  main > article,
+  main > section > article {
+    border-width: 1px 0 0;
+    border-color: var(--line);
+    border-radius: 0;
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  main {
+    padding-inline: 10px;
+  }
 }

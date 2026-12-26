@@ -15,33 +15,35 @@ main h2 {
   letter-spacing: -0.03em;
 }
 
-main svg {
-  flex-shrink: 0;
-  vertical-align: middle;
-}
-
 .releases {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 26px 18px;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 18px;
 }
 
 .release {
   display: flex;
   flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  --inset: clamp(16px, 1.8vw, 24px);
 }
 
 .release .cover {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
   display: flex;
   align-items: end;
-  aspect-ratio: 1.44;
-  border-radius: var(--round);
+  min-height: clamp(250px, 30vw, 360px);
+  border-radius: var(--round) var(--round) 0 0;
   background: #111821;
-  color: white;
+  color: var(--highlight);
   text-decoration: none;
+}
+
+#end-of-blackjack .cover {
+  color: #ffe2b0;
 }
 
 .cover img,
@@ -51,48 +53,63 @@ main svg {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: inherit;
   z-index: -2;
 }
 
 .cover::after {
   content: '';
-  background: linear-gradient(0deg, #040912fa, #040912bb 22%, transparent 58%);
+  background: linear-gradient(0deg, #0b1117, #0b1117c9 23%, transparent 57%);
   z-index: -1;
 }
 
 .cover-title {
-  padding: clamp(14px, 2vw, 22px);
+  padding: var(--inset) var(--inset) 0;
   font-weight: 800;
-  font-size: clamp(1.6rem, 4.65vw, 2.75rem);
+  font-size: clamp(1.6rem, 4vw, 3rem);
   letter-spacing: -0.03em;
-  line-height: 1.1;
+  line-height: 1.12;
   text-shadow: 0 1px 10px #0009;
 }
 
 .genre {
   display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1.3;
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
-  margin-bottom: 6px;
-  color: #abecff;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  margin-top: 6px;
+  color: var(--ice);
 }
 
 #end-of-blackjack .genre {
-  color: #ffe1ab;
+  color: var(--warm);
 }
 
 .release p {
-  margin: 12px 0 14px;
-  text-wrap: balance;
-  font-size: 1rem;
+  margin: 14px var(--inset) 16px;
+  font-size: 1.0625rem;
   color: var(--dim);
 }
 
 .release .actions {
-  margin-top: auto;
+  margin: auto var(--inset) 18px;
+}
+
+#end-of-blackjack .primary {
+  background: #ffe2b0;
+}
+
+#end-of-blackjack .primary:hover {
+  background: #fff0d7;
+}
+
+main > section {
+  margin-top: 18px;
+  padding: clamp(16px, 2vw, 24px);
+  background: var(--panel);
+  border-radius: var(--round);
+  border: 1px solid var(--line);
 }
 
 .section-heading,
@@ -106,13 +123,20 @@ main svg {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0 12px;
-  margin: 28px 0 12px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
+  margin: 0 0 12px;
+  color: var(--ice);
+}
+
+.section-heading::before {
+  content: '';
+  order: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #65818b, #30434e);
+  flex: 1;
 }
 
 .section-heading a {
-  gap: 5px;
+  order: 2;
   min-height: 40px;
   font-size: 0.9375rem;
   font-weight: 700;
@@ -138,15 +162,10 @@ main svg {
 
 .playable img {
   width: 100%;
-  aspect-ratio: 1.85;
+  aspect-ratio: 1.6;
   object-fit: cover;
   border-radius: var(--round);
   margin-bottom: 8px;
-}
-
-.playable svg,
-.selection > svg {
-  color: var(--highlight);
 }
 
 .cover:hover img,
@@ -169,10 +188,6 @@ main svg {
   border-top: 1px solid var(--line);
 }
 
-.selection > svg {
-  margin-left: auto;
-}
-
 .art {
   width: 84px;
   aspect-ratio: 1.52;
@@ -190,6 +205,7 @@ main svg {
 
 .selection strong {
   display: block;
+  color: var(--ice);
   font-size: 1.125rem;
   letter-spacing: -0.02em;
 }
@@ -200,17 +216,16 @@ main svg {
 }
 
 @media (max-width: 640px) {
-  .releases { grid-template-columns: 1fr; }
-  .release .cover { aspect-ratio: 1.77; }
+  .releases { grid-template-columns: 1fr; gap: 12px; }
+  .release .cover { min-height: 0; aspect-ratio: 1.62; }
   .cover-title { font-size: clamp(1.6rem, 7.7vw, 2.25rem); }
-  .release p { margin: 9px 0 11px; font-size: 0.9375rem; }
-  .section-heading { margin: 22px 0 10px; padding-top: 12px; gap: 0 6px; }
+  .release p { margin-block: 9px 11px; font-size: 1rem; }
+  main > section { margin-top: 12px; padding: 12px; }
+  .section-heading { gap: 0 6px; margin-bottom: 8px; }
   .section-heading a { font-size: 0.8125rem; }
   main h2 { font-size: 1.175rem; }
   .playable { gap: 9px; }
-  .playable img { aspect-ratio: 1.48; }
   .playable a { font-size: 0.8125rem; line-height: 1.35; }
-  .playable svg { width: 14px; height: 14px; }
   .selection { gap: 10px; }
   .selection strong { font-size: 1rem; }
   .selection span span { font-size: 0.875rem; }
@@ -218,15 +233,7 @@ main svg {
 }
 
 @media (max-width: 760px) {
-  #antistatic .actions .primary {
+  .release .primary {
     padding-inline: 10px;
-  }
-
-  #antistatic .actions a {
-    gap: 3px;
-  }
-
-  #antistatic .actions .primary svg {
-    display: none;
   }
 }

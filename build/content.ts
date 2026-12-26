@@ -23,15 +23,32 @@ export function renderCredit(id: string, compact = false): string {
 }
 
 export function renderGallery(label: string, images: readonly ProjectImage[], base: string, compact = false): string {
+  const first = images[0];
+  const single = images.length === 1;
+
+  function item(image: ProjectImage, stage = false) {
+    const preview = galleryPreviewPath(image.path);
+    const thumb = image.path.replace('assets/', 'assets/thumbs/');
+    const target = image.video ?? resolveSitePath(image.path, base);
+    // Keep src as the thumbnail for the picker. The initial stage and the
+    // upgraded component use the same preview, even on a slow connection.
+    const source = stage ? ` srcset="/${escape(encodeURI(preview ?? image.path))}"` : '';
+    return `<a class="${stage ? 'gallery__stage' : 'gallery__thumbnail'}" href="${escape(target)}">
+      <img src="/${escape(thumb)}" alt="${escape(image.alt)}"${source}${image.caption ? ` title="${escape(image.caption)}"` : ''}${preview ? ` data-preview="${escape(resolveSitePath(preview, base))}"` : ''} loading="lazy" decoding="async" />
+    </a>`;
+  }
+
+  const caption = escape(first.caption ?? first.alt);
   return `<image-scroller aria-label="${escape(label)}"${compact ? ' compact' : ''}>
-    ${images.map(image => {
-      const preview = galleryPreviewPath(image.path);
-      const thumbnail = image.path.replace('assets/', 'assets/thumbs/');
-      return `<a href="${escape(image.video ?? resolveSitePath(image.path, base))}">
-        <img src="/${escape(thumbnail)}" alt="${escape(image.alt)}"${image.caption ? ` title="${escape(image.caption)}"` : ''}${preview ? ` data-preview="${escape(resolveSitePath(preview, base))}"` : ''} loading="lazy" decoding="async" />
-        <span class="gallery-fallback-caption">${escape(image.caption ?? image.alt)}</span>
-      </a>`;
-    }).join('\n')}
+    <div class="gallery">
+      ${compact ? '' : `<div class="gallery__heading"><span class="gallery__label">${escape(label)}</span></div>`}
+      <div class="gallery__media">${item(first, true)}</div>
+      ${compact && single ? '' : `<div class="gallery__details">
+        <p class="gallery__caption">${single ? '' : `Image 1 of ${images.length}. `}${caption}</p>
+        ${single ? '' : '<span class="gallery__navigation" aria-hidden="true"></span>'}
+      </div>`}
+      ${single ? '' : `<div class="gallery__thumbnails">${images.map(image => item(image)).join('')}</div>`}
+    </div>
   </image-scroller>`;
 }
 

@@ -1,0 +1,21 @@
+/* On a slow connection, keep the first usable face for this page. */
+@font-face {
+  font-family: 'Fira Sans';
+  font-weight: 400;
+  font-display: optional;
+  src: url('@fontsource/fira-sans/files/fira-sans-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Fira Sans';
+  font-weight: 700;
+  font-display: optional;
+  src: url('@fontsource/fira-sans/files/fira-sans-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Fira Sans';
+  font-weight: 800;
+  font-display: optional;
+  src: url('@fontsource/fira-sans/files/fira-sans-latin-800-normal.woff2') format('woff2');
+}

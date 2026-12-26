@@ -6,6 +6,7 @@ import { htmlEntries, normalizeBasePath } from './build/entries.ts';
 import { pages } from './src/site.ts';
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
+const base = normalizeBasePath(process.env.VITE_BASE_PATH || '/');
 const sourceRoot = resolve(projectRoot, 'src');
 
 // The shop/account UI is optional: it is only built when VITE_SHOP=1. By
@@ -14,6 +15,23 @@ const sourceRoot = resolve(projectRoot, 'src');
 const includeShop = process.env.VITE_SHOP === '1';
 
 const entries = htmlEntries(sourceRoot, Object.values(pages), includeShop);
+
+// Preload the same hashed files referenced by the compiled public CSS.
+const preloadFonts: Plugin = {
+  name: 'preload-public-fonts',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler(_, { bundle, path }) {
+      if (!bundle || path.startsWith('/shop/')) return;
+      return Object.keys(bundle).filter(file => /\/fira-sans-latin-.*\.woff2$/.test(file)).map(file => ({
+        tag: 'link',
+        attrs: { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: '', href: `${base}${file}` },
+        injectTo: 'head-prepend' as const,
+      }));
+    },
+  },
+};
 
 const jsxInjectPlugin: Plugin = {
   name: 'jsx-inject',
@@ -29,9 +47,9 @@ export default defineConfig({
   // Base directory for resolving imports
   root: 'src',
   appType: 'mpa',
-  base: normalizeBasePath(process.env.VITE_BASE_PATH || '/'),
+  base,
 
-  plugins: [siteHtmlPlugin(sourceRoot, Object.values(pages), includeShop), jsxInjectPlugin],
+  plugins: [siteHtmlPlugin(sourceRoot, Object.values(pages), includeShop), preloadFonts, jsxInjectPlugin],
 
   // Where to output the built files
   build: {

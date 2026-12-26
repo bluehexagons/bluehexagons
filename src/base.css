@@ -1,7 +1,5 @@
 @import './reset.css';
 @import './accessibility.css';
-@import '@fontsource/fira-sans/latin-400.css';
-@import '@fontsource/fira-sans/latin-700.css';
 
 :root {
   --scrollbar-track: #111820;

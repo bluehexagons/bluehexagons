@@ -1,3 +1,5 @@
 /* Compatibility entry point for the opt-in client-rendered shop. */
 @import './base.css';
+@import '@fontsource/fira-sans/latin-400.css';
+@import '@fontsource/fira-sans/latin-700.css';
 @import './portfolio-content.css';

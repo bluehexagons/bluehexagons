@@ -77,7 +77,9 @@ redirects from moved sections, gallery keyboard controls and modal
 focus, video activation, fragment links, and expandable content when resizing,
 reattaching, or printing. Responsive checks cover every public page at phone,
 landscape, tablet, and wide desktop sizes, larger text, rotating an open gallery,
-and native touch swipes, scrolling, and pinch zoom.
+and native touch swipes, scrolling, and pinch zoom. They also compare navigation
+positions with and without web fonts and check gallery and catalogue dimensions
+before and after delayed scripts run.
 Match `VITE_BASE_PATH` to the build for a project URL.
 Failure traces stay in the ignored `test-results/` directory. Browser tests run
 separately from the fast CI checks; see [Playwright’s browser setup](https://playwright.dev/docs/browsers)
@@ -140,7 +142,8 @@ targeted link automatically when JavaScript is available.
 
 The shared CSS bundles the regular, bold, and extra-bold Latin subsets of Fira
 Sans from `@fontsource/fira-sans`. The build includes the font license under
-`assets/`. Public pages load their fonts and preview images locally. The video
+`assets/`. Public pages preload those local fonts and use `font-display: optional`
+so a late download cannot reflow the page. The video
 player contacts YouTube only after activation.
 
 Use the shared content markers in HTML comments such as `<!-- site:credit:antistatic -->`.
@@ -209,7 +212,10 @@ Printing shows all content and hides the controls.
 Add original asset paths, visual descriptions, and optional captions to
 [`projects.ts`](../src/content/projects.ts). The shared renderer wraps each
 thumbnail in a link to the original image or video so galleries work without
-JavaScript. The build generates thumbnails and smaller WebP previews for
+JavaScript. The first image uses the same preview as the interactive gallery.
+Both versions use [the shared layout](../src/elements/gallery-layout.css) so
+enabling controls keeps the content below the gallery in place.
+The build generates thumbnails and smaller WebP previews for
 JPEG and PNG gallery images under `/assets/thumbs/`. Enlarging an image or
 failing to load a preview fetches the original. WebP screenshots and animated
 GIFs use their original files when selected.

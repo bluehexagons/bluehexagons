@@ -193,6 +193,13 @@ export class ImageScrollerElement extends BaseElement {
   }
 
   private consumeChildren() {
+    // A single image has only a stage link. In a set the thumbnail strip
+    // includes that same first image, so consume just the strip.
+    const fallback = this.querySelector(':scope > .gallery');
+    if (fallback) {
+      const items = fallback.querySelector('.gallery__thumbnails') ?? fallback;
+      fallback.replaceWith(...items.querySelectorAll('a'));
+    }
     for (const node of Array.from(this.childNodes)) {
       const image = node instanceof HTMLImageElement ? node : node instanceof HTMLAnchorElement ? node.querySelector('img') : null;
       this.removeChild(node);
@@ -220,6 +227,7 @@ export class ImageScrollerElement extends BaseElement {
     button.className = 'gallery__thumbnail';
     button.title = caption;
     button.setAttribute('aria-label', `Show image ${index + 1}: ${caption}`);
+    image.removeAttribute('srcset');
     image.alt = '';
     image.removeAttribute('title');
     image.loading = 'lazy';
@@ -290,9 +298,15 @@ export class ImageScrollerElement extends BaseElement {
     if (image.src === src) return;
     image.hidden = false;
     (image.nextElementSibling as HTMLElement).hidden = true;
+    const initial = !image.hasAttribute('src');
+    image.src = src;
+    // Don't fade out a preview already painted by the static links.
+    if (initial && image === this.image) {
+      this.loadingIndicator(image).hidden = image.complete;
+      return;
+    }
     image.parentElement!.dataset.loading = 'true';
     this.loadingIndicator(image).hidden = false;
-    image.src = src;
   }
 
   private loadingIndicator(image: HTMLImageElement) {
@@ -301,10 +315,6 @@ export class ImageScrollerElement extends BaseElement {
 
   private finishLoading(image: HTMLImageElement) {
     image.parentElement!.dataset.loading = 'false';
-    if (!this.reducedMotion) {
-      image.getAnimations().forEach(animation => animation.cancel());
-      image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
-    }
     this.loadingIndicator(image).hidden = true;
   }
 
