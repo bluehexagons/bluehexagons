@@ -53,6 +53,15 @@ and keep Cloudflare's **Browser Cache TTL** on **Respect Existing Headers**. Upd
 controller before redeploying, because older versions send `no-cache` for these files.
 Missing pages use the site's `404.html`.
 
+After a deployment, check the headers and files that visitors receive:
+
+```bash
+basaltw manifest check-site https://bluehexagons.com/ https://bluehexagons.com/projects.html
+```
+
+Compare two builds with
+[`basaltw agent browser measure-page`](https://github.com/bluehexagons/basaltwater/blob/main/docs/agents/browser-automation.md#measure-a-page-load).
+
 Deployments build in a fresh directory. Encoded images stay in the build account's home
 under `.cache/bluehexagons/`, so later builds reuse them.
 
