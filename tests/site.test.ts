@@ -85,6 +85,11 @@ test('the preloaded font subsets cover the text on every public page', () => {
     return (character: string) => ranges.some(([from, to = from]) => character.codePointAt(0)! >= from && character.codePointAt(0)! <= to);
   }
   const [latin, basic, titles] = ['latin-400', 'basic-400', 'titles-800'].map(covers);
+  for (const [complete, subset] of [['latin-400', 'basic-400'], ['latin-700', 'basic-700'], ['latin-800', 'titles-800']]) {
+    const [inComplete, inSubset] = [complete, subset].map(covers);
+    const shared = Array.from({ length: 0x10000 }, (_, code) => String.fromCharCode(code)).filter(character => inComplete(character) && inSubset(character));
+    assert.deepEqual(shared, [], `${complete} overlaps ${subset}`);
+  }
   const text = (html: string) => new Set(html.replace(/<(script|style)[\s\S]*?<\/\1>|<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/\s/g, ' '));
   for (const page of Object.values(pages)) {
     const html = readOutput(pageFile(page.path));

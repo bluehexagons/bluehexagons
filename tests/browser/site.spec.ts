@@ -137,6 +137,23 @@ test('pages render Fira Sans from the preloaded subsets alone', async ({ page })
   }
 });
 
+test('late font subsets do not make a slow page fetch the complete files too', async ({ page }) => {
+  const complete: string[] = [];
+  page.on('request', request => {
+    if (/fira-sans-latin-/.test(request.url())) complete.push(request.url());
+  });
+  // Outlast the short wait allowed by font-display: optional.
+  await page.route(/fira-sans-(basic|titles)-/, async route => {
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    await route.continue();
+  });
+  for (const path of ['./', 'basaltwater.html']) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    expect(complete, path).toEqual([]);
+  }
+});
+
 test('the skip link moves keyboard focus past primary navigation', async ({ page }) => {
   await page.goto('./');
   await page.keyboard.press('Tab');
