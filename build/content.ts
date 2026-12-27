@@ -2,14 +2,19 @@ import {
   airDashGallery, antistaticArchive, antistaticGallery, characterArtwork, projects, projectCredits,
   workSamples, zazzleGallery, type Project, type ProjectImage,
 } from '../src/content/projects.ts';
-import { additionalSkills, engineeringAreas, experience, profile, services, skills, socialLinks } from '../src/content/profile.ts';
+import { additionalSkills, emailContact, engineeringAreas, experience, profile, services, skills, socialLinks } from '../src/content/profile.ts';
 import { pages, resolveSitePath, siteOrigin } from '../src/site.ts';
 import { imageVariantPath } from './gallery.ts';
 import { escapeHtml as escape } from './html.ts';
 
 export function link(href: string, label: string, base: string, context?: string): string {
   const path = /^(https?:|mailto:|#)/.test(href) ? href : resolveSitePath(href, base);
-  return `<a href="${escape(path)}"${context ? ` aria-label="${escape(`${label}: ${context}`)}"` : ''}>${escape(label)}</a>`;
+  const anchor = `<a href="${escape(path)}"${context ? ` aria-label="${escape(`${label}: ${context}`)}"` : ''}>${escape(label)}</a>`;
+  // Cloudflare can rewrite both mailto URLs and the email-like parts of federated handles.
+  if (href.startsWith('mailto:') || /@[^@\s]+@[^@\s]+/.test(label)) {
+    return `<!--email_off-->${anchor}<!--/email_off-->`;
+  }
+  return anchor;
 }
 
 export function renderCredit(id: string, compact = false): string {
@@ -118,7 +123,7 @@ export function renderProfile(base: string): string {
   </article>
   <article class="resume-section" id="interests"><h2>Work I care about</h2><p>${escape(profile.interests)}</p>
     <h3>Freelance services</h3><ul>${services.map(service => `<li>${escape(service)}</li>`).join('')}</ul>
-    <p class="screen-only">${link('mailto:loren@bluehexagons.com', 'Get in touch about a role or project', base)}</p>
+    <p class="screen-only">${link(emailContact.href, 'Get in touch about a role or project', base)}</p>
   </article>
   <section class="profile-elsewhere collection-header" aria-labelledby="elsewhere-heading"><h2 class="collection-heading" id="elsewhere-heading">Elsewhere</h2>
     <ul>${socialLinks.map(social => `<li>${link(social.href, `${social.label} — ${social.text}`, base)}</li>`).join('')}</ul>

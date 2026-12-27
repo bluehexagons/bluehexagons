@@ -3,10 +3,11 @@ import { posix, relative } from 'node:path';
 import type { Plugin } from 'vite';
 import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin, type Page } from '../src/site.ts';
 import { artworkCredit, copyrightNotices, trademarkNotice } from '../src/content/footer.ts';
+import { emailContact } from '../src/content/profile.ts';
 import { escapeHtml } from './html.ts';
 import { projects } from '../src/content/projects.ts';
 import { iconPath, logoPath } from './gallery.ts';
-import { renderNamedGallery, renderCredit, renderPerson, renderProfile, renderProfileMarkdown } from './content.ts';
+import { link, renderNamedGallery, renderCredit, renderPerson, renderProfile, renderProfileMarkdown } from './content.ts';
 import { renderAntistaticTrailers, renderCatalogue, renderHome, renderMovedLinks, renderProjectIntro, renderWork } from './projects.ts';
 
 // Fetch a page when a visitor is about to follow its link. This takes just the
@@ -70,7 +71,7 @@ function renderLayoutEnd(base: string): string {
         <span id="about-heading">Loren Crain, Southwest Missouri</span>
         <nav aria-label="Footer">
           <div>
-            <a href="mailto:loren@bluehexagons.com">Email</a>
+            ${link(emailContact.href, emailContact.label, base)}
             <a href="https://github.com/bluehexagons">GitHub</a>
             <a href="https://bsky.app/profile/bluehexagons.com">Bluesky</a>
           </div>

@@ -9,7 +9,7 @@ import sharp from 'sharp';
 import { encodeImage, imageVariantPath, imageVariants, logoPath } from '../build/gallery.ts';
 import { escapeHtml } from '../build/html.ts';
 import { renderProfileMarkdown } from '../build/content.ts';
-import { experience, profile, socialLinks } from '../src/content/profile.ts';
+import { emailContact, experience, profile, socialLinks } from '../src/content/profile.ts';
 import { airDashGallery, antistaticArchive, antistaticGallery, antistaticTrailers, githubRepositoryUrl, projects, projectCredits, repositoryGroups } from '../src/content/projects.ts';
 
 const base = normalizeBasePath(process.env.VITE_BASE_PATH || '/');
@@ -178,6 +178,20 @@ test('all public pages ship content and accessible navigation without JavaScript
   assert.match(policy, /Settings → Privacy → View Privacy Policy/);
   assert.match(policy, /metrics for 30 days, crash and netplay reports for 90 days, and feedback for 365 days/);
   assert.ok(readOutput('projects.html').includes(`href="${base}projects.html" aria-current="page"`));
+});
+
+test('published contact links opt out of Cloudflare email rewriting', () => {
+  const pagesWithContact = [...Object.values(pages).map(page => pageFile(page.path)), 'etc/antistatic/presskit.html'];
+  const emailLinksOutsideOptOut = /<a\b[^>]*\bhref="mailto:/i;
+  for (const file of pagesWithContact) {
+    const html = readOutput(file);
+    assert.match(html, /<!--email_off--><a href="mailto:/, file);
+    const rest = html.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, '');
+    assert.doesNotMatch(rest, emailLinksOutsideOptOut, file);
+  }
+  const profileHtml = readOutput('profile.html');
+  assert.ok(profileHtml.includes(`<!--email_off--><a href="${emailContact.href}">${emailContact.text}</a><!--/email_off-->`));
+  assert.match(profileHtml, /<!--email_off--><a href="https:\/\/mastodon\.[^"]+">Mastodon — @[^<]+<\/a><!--\/email_off-->/);
 });
 
 test('the catalogue lists every project once and keeps repository links, demos and screenshots', () => {

@@ -65,6 +65,13 @@ Compare two builds with
 Deployments build in a fresh directory. Encoded images stay in the build account's home
 under `.cache/bluehexagons/`, so later builds reuse them.
 
+### Contact links
+
+Published email links use [Cloudflare’s opt-out comments](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/#prevent-cloudflare-from-obfuscating-email)
+so they work with JavaScript disabled. Keep the comments around the whole link
+to preserve both the visible address and the `mailto:` destination. After
+deployment, check the returned HTML for direct `mailto:` links.
+
 ## Optional shop deployment
 
 The shop is unfinished and disabled by default. To resume development, replace

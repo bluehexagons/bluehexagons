@@ -1,3 +1,5 @@
+export const emailContact = { label: 'Email', text: 'loren@bluehexagons.com', href: 'mailto:loren@bluehexagons.com' };
+
 export const profile = {
   name: 'Loren Crain',
   role: 'Software engineer & indie game developer',
@@ -7,7 +9,7 @@ export const profile = {
   interests: 'I’m especially interested in engineering work for nonprofits, wildlife conservation and environmental efforts, expanding access to science and technology, and human rights causes.',
   agentExperience: 'Across contract and independent work, I have used Codex, Claude Code, GitHub Copilot, Cursor, OpenCode, and T3 Code to develop complex systems.',
   contacts: [
-    { label: 'Email', text: 'loren@bluehexagons.com', href: 'mailto:loren@bluehexagons.com' },
+    emailContact,
     { label: 'GitHub', text: 'bluehexagons', href: 'https://github.com/bluehexagons' },
     { label: 'LinkedIn', text: 'loren-crain', href: 'https://www.linkedin.com/in/loren-crain' },
   ],
