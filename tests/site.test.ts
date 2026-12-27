@@ -110,8 +110,11 @@ test('all public pages ship content and accessible navigation without JavaScript
     assert.doesNotMatch(html, /<site-link|<content-area|<page-header|<page-footer|id="app"/);
     if (page.layout === 'article') assert.doesNotMatch(html, /<script[^>]+type="module"/);
   }
-  assert.match(readOutput('privacy.html'), /<h1>Privacy Policy<\/h1>/);
-  assert.match(readOutput('privacy.html'), /Effective Date: April 11, 2025/);
+  const policy = readOutput('privacy.html');
+  assert.match(policy, /<h1>Privacy Policy<\/h1>/);
+  assert.match(policy, /Effective Date: December 27, 2026/);
+  assert.match(policy, /Settings → Privacy → View Privacy Policy/);
+  assert.match(policy, /metrics for 30 days, crash and netplay reports for 90 days, and feedback for 365 days/);
   assert.ok(readOutput('projects.html').includes(`href="${base}projects.html" aria-current="page"`));
 });
 
