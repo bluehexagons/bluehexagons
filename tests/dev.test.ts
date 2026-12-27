@@ -39,6 +39,11 @@ for (const base of ['/', '/bluehexagons/']) {
         const response = await fetch(`${origin}${base}${path}`);
         assert.equal(response.status, 404, path);
       }
+      for (const path of ['etc/antistatic', 'etc/antistatic/', 'etc/antistatic/index.html']) {
+        const response = await fetch(`${origin}${base}${path}`, { redirect: 'manual' });
+        assert.equal(response.status, 302, path);
+        assert.equal(response.headers.get('location'), `${base}antistatic.html`, path);
+      }
       for (const path of ['shop/', 'shop/admin.html', 'shop/success.html', '%73hop/', '%73hop/admin.html', 'shop%2fadmin.html']) {
         const response = await fetch(`${origin}${base}${path}`);
         assert.equal(response.status, process.env.VITE_SHOP === '1' ? 200 : 404, path);

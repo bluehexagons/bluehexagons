@@ -82,47 +82,6 @@ test('project filters have room for enlarged text inside their padding', async (
   expect(clipped).toEqual([]);
 });
 
-test('the Antistatic archive fits a phone and works without JavaScript', async ({ browser, baseURL }) => {
-  const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 568 } });
-  const external: string[] = [];
-  await page.route('**/*', route => {
-    const url = route.request().url();
-    if (url.startsWith(baseURL!)) return route.continue();
-    external.push(url);
-    return route.abort();
-  });
-  const expectNoOverflow = async () => {
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  };
-  try {
-    await page.goto('etc/antistatic/presskit.html');
-    await expectNoOverflow();
-    await expect(page.getByRole('link', { name: 'Watch the archived trailer on YouTube' })).toBeVisible();
-    const navigation = page.getByRole('navigation', { name: 'Antistatic archive' });
-    await navigation.getByRole('link', { name: 'Guide', exact: true }).click();
-    await expect(page).toHaveURL(/\/etc\/antistatic\/guide\.html$/);
-    const keyNames = page.locator('details').filter({ hasText: 'Key names' });
-    await expect(keyNames).toHaveJSProperty('open', false);
-    await keyNames.locator('summary').press('Enter');
-    await expect(keyNames).toHaveJSProperty('open', true);
-    const examples = page.locator('pre');
-    await expect(examples).toHaveCount(6);
-    await expectNoOverflow();
-    expect(await examples.evaluateAll(blocks =>
-      blocks.every(block => block.scrollWidth <= block.clientWidth),
-    )).toBe(true);
-    await page.getByRole('link', { name: 'Carbon', exact: true }).click();
-    await expect(page).toHaveURL(/\/etc\/antistatic\/characters\/carbon\.html$/);
-    await expectNoOverflow();
-    await navigation.getByRole('link', { name: 'Purchase', exact: true }).click();
-    await expect(page).toHaveURL(/\/etc\/antistatic\/buy\.html$/);
-    await expectNoOverflow();
-    expect(external).toEqual([]);
-  } finally {
-    await page.close();
-  }
-});
-
 test.describe('phone interactions', () => {
   test.use({ isMobile: true, hasTouch: true });
 

@@ -13,7 +13,9 @@ npm run preview             # preview the build
 
 The build type-checks the frontend. Development and build scripts generate thumbnails from
 `public/assets/`. Thumbnails, dependencies, and `dist/` are untracked output.
-Preserve source media and the curated archives in `public/etc/`.
+Preserve source media and the curated archives in `public/etc/`. Source files from
+the retired Antistatic site are kept in [source media](../source-media/antistatic-legacy/README.md).
+The former `/etc/antistatic/` pages redirect to the current Antistatic pages.
 
 The default build excludes the unfinished shop; its routes return 404 in ordinary
 development. Use `npm run dev:shop` or `npm run build:shop` to enable it, alongside

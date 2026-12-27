@@ -5,6 +5,20 @@ import { pages } from '../../src/site.ts';
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
+  test('retired Antistatic URLs open the relevant current pages', async ({ page, baseURL }) => {
+    for (const [old, destination] of [
+      ['etc/antistatic/', 'antistatic.html'],
+      ['etc/antistatic/guide.html', 'antistatic-guide.html'],
+      ['etc/antistatic/characters/carbon.html', 'antistatic-guide.html#carbon'],
+      ['etc/antistatic/presskit.html', 'antistatic.html#trailers'],
+      ['etc/antistatic/privacy.html', 'privacy.html#antistatic'],
+    ]) {
+      await page.goto(old, { waitUntil: 'commit' });
+      await expect(page).toHaveURL(new URL(destination, baseURL).href);
+      if (destination.includes('#')) await expect(page.locator(':target')).toBeInViewport();
+    }
+  });
+
   test('the Antistatic trailers link directly to YouTube and the guide supports direct links', async ({ page }) => {
     await page.goto('./');
     await page.getByRole('link', { name: 'Trailers' }).click();

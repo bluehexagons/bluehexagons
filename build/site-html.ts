@@ -10,6 +10,37 @@ import { iconPath, logoPath } from './gallery.ts';
 import { link, renderNamedGallery, renderCredit, renderPerson, renderProfile, renderProfileMarkdown } from './content.ts';
 import { renderAntistaticTrailers, renderCatalogue, renderHome, renderMovedLinks, renderProjectIntro, renderWork } from './projects.ts';
 
+const retiredAntistaticPages = new Map([
+  ['etc/antistatic/index.html', pages.antistatic.path],
+  ['etc/antistatic/buy.html', pages.antistatic.path],
+  ['etc/antistatic/blog.html', `${pages.antistatic.path}#release-notes`],
+  ['etc/antistatic/details.html', pages.guide.path],
+  ['etc/antistatic/guide.html', pages.guide.path],
+  ['etc/antistatic/presskit.html', `${pages.antistatic.path}#trailers`],
+  ['etc/antistatic/privacy.html', `${pages.privacy.path}#antistatic`],
+  ['etc/antistatic/readme.html', pages.guide.path],
+  ['etc/antistatic/techstack.html', pages.engine.path],
+  ...['carbon', 'helium', 'iron', 'rhodium', 'silicon', 'xenon'].map(character =>
+    [`etc/antistatic/characters/${character}.html`, `${pages.guide.path}#${character}`] as const),
+]);
+
+function renderAntistaticRedirect(destination: string): string {
+  const href = escapeHtml(destination);
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="refresh" content="0; url=${href}" />
+  <title>Antistatic page moved</title>
+</head>
+<body>
+  <p>This page moved. <a href="${href}">Continue to the current Antistatic site</a>.</p>
+</body>
+</html>`;
+}
+
 // Fetch a page when a visitor is about to follow its link. This takes just the
 // HTML, and browsers skip it when saving data or battery.
 function renderPrefetch(base: string, registeredPages: readonly Page[]): string {
@@ -137,6 +168,10 @@ export function siteHtmlPlugin(sourceRoot: string, registeredPages: readonly Pag
       this.emitFile({ type: 'asset', fileName: 'assets/fira-sans-license.txt', source: readFileSync(fontLicense) });
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: renderSitemap(registeredPages) });
       this.emitFile({ type: 'asset', fileName: 'profile.md', source: renderProfileMarkdown() });
+      // Static hosts can follow these bookmarks without site scripts or server rules.
+      for (const [fileName, path] of retiredAntistaticPages) {
+        this.emitFile({ type: 'asset', fileName, source: renderAntistaticRedirect(resolveSitePath(path, base)) });
+      }
     },
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
@@ -150,6 +185,16 @@ export function siteHtmlPlugin(sourceRoot: string, registeredPages: readonly Pag
           return;
         }
         const entry = path.startsWith(base) ? path.slice(base.length) : path.replace(/^\//, '');
+        if (entry.startsWith('etc/antistatic')) {
+          const destination = retiredAntistaticPages.get(pageFile(entry))
+            ?? retiredAntistaticPages.get(`${entry}.html`)
+            ?? retiredAntistaticPages.get(`${entry}/index.html`);
+          if (destination) {
+            response.writeHead(302, { Location: resolveSitePath(destination, base) });
+            response.end();
+            return;
+          }
+        }
         if (!includeShop && (entry === 'shop' || entry.startsWith('shop/'))) {
           response.statusCode = 404;
           response.end('Not found');

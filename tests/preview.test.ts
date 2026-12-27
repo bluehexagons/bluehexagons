@@ -20,7 +20,7 @@ test('production preview serves public pages and real 404s with the selected fea
     const profile = await fetch(`${origin}${base}profile.md`);
     assert.equal(profile.status, 200);
     assert.equal(await profile.text(), renderProfileMarkdown());
-    for (const path of ['missing-page.html', 'missing-directory/']) {
+    for (const path of ['missing-page.html', 'missing-directory/', 'etc/antistatic/assets/archive.css', 'etc/antistatic/assets/clips/carbon1.mp4']) {
       assert.equal((await fetch(`${origin}${base}${path}`)).status, 404, path);
     }
     for (const path of ['shop/', 'shop/admin.html', 'shop/success.html']) {
