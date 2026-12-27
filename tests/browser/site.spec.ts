@@ -63,7 +63,8 @@ test('home links lead to releases, playable games, and selected projects', async
   await page.goto('./');
   await page.getByRole('link', { name: 'Explore game' }).click();
   await expect(page).toHaveURL(/antistatic\.html$/);
-  await page.getByRole('link', { name: 'Inside the engine' }).click();
+  // Until the stylesheet applies, the page also has a moved link ending in this name.
+  await page.getByRole('link', { name: 'Inside the engine', exact: true }).click();
   await expect(page.locator('#netcode')).toBeVisible();
   await page.getByRole('link', { name: 'Home', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Try the demo' })).toHaveAttribute('href', 'https://bluehexagons.itch.io/end-of-blackjack');
