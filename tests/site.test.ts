@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
-import { existsSync, globSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin } from '../src/site.ts';
 import { normalizeBasePath } from '../build/entries.ts';
-import { galleryPreviewPath } from '../build/gallery.ts';
+import sharp from 'sharp';
+import { imageVariantPath, imageVariants } from '../build/gallery.ts';
 import { escapeHtml } from '../build/html.ts';
 import { renderProfileMarkdown } from '../build/content.ts';
 import { experience, profile, socialLinks } from '../src/content/profile.ts';
-import { antistaticArchive, antistaticGallery, antistaticTrailers, githubRepositoryUrl, projects, projectCredits, repositoryGroups } from '../src/content/projects.ts';
+import { airDashGallery, antistaticArchive, antistaticGallery, antistaticTrailers, githubRepositoryUrl, projects, projectCredits, repositoryGroups } from '../src/content/projects.ts';
 
 const base = normalizeBasePath(process.env.VITE_BASE_PATH || '/');
 const readOutput = (path: string) => readFileSync(resolve('dist', path), 'utf8');
@@ -140,9 +141,9 @@ test('the catalogue lists every project once and keeps repository links, demos a
       if (project.screenshot) {
         const galleryLabel = escapeHtml(`${project.name} screenshot`);
         const gallery: string | undefined = listing.split(`<image-scroller aria-label="${galleryLabel}" compact>`)[1]?.split('</image-scroller>')[0];
-        const thumb = resolveSitePath(project.screenshot.path.replace('assets/', 'assets/thumbs/'), base);
+        const small = resolveSitePath(imageVariantPath(project.screenshot.path, 'small'), base);
         assert.ok(gallery, project.name);
-        assert.ok(gallery.includes(`src="${thumb}" alt="${escapeHtml(project.screenshot.alt)}"`), project.name);
+        assert.ok(gallery.includes(`src="${small}" alt="${escapeHtml(project.screenshot.alt)}"`), project.name);
         assert.ok(gallery.includes(`href="${resolveSitePath(project.screenshot.path, base)}"`), project.name);
       }
     }
@@ -174,7 +175,7 @@ test('Antistatic links to 0.10 trailers with local posters and keeps earlier bui
     assert.equal(href, video);
     assert.ok(contents.includes(escapeHtml(title)));
     assert.ok(contents.includes(duration));
-    assert.ok(contents.includes(`src="${base}${poster.replace('assets/', 'assets/thumbs/')}`));
+    assert.ok(contents.includes(`src="${base}${imageVariantPath(poster, index ? 'small' : 'preview')}"`));
     assert.ok(readOutput('llms.txt').includes(video));
   }
   for (const [label, images] of [['Antistatic 0.10 screenshots', antistaticGallery], ['Earlier Antistatic builds', antistaticArchive]] as const) {
@@ -218,26 +219,49 @@ test('portfolio content retains career details, guide anchors, and usable galler
     for (const [, gallery] of fallbackImages) {
       const images = [...gallery.matchAll(/<img\b([^>]+)>/g)];
       assert.ok(images.length > 0);
-      assert.equal(images.filter(([, attrs]) => attrs.includes('srcset=')).length, 1);
       assert.equal((gallery.match(/<a\b/g) || []).length, images.length);
       for (const [index, [, attrs]] of images.entries()) {
         assert.match(attrs, /alt="[^"]+"/);
         const source = attrs.match(/src="([^"]+)"/)![1];
         assert.ok(source.startsWith(`${base}assets/thumbs/`), source);
         assert.ok(existsSync(resolve('dist', decodeURIComponent(source.slice(base.length)))), source);
-        const original = decodeURIComponent(source.slice(base.length)).replace('assets/thumbs/', 'assets/');
-        const preview = galleryPreviewPath(original);
-        if (index === 0) {
-          const initial = attrs.match(/srcset="([^"]+)"/)?.[1];
-          assert.equal(decodeURIComponent(initial ?? ''), base + (preview ?? original), original);
-        }
-        const declared = attrs.match(/data-preview="([^"]+)"/)?.[1];
-        assert.equal(declared, preview ? base + preview : undefined, original);
-        if (preview) assert.ok(existsSync(resolve('dist', preview)), preview);
+        const preview = attrs.match(/data-preview="([^"]+)"/)![1];
+        assert.ok(existsSync(resolve('dist', preview.slice(base.length))), preview);
+        // The first image fills the stage. The rest are picker thumbnails.
+        if (index === 0) assert.equal(source, preview);
+        else assert.match(source, /\.thumb\.webp$/);
       }
     }
     assert.doesNotMatch(html, /\{sitePath|\{' '\}|slot="content"/);
   }
+});
+
+test('generated images match their declared widths and stay smaller than the originals', async () => {
+  let responsive = 0;
+  for (const page of Object.values(pages)) {
+    const html = readOutput(pageFile(page.path));
+    // Full-size originals belong in links, not in the page itself.
+    assert.doesNotMatch(html, /<img[^>]+src="[^"]*\/assets\/(?!thumbs\/|icon\.png)/, page.path);
+    for (const [, sources] of html.matchAll(/<img[^>]+srcset="([^"]+)"/g)) {
+      responsive++;
+      for (const source of sources.split(', ')) {
+        const [, path, width] = source.match(/^(\S+) (\d+)w$/)!;
+        assert.ok(path.startsWith(base), path);
+        const image = await sharp(resolve('dist', decodeURIComponent(path.slice(base.length)))).metadata();
+        assert.equal(image.width, Number(width), path);
+      }
+    }
+  }
+  assert.ok(responsive > 0);
+  for (const { path } of [...antistaticGallery, ...antistaticArchive, ...airDashGallery]) {
+    for (const variant of Object.keys(imageVariants) as (keyof typeof imageVariants)[]) {
+      assert.ok(statSync(resolve('dist', imageVariantPath(path, variant))).size < statSync(resolve('dist', path)).size, path);
+    }
+  }
+  const animation = airDashGallery.find(image => image.path.endsWith('.gif'))!;
+  const [original, preview] = await Promise.all([animation.path, imageVariantPath(animation.path, 'preview')]
+    .map(path => sharp(resolve('dist', path), { animated: true }).metadata()));
+  assert.deepEqual([preview.pages, preview.delay, preview.loop], [original.pages, original.delay, original.loop]);
 });
 
 test('home focuses on playable projects and links to separate career pages', () => {

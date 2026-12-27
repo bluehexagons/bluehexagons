@@ -4,7 +4,7 @@ import {
 } from '../src/content/projects.ts';
 import { pages, resolveSitePath, type Page } from '../src/site.ts';
 import { link, renderCredit, renderGallery } from './content.ts';
-import { galleryPreviewPath } from './gallery.ts';
+import { imageSources, imageVariantPath } from './gallery.ts';
 import { escapeHtml as escape } from './html.ts';
 
 const { antistatic, blackjack, foodguide, vectorPose, basaltwater, airDash, clicker } = projects;
@@ -21,7 +21,7 @@ export function renderHome(base: string): string {
     const image = game.images[0];
     return `<section id="${game.id}" class="release" aria-labelledby="${game.id}-title">
       <h2 id="${game.id}-title"><a class="cover" href="${escape(page)}">
-        <img src="/${escape(galleryPreviewPath(image.path) ?? image.path)}" alt="" fetchpriority="high" />
+        <img ${imageSources(image.path, '(max-width: 640px) calc(79vw + 146px), 640px', ['small', 'preview'])} alt="" fetchpriority="high" />
         <span class="cover-title">${escape(game.name)}<span class="genre">${escape(game.category)}</span></span>
       </a></h2>
       <p>${escape(game.pitch)}</p>
@@ -35,11 +35,11 @@ export function renderHome(base: string): string {
   const playable = ['snakeproject', 'goclick', 'three-in-a-row'].map(repository => {
     const game = browserGames.find(item => item.repository === repository);
     if (!game?.screenshot || !game.demo) throw new Error(`Missing playable game: ${repository}`);
-    return `<a href="${escape(game.demo)}"><img src="/${escape(game.screenshot.path)}" alt="" />${escape(game.name)}</a>`;
+    return `<a href="${escape(game.demo)}"><img ${imageSources(game.screenshot.path, '(max-width: 640px) 31vw, 344px', ['thumb', 'small'])} alt="" />${escape(game.name)}</a>`;
   }).join('\n');
 
   const rows = selected.map(project => {
-    const art = 'images' in project ? `<img class="art" src="/${escape(project.images[0].path)}" alt="" loading="lazy" />`
+    const art = 'images' in project ? `<img class="art" src="/${escape(imageVariantPath(project.images[0].path, 'thumb'))}" alt="" loading="lazy" />`
       : '<span class="art terminal"><svg aria-hidden="true" viewBox="0 0 32 24" width="28" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4 8 8-8 8M15 20h13"/></svg></span>';
     return `<a id="${project.id}" class="selection" href="${escape(resolveSitePath(project.page, base))}">${art}
       <span><strong>${escape(project.name)}</strong><span>${escape(project.pitch)}</span></span></a>`;
@@ -59,9 +59,10 @@ export function renderHome(base: string): string {
 
 export function renderAntistaticTrailers(): string {
   return antistaticTrailers.map(({ title, duration, video, poster }, index) => {
-    const image = index === 0 ? galleryPreviewPath(poster) : poster.replace('assets/', 'assets/thumbs/');
+    const sources = index === 0 ? imageSources(poster, '(max-width: 840px) 100vw, 680px', ['small', 'preview'])
+      : imageSources(poster, '(max-width: 840px) 31vw, 170px', ['thumb', 'small']);
     return `<a class="trailer" href="${escape(video)}">
-      <img src="/${escape(image ?? poster)}" alt="" width="1280" height="720"${index === 0 ? ' fetchpriority="high"' : ''} />
+      <img ${sources} alt="" width="1280" height="720"${index === 0 ? ' fetchpriority="high"' : ''} />
       <span class="trailer-label">
         ${index === 0 ? '<span class="play-icon" aria-hidden="true"></span>' : ''}
         <strong>${escape(title)}</strong>
@@ -102,10 +103,10 @@ function repositoryListing(repository: RepositoryProject): Listing {
   return { name, description, page, id: repository.id ?? repository.repository, links, images: screenshot && [screenshot] };
 }
 
-function renderListing(project: Listing, base: string): string {
+function renderListing(project: Listing, base: string, priority: boolean): string {
   const { page, name, images, id } = project;
   const title = page ? link(page, name, base) : escape(name);
-  const media = images ? renderGallery(`${name} screenshot`, [images[0]], base, true) : '';
+  const media = images ? renderGallery(`${name} screenshot`, [images[0]], base, { compact: true, priority }) : '';
   return `<li id="${escape(id)}">
     ${media ? `<div class="repository-screenshot">${media}</div>` : ''}
     <div><h3>${title}</h3>
@@ -137,9 +138,9 @@ export function renderCatalogue(base: string): string {
     <p role="status">${groups.reduce((total, group) => total + group.projects.length, 0)} projects</p>
   </search>
   </div>
-  ${groups.map(group => `<section class="catalogue-group" aria-labelledby="${group.id}">
+  ${groups.map((group, groupIndex) => `<section class="catalogue-group" aria-labelledby="${group.id}">
     <header><h2 id="${group.id}">${escape(group.title)}</h2><a href="#">Back to top</a></header>
-    <ul class="repository-list" role="list">${group.projects.map(project => renderListing(project, base)).join('\n')}</ul>
+    <ul class="repository-list" role="list">${group.projects.map((project, index) => renderListing(project, base, !groupIndex && !index)).join('\n')}</ul>
   </section>`).join('\n')}`;
 }
 

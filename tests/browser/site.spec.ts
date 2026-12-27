@@ -169,8 +169,31 @@ test('project galleries browse images and open the original in the viewer', asyn
   await expect(stage).toBeFocused();
 });
 
+test('galleries keep the first image and wait to load others until they are near', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', request => {
+    if (request.url().includes('/assets/thumbs/')) requests.push(request.url());
+  });
+  await page.goto('projects.html');
+  const stages = page.locator('image-scroller .gallery__image');
+  await expect(stages.first()).toHaveJSProperty('complete', true);
+  await expect(stages.first()).toHaveAttribute('fetchpriority', 'high');
+  await page.waitForLoadState('networkidle');
+  // The catalogue uses catalogue-sized files, once each, and leaves the rest of the page alone.
+  expect(new Set(requests).size).toBe(requests.length);
+  expect(requests.filter(url => !url.endsWith('.small.webp'))).toEqual([]);
+  expect(requests.length).toBeLessThan(await stages.count());
+  await stages.last().scrollIntoViewIfNeeded();
+  await expect.poll(() => stages.last().evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+});
+
 test('a missing preview falls back to the original without losing the gallery controls', async ({ page }) => {
+  // Delay scripts so the static image fails before the gallery can listen for errors.
   await page.route('**/end_of_blackjack.jpg.preview.webp', route => route.fulfill({ status: 404 }));
+  await page.route('**/*.js', async route => {
+    await page.waitForFunction(() => document.querySelector<HTMLImageElement>('.gallery__stage img')?.complete);
+    await route.continue();
+  });
   await page.goto('end-of-blackjack.html');
   const gallery = page.getByRole('region', { name: 'End of Blackjack' });
   const stage = gallery.getByRole('link', { name: /^Enlarge image 1:/ });
@@ -306,7 +329,7 @@ test('keyboard navigation keeps focus when video controls disappear', async ({ p
 test('Air Dash Online loads the animation only when selected and motion is enabled', async ({ page }) => {
   const requests: string[] = [];
   page.on('request', request => {
-    if (request.url().endsWith('.gif')) requests.push(new URL(request.url()).pathname);
+    if (request.url().includes('.gif')) requests.push(new URL(request.url()).pathname);
   });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('portfolio.html#air-dash-online');
@@ -318,19 +341,24 @@ test('Air Dash Online loads the animation only when selected and motion is enabl
   expect(requests[0]).toContain('/assets/thumbs/ado/');
   await animation.click();
   const stage = gallery.getByRole('link', { name: /^Enlarge image 2:/ });
-  await expect(stage.locator('img')).toHaveAttribute('src', /\/assets\/thumbs\/ado\/.+\.gif$/);
+  await expect(stage.locator('img')).toHaveAttribute('src', /\/ado\/.+\.gif\.thumb\.webp$/);
   await stage.click();
   const viewer = gallery.getByRole('dialog');
-  await expect(viewer.locator('img')).toHaveAttribute('src', /\/assets\/thumbs\/ado\/.+\.gif$/);
+  await expect(viewer.locator('img')).toHaveAttribute('src', /\/ado\/.+\.gif\.thumb\.webp$/);
   await expect(viewer.getByRole('link', { name: /Open original image/ })).toHaveAttribute('href', /\/assets\/ado\/.+\.gif$/);
   expect(requests).toHaveLength(1);
 
   await viewer.getByRole('button', { name: 'Close enlarged view' }).click();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(gallery.locator('.gallery__image')).toHaveAttribute('src', /\/assets\/ado\/.+\.gif$/);
+  await expect(gallery.locator('.gallery__image')).toHaveAttribute('src', /\/ado\/.+\.gif\.preview\.webp$/);
   await expect.poll(() => requests.length).toBe(2);
+  await stage.click();
+  await expect(viewer.locator('img')).toHaveAttribute('src', /\/ado\/.+\.gif\.preview\.webp$/);
+  await viewer.getByRole('button', { name: 'Close enlarged view' }).click();
+  // The much larger original is available from its link and never loads by itself.
+  expect(requests).toHaveLength(2);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(stage.locator('img')).toHaveAttribute('src', /\/assets\/thumbs\/ado\/.+\.gif$/);
+  await expect(stage.locator('img')).toHaveAttribute('src', /\/ado\/.+\.gif\.thumb\.webp$/);
 });
 
 test('guide links reveal nested moves on click, reload, and history navigation', async ({ page }) => {

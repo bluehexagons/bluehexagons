@@ -4,7 +4,7 @@ import {
 } from '../src/content/projects.ts';
 import { additionalSkills, engineeringAreas, experience, profile, services, skills, socialLinks } from '../src/content/profile.ts';
 import { pages, resolveSitePath, siteOrigin } from '../src/site.ts';
-import { galleryPreviewPath } from './gallery.ts';
+import { imageVariantPath } from './gallery.ts';
 import { escapeHtml as escape } from './html.ts';
 
 export function link(href: string, label: string, base: string, context?: string): string {
@@ -22,19 +22,20 @@ export function renderCredit(id: string, compact = false): string {
   </div>`;
 }
 
-export function renderGallery(label: string, images: readonly ProjectImage[], base: string, compact = false): string {
+/** Set `priority` on a gallery visible when its page opens. Others load as they approach the viewport. */
+export function renderGallery(label: string, images: readonly ProjectImage[], base: string, { compact = false, priority = false } = {}): string {
   const first = images[0];
   const single = images.length === 1;
+  // Catalogue screenshots are at most 24rem wide until they are enlarged.
+  const stageSize = compact && single ? 'small' : 'preview';
 
   function item(image: ProjectImage, stage = false) {
-    const preview = galleryPreviewPath(image.path);
-    const thumb = image.path.replace('assets/', 'assets/thumbs/');
+    const preview = imageVariantPath(image.path, stageSize);
     const target = image.video ?? resolveSitePath(image.path, base);
-    // Keep src as the thumbnail for the picker. The initial stage and the
-    // upgraded component use the same preview, even on a slow connection.
-    const source = stage ? ` srcset="/${escape(encodeURI(preview ?? image.path))}"` : '';
+    // The upgraded component keeps this stage image, even on a slow connection.
+    const source = stage ? preview : imageVariantPath(image.path, 'thumb');
     return `<a class="${stage ? 'gallery__stage' : 'gallery__thumbnail'}" href="${escape(target)}">
-      <img src="/${escape(thumb)}" alt="${escape(image.alt)}"${source}${image.caption ? ` title="${escape(image.caption)}"` : ''}${preview ? ` data-preview="${escape(resolveSitePath(preview, base))}"` : ''} loading="lazy" decoding="async" />
+      <img src="/${escape(source)}" alt="${escape(image.alt)}"${image.caption ? ` title="${escape(image.caption)}"` : ''} data-preview="${escape(resolveSitePath(preview, base))}" ${stage && priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
     </a>`;
   }
 
@@ -52,13 +53,13 @@ export function renderGallery(label: string, images: readonly ProjectImage[], ba
   </image-scroller>`;
 }
 
-const galleries: Record<string, { label: string; images: ProjectImage[]; compact?: boolean }> = {
+const galleries: Record<string, { label: string; images: ProjectImage[]; compact?: boolean; priority?: boolean }> = {
   antistatic: { label: 'Antistatic 0.10 screenshots', images: antistaticGallery, compact: true },
   'antistatic-archive': { label: 'Earlier Antistatic builds', images: antistaticArchive },
-  blackjack: { label: projects.blackjack.name, images: projects.blackjack.images },
-  'vector-pose': { label: projects.vectorPose.name, images: projects.vectorPose.images },
+  blackjack: { label: projects.blackjack.name, images: projects.blackjack.images, priority: true },
+  'vector-pose': { label: projects.vectorPose.name, images: projects.vectorPose.images, priority: true },
   characters: { label: 'Character artwork', images: characterArtwork },
-  foodguide: { label: projects.foodguide.name, images: projects.foodguide.images },
+  foodguide: { label: projects.foodguide.name, images: projects.foodguide.images, priority: true },
   zazzle: { label: 'Zazzle web and editing tools', images: zazzleGallery },
   'air-dash': { label: projects.airDash.name, images: airDashGallery },
   'work-samples': { label: 'Work samples', images: workSamples },
@@ -67,7 +68,7 @@ const galleries: Record<string, { label: string; images: ProjectImage[]; compact
 export function renderNamedGallery(id: string, base: string): string {
   const gallery = galleries[id];
   if (!gallery) throw new Error(`Unknown gallery: ${id}`);
-  return renderGallery(gallery.label, gallery.images, base, gallery.compact);
+  return renderGallery(gallery.label, gallery.images, base, gallery);
 }
 
 function skillGroups(groups: typeof skills): string {

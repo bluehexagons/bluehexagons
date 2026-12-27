@@ -221,10 +221,18 @@ thumbnail in a link to the original image or video so galleries work without
 JavaScript. The first image uses the same preview as the interactive gallery.
 Both versions use [the shared layout](../src/elements/gallery-layout.css) so
 enabling controls keeps the content below the gallery in place.
-The build generates thumbnails and smaller WebP previews for
-JPEG and PNG gallery images under `/assets/thumbs/`. Enlarging an image or
-failing to load a preview fetches the original. WebP screenshots and animated
-GIFs use their original files when selected.
+The build generates three WebP sizes of every image in a subdirectory of
+`public/assets/`, writing them under `/assets/thumbs/`. [`gallery.ts`](../build/gallery.ts)
+defines the sizes: `thumb` for pickers and small tiles, `small` for the catalogue and
+narrow layouts, and `preview` for the gallery stage. Use `imageSources` to offer
+several sizes of a landscape image at least as wide as the largest one. Editing the
+sizes or [the generator](../scripts/generate-thumbs.ts) refreshes every file on the next build.
+Previews of animated GIFs keep every frame, and other sizes show the first.
+
+Pages never embed full-size originals. Enlarging a still image or failing to load a
+preview fetches the original; animations enlarge their preview and link to the original.
+Set `priority` on a gallery visible when its page opens. Its first image loads at once
+and moves into the interactive gallery. Other galleries load as they approach the viewport.
 
 `data-link-override` preserves video destinations. Supported YouTube URLs offer
 an embedded player using the privacy-enhanced host; playback loads only after

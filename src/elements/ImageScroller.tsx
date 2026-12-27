@@ -77,6 +77,14 @@ export class ImageScrollerElement extends BaseElement {
 
   private renderGallery() {
     const label = this.getAttribute('aria-label') || 'Image gallery';
+    // Move an image visible on arrival into the interactive stage so it keeps
+    // its place while downloading. Moving a lazy image makes Chromium fetch it early.
+    const initial = this.querySelector<HTMLImageElement>(':scope > .gallery .gallery__stage > img:not([loading="lazy"])');
+    if (initial) {
+      initial.replaceWith(initial.cloneNode());
+      initial.className = 'gallery__image';
+      initial.removeAttribute('title');
+    }
     this.render(
       <section class="gallery" aria-label={label} onKeydown={(event: KeyboardEvent) => this.onKeydown(event)}>
         <div class="gallery__heading">
@@ -99,7 +107,7 @@ export class ImageScrollerElement extends BaseElement {
               this.openViewer();
             }
           }}>
-            <img class="gallery__image" loading="lazy" decoding="async" />
+            {initial ?? <img class="gallery__image" loading="lazy" decoding="async" />}
             <span class="gallery__image_error" hidden>Preview unavailable. Use the original image link.</span>
             <span class="gallery__open" aria-hidden="true"></span>
           </a>
@@ -180,7 +188,7 @@ export class ImageScrollerElement extends BaseElement {
       image.addEventListener('error', () => {
         // Keep the gallery usable if a cached page outlives its generated preview.
         const item = this.items[this.selected];
-        if (image === this.image && item && image.src === item.preview && item.preview !== item.source) {
+        if (item && image.src === item.preview && item.preview !== item.source) {
           item.preview = item.source;
           image.src = item.source;
           return;
@@ -218,13 +226,17 @@ export class ImageScrollerElement extends BaseElement {
     if (this.items.length > 1) gallery.setAttribute('aria-roledescription', 'carousel');
     else gallery.removeAttribute('aria-roledescription');
     if (this.items.length) this.select(this.selected, false);
+    // The stage may have failed before this component could listen for errors.
+    if (this.image.src && this.image.complete && !this.image.naturalWidth) this.image.dispatchEvent(new Event('error'));
   }
 
   private appendImage(image: HTMLImageElement, link: string | null) {
-    // Only strip the thumbnail directory belonging to this site's assets.
+    // Only map the generated sizes belonging to this site's assets.
     const thumbs = new URL(sitePath('assets/thumbs/'), document.baseURI).href;
-    const source = image.src.startsWith(thumbs)
-      ? new URL(sitePath('assets/'), document.baseURI).href + image.src.slice(thumbs.length)
+    const size = /\.\w+\.webp$/;
+    const generated = image.src.startsWith(thumbs) && size.test(image.src);
+    const source = generated
+      ? new URL(sitePath('assets/'), document.baseURI).href + image.src.slice(thumbs.length).replace(size, '')
       : image.src;
     const caption = image.title || image.alt || `Image ${this.items.length + 1}`;
     const alt = image.getAttribute('alt') ?? caption;
@@ -234,16 +246,20 @@ export class ImageScrollerElement extends BaseElement {
     button.className = 'gallery__thumbnail';
     button.title = caption;
     button.setAttribute('aria-label', `Show image ${index + 1}: ${caption}`);
-    image.removeAttribute('srcset');
-    image.alt = '';
-    image.removeAttribute('title');
-    image.loading = 'lazy';
-    image.decoding = 'async';
+    // A lone stage image has no thumbnail, and its strip stays hidden. Use a new
+    // element, because one that has started loading would fetch a new source now.
+    const thumb = generated ? image.src.replace(size, '.thumb.webp') : image.src;
+    const thumbnail = image.src === thumb ? image : new Image();
+    thumbnail.loading = 'lazy';
+    thumbnail.decoding = 'async';
+    thumbnail.alt = '';
+    thumbnail.removeAttribute('title');
+    if (thumbnail !== image) thumbnail.src = thumb;
     const number = document.createElement('span');
     number.className = 'gallery__thumbnail_number';
     number.setAttribute('aria-hidden', 'true');
     number.textContent = String(index + 1);
-    button.append(image, number);
+    button.append(thumbnail, number);
     button.addEventListener('click', () => this.select(index));
     this.thumbnails.appendChild(button);
     const destination = image.dataset.linkOverride || (link !== source ? link : null);
@@ -254,7 +270,7 @@ export class ImageScrollerElement extends BaseElement {
     }
     const preview = image.dataset.preview ? new URL(image.dataset.preview, document.baseURI).href : source;
     // The generated GIF thumbnail contains just the first frame.
-    const still = source !== image.src && /\.gif$/i.test(source) ? image.src : null;
+    const still = generated && /\.gif$/i.test(source) ? thumb : null;
     this.items.push({ source, preview, still, caption, alt, link: destination, video, button });
   }
 
@@ -303,8 +319,9 @@ export class ImageScrollerElement extends BaseElement {
 
   private setImage(image: HTMLImageElement, item: GalleryItem) {
     image.alt = item.alt;
-    const preview = image === this.image ? item.preview : item.source;
-    const src = this.motionPreference.matches && item.still ? item.still : preview;
+    // An animated preview has the original's frames and dimensions at a fraction of its size.
+    const full = image === this.image || item.still ? item.preview : item.source;
+    const src = this.motionPreference.matches && item.still ? item.still : full;
     if (image.src === src) return;
     image.hidden = false;
     (image.nextElementSibling as HTMLElement).hidden = true;
