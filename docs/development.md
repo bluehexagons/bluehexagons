@@ -140,11 +140,24 @@ bookmarks when moving a section. `renderMovedLinks` generates fallback links on
 the original page. [The bookmark script](../src/moved-links.ts) follows the
 targeted link automatically when JavaScript is available.
 
-The shared CSS bundles the regular, bold, and extra-bold Latin subsets of Fira
-Sans from `@fontsource/fira-sans`. The build includes the font license under
-`assets/`. Public pages preload those local fonts and use `font-display: optional`
-so a late download cannot reflow the page. The video
-player contacts YouTube only after activation.
+Public pages preload small Fira Sans subsets listed in [`fonts.css`](../src/fonts.css) and use
+`font-display: optional` so a late download cannot reflow the page. Regular and bold
+hold the characters this site uses; extra-bold holds just the wordmark and the
+homepage release titles. The complete Latin files from `@fontsource/fira-sans` cover
+any other character, but add a download of about 25 KB each. The site checks
+report text outside a subset. The build includes the font license under `assets/`.
+
+To extend a subset, install [fontTools](https://fonttools.readthedocs.io/en/latest/subset/)
+with Brotli support. Pass it the `unicode-range` from
+`fonts.css`, updating both together:
+
+```bash
+pyftsubset node_modules/@fontsource/fira-sans/files/fira-sans-latin-400-normal.woff2 \
+  --unicodes='U+20-7E, ...' --layout-features+=tnum --flavor=woff2 \
+  --output-file=src/fonts/fira-sans-basic-400.woff2
+```
+
+The video player contacts YouTube only after activation.
 
 The [public background](../src/hexagons.svg) is a Potrace vector trace of
 [hobith’s original tile](../public/assets/b6bg_b.png). The shapes that cross

@@ -71,9 +71,29 @@ test('site fonts and their license ship locally under the hosting base', () => {
   for (const page of Object.values(pages)) {
     const html = readOutput(pageFile(page.path));
     const preloads = [...html.matchAll(/<link rel="preload" as="font"[^>]*href="([^"]+)"/g)];
-    assert.deepEqual(new Set(preloads.map(match => match[1])), new Set(fonts), page.path);
+    assert.deepEqual(new Set(preloads.map(match => match[1])), new Set(fonts.filter(font => /-(?:basic|titles)-/.test(font))), page.path);
+    assert.equal(preloads.length, 3, page.path);
   }
   assert.match(readOutput('assets/fira-sans-license.txt'), /SIL OPEN FONT LICENSE/);
+});
+
+test('the preloaded font subsets cover the text on every public page', () => {
+  const css = readFileSync('src/fonts.css', 'utf8');
+  function covers(file: string) {
+    const ranges = css.split('@font-face').find(rule => rule.includes(file))!.match(/unicode-range:([^;]+)/)![1]
+      .split(',').map(range => range.trim().slice(2).split('-').map(code => parseInt(code, 16)));
+    return (character: string) => ranges.some(([from, to = from]) => character.codePointAt(0)! >= from && character.codePointAt(0)! <= to);
+  }
+  const [latin, basic, titles] = ['latin-400', 'basic-400', 'titles-800'].map(covers);
+  const text = (html: string) => new Set(html.replace(/<(script|style)[\s\S]*?<\/\1>|<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/\s/g, ' '));
+  for (const page of Object.values(pages)) {
+    const html = readOutput(pageFile(page.path));
+    // Arrows outside the Latin files already use a system font.
+    assert.deepEqual([...text(html)].filter(character => latin(character) && !basic(character)), [], page.path);
+    const extraBold = [...html.matchAll(/class="brand"[\s\S]*?<strong>([^<]+)|class="cover-title">([^<]+)/g)].map(match => match[1] ?? match[2]);
+    assert.ok(extraBold.length > 0, page.path);
+    assert.deepEqual([...text(extraBold.join(''))].filter(character => !titles(character)), [], page.path);
+  }
 });
 
 test('public page IDs are unique and internal fragment links resolve', () => {

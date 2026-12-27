@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { antistaticTrailers } from '../../src/content/projects.ts';
+import { pages } from '../../src/site.ts';
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
@@ -122,6 +123,18 @@ test('old bookmarks redirect to the exact section under the hosting base', async
   await page.goto('./');
   await page.evaluate(() => { location.hash = 'open-source'; });
   await expect(page).toHaveURL(new URL('projects.html#open-source', baseURL).href);
+});
+
+test('pages render Fira Sans from the preloaded subsets alone', async ({ page }) => {
+  const fonts = new Set<string>();
+  page.on('request', request => {
+    if (request.url().endsWith('.woff2')) fonts.add(request.url().match(/fira-sans-[a-z]+-\d+/)![0]);
+  });
+  for (const { path } of Object.values(pages)) {
+    await page.goto(path || './');
+    await page.evaluate(() => document.fonts.ready);
+    expect([...fonts].sort(), path).toEqual(['fira-sans-basic-400', 'fira-sans-basic-700', 'fira-sans-titles-800']);
+  }
 });
 
 test('the skip link moves keyboard focus past primary navigation', async ({ page }) => {

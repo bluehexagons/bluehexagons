@@ -1,9 +1,16 @@
-/* On a slow connection, keep the first usable face for this page. */
+/* On a slow connection, keep the first usable face for this page.
+
+   Pages preload the small files in ./fonts, which hold the characters this site
+   uses. The complete Latin files cover anything else and download only if a page
+   needs them. Later rules take precedence. See docs/development.md to regenerate. */
 @font-face {
   font-family: 'Fira Sans';
   font-weight: 400;
   font-display: optional;
   src: url('@fontsource/fira-sans/files/fira-sans-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304,
+    U+308-309, U+323, U+329, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A,
+    U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
 }
 
 @font-face {
@@ -11,6 +18,9 @@
   font-weight: 700;
   font-display: optional;
   src: url('@fontsource/fira-sans/files/fira-sans-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304,
+    U+308-309, U+323, U+329, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A,
+    U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
 }
 
 @font-face {
@@ -18,4 +28,34 @@
   font-weight: 800;
   font-display: optional;
   src: url('@fontsource/fira-sans/files/fira-sans-latin-800-normal.woff2') format('woff2');
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304,
+    U+308-309, U+323, U+329, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A,
+    U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
+}
+
+@font-face {
+  font-family: 'Fira Sans';
+  font-weight: 400;
+  font-display: optional;
+  src: url('./fonts/fira-sans-basic-400.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0, U+A9, U+B7, U+D7, U+E9, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026,
+    U+2191, U+2193;
+}
+
+@font-face {
+  font-family: 'Fira Sans';
+  font-weight: 700;
+  font-display: optional;
+  src: url('./fonts/fira-sans-basic-700.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0, U+A9, U+B7, U+D7, U+E9, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026,
+    U+2191, U+2193;
+}
+
+/* Just the wordmark and the release titles on the homepage. */
+@font-face {
+  font-family: 'Fira Sans';
+  font-weight: 800;
+  font-display: optional;
+  src: url('./fonts/fira-sans-titles-800.woff2') format('woff2');
+  unicode-range: U+20, U+41-42, U+45, U+61-6C, U+6E-6F, U+73-75, U+78;
 }

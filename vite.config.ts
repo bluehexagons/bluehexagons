@@ -16,7 +16,7 @@ const includeShop = process.env.VITE_SHOP === '1';
 
 const entries = htmlEntries(sourceRoot, Object.values(pages), includeShop);
 
-// Preload the same hashed files referenced by the compiled public CSS.
+// Preload the small hashed fonts referenced by the compiled public CSS.
 const preloadFonts: Plugin = {
   name: 'preload-public-fonts',
   apply: 'build',
@@ -24,7 +24,7 @@ const preloadFonts: Plugin = {
     order: 'post',
     handler(_, { bundle, path }) {
       if (!bundle || path.startsWith('/shop/')) return;
-      return Object.keys(bundle).filter(file => /\/fira-sans-latin-.*\.woff2$/.test(file)).map(file => ({
+      return Object.keys(bundle).filter(file => /\/fira-sans-(?:basic|titles)-.*\.woff2$/.test(file)).map(file => ({
         tag: 'link',
         attrs: { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: '', href: `${base}${file}` },
         injectTo: 'head-prepend' as const,
