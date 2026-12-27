@@ -159,6 +159,21 @@ pyftsubset node_modules/@fontsource/fira-sans/files/fira-sans-latin-400-normal.w
 
 The video player contacts YouTube only after activation.
 
+## Caching and navigation
+
+Files under `/_immutable/` have a hash in their names, and
+[Basaltwater lets browsers keep them for a year](basaltwater.md#caching). Vite writes its
+output there, and the image generator adds `_immutable/images/`. Everything a page loads by
+itself comes from there, so a repeat visit checks only the HTML. Files in `public/`
+keep fixed names and get checked on each use. Never put a file with a fixed name in
+`_immutable/`.
+
+Pages carry [speculation rules](https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API)
+that fetch another page's HTML when a visitor hovers over or presses its link. Browsers
+without support ignore them.
+
+[`404.html`](../src/404.html) is served at any missing address with its 404 status.
+
 The [public background](../src/hexagons.svg) is a Potrace vector trace of
 [hobith’s original tile](../public/assets/b6bg_b.png). The shapes that cross
 an edge repeat on the opposite side. Keep the source image and artist credit
@@ -237,12 +252,19 @@ JavaScript. The first image uses the same preview as the interactive gallery.
 Both versions use [the shared layout](../src/elements/gallery-layout.css) so
 enabling controls keeps the content below the gallery in place.
 The build generates three WebP sizes of every image in a subdirectory of
-`public/assets/`, writing them under `/assets/thumbs/`. [`gallery.ts`](../build/gallery.ts)
+`public/assets/`, writing them under `/_immutable/images/`. [`gallery.ts`](../build/gallery.ts)
 defines the sizes: `thumb` for pickers and small tiles, `small` for the catalogue and
 narrow layouts, and `preview` for the gallery stage. Use `imageSources` to offer
-several sizes of a landscape image at least as wide as the largest one. Editing the
-sizes or [the generator](../scripts/generate-thumbs.ts) refreshes every file on the next build.
+several sizes of a landscape image at least as wide as the largest one.
 Previews of animated GIFs keep every frame, and other sizes show the first.
+
+Each generated name includes a hash of the original, its size and the encoder settings,
+so changing any of them changes the address. [The generator](../scripts/generate-thumbs.ts)
+skips names it already has and removes outdated ones. It keeps copies in
+`~/.cache/bluehexagons/images` (or under `XDG_CACHE_HOME`) so new checkouts and deployments
+skip the encoding. A full set takes about 4 MB, and the cache is safe to delete. If you
+change how the generator encodes without changing `imageEncoding`, delete the cache and
+`public/_immutable/`, and change the recipe in `imageVariantPath` so addresses change too.
 
 Pages never embed full-size originals. Enlarging a still image or failing to load a
 preview fetches the original; animations enlarge their preview and link to the original.

@@ -44,6 +44,18 @@ is supported after enrollment. See the shared
 [deployment guide](https://github.com/bluehexagons/basaltwater/blob/main/docs/services/deployments.md)
 for provisioning, grants, and activation.
 
+### Caching
+
+Basaltwater marks fingerprinted files under `_immutable/` as unchanging for a year and has
+browsers check everything else before use. See
+[its caching rules](https://github.com/bluehexagons/basaltwater/blob/main/docs/services/deployments-manifests.md#addresses-caching-and-headers)
+and keep Cloudflare's **Browser Cache TTL** on **Respect Existing Headers**. Update the
+controller before redeploying, because older versions send `no-cache` for these files.
+Missing pages use the site's `404.html`.
+
+Deployments build in a fresh directory. Encoded images stay in the build account's home
+under `.cache/bluehexagons/`, so later builds reuse them.
+
 ## Optional shop deployment
 
 The shop is unfinished and disabled by default. To resume development, replace
@@ -140,8 +152,9 @@ restore drills still require staging validation.
 ## Artifacts and cleanup
 
 The [cleanup adapter](../.basaltwater/cleanup.json) identifies `dist/` and
-`public/assets/thumbs/` as reproducible output. Other files in `public/assets/`
-are source media. Recreate dependencies with `npm ci` and the API binary with
+`public/_immutable/` as reproducible output, along with `public/assets/thumbs/` from
+older checkouts. Local builds still copy that old directory into `dist/`. Other files
+in `public/assets/` are source media. Recreate dependencies with `npm ci` and the API binary with
 `server/deploy/build.sh`.
 
 Inspect cleanup metadata and preview the output rule:

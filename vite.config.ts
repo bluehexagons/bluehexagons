@@ -54,6 +54,9 @@ export default defineConfig({
   // Where to output the built files
   build: {
     outDir: '../dist',
+    // Basaltwater lets browsers keep hashed files from here for a year. Files in
+    // public/ keep fixed names, so they stay outside it and get checked for changes.
+    assetsDir: '_immutable',
     // Every supported browser preloads modules itself.
     modulePreload: { polyfill: false },
     emptyOutDir: true,

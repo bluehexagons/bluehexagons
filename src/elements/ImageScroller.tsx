@@ -1,6 +1,5 @@
 import { createYouTubePlayer, youtubeVideo } from '../youtube';
 import { BaseElement } from './BaseElement';
-import { sitePath } from '../site-path';
 import imageScrollerStyles from './ImageScroller.css?inline';
 
 type GalleryItem = {
@@ -231,13 +230,10 @@ export class ImageScrollerElement extends BaseElement {
   }
 
   private appendImage(image: HTMLImageElement, link: string | null) {
-    // Only map the generated sizes belonging to this site's assets.
-    const thumbs = new URL(sitePath('assets/thumbs/'), document.baseURI).href;
-    const size = /\.\w+\.webp$/;
-    const generated = image.src.startsWith(thumbs) && size.test(image.src);
-    const source = generated
-      ? new URL(sitePath('assets/'), document.baseURI).href + image.src.slice(thumbs.length).replace(size, '')
-      : image.src;
+    // The build describes its generated sizes. Other images stand for themselves.
+    const data = (name: string) => image.dataset[name] ? new URL(image.dataset[name], document.baseURI).href : null;
+    const generated = data('preview');
+    const source = generated ? data('original') ?? link ?? image.src : image.src;
     const caption = image.title || image.alt || `Image ${this.items.length + 1}`;
     const alt = image.getAttribute('alt') ?? caption;
     const index = this.items.length;
@@ -247,14 +243,13 @@ export class ImageScrollerElement extends BaseElement {
     button.title = caption;
     button.setAttribute('aria-label', `Show image ${index + 1}: ${caption}`);
     // A lone stage image has no thumbnail, and its strip stays hidden. Use a new
-    // element, because one that has started loading would fetch a new source now.
-    const thumb = generated ? image.src.replace(size, '.thumb.webp') : image.src;
-    const thumbnail = image.src === thumb ? image : new Image();
+    // element there, because moving a lazy image makes Chromium fetch it early.
+    const thumbnail = image.src === generated ? new Image() : image;
     thumbnail.loading = 'lazy';
     thumbnail.decoding = 'async';
     thumbnail.alt = '';
     thumbnail.removeAttribute('title');
-    if (thumbnail !== image) thumbnail.src = thumb;
+    if (thumbnail !== image) thumbnail.src = image.src;
     const number = document.createElement('span');
     number.className = 'gallery__thumbnail_number';
     number.setAttribute('aria-hidden', 'true');
@@ -268,10 +263,7 @@ export class ImageScrollerElement extends BaseElement {
       number.classList.add('gallery__thumbnail_number--video');
       button.setAttribute('aria-label', `Show video ${index + 1}: ${caption}`);
     }
-    const preview = image.dataset.preview ? new URL(image.dataset.preview, document.baseURI).href : source;
-    // The generated GIF thumbnail contains just the first frame.
-    const still = generated && /\.gif$/i.test(source) ? thumb : null;
-    this.items.push({ source, preview, still, caption, alt, link: destination, video, button });
+    this.items.push({ source, preview: generated ?? source, still: data('still'), caption, alt, link: destination, video, button });
   }
 
   private select(index: number, reveal = true) {

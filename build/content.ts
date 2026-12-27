@@ -34,8 +34,14 @@ export function renderGallery(label: string, images: readonly ProjectImage[], ba
     const target = image.video ?? resolveSitePath(image.path, base);
     // The upgraded component keeps this stage image, even on a slow connection.
     const source = stage ? preview : imageVariantPath(image.path, 'thumb');
+    // A video link hides the original's address. Animations need a still for reduced motion.
+    const data = [
+      ['preview', preview],
+      ...(image.video ? [['original', image.path]] : []),
+      ...(/\.gif$/i.test(image.path) ? [['still', imageVariantPath(image.path, 'thumb')]] : []),
+    ].map(([name, path]) => `data-${name}="${escape(resolveSitePath(path, base))}"`).join(' ');
     return `<a class="${stage ? 'gallery__stage' : 'gallery__thumbnail'}" href="${escape(target)}">
-      <img src="/${escape(source)}" alt="${escape(image.alt)}"${image.caption ? ` title="${escape(image.caption)}"` : ''} data-preview="${escape(resolveSitePath(preview, base))}" ${stage && priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
+      <img src="/${escape(source)}" alt="${escape(image.alt)}"${image.caption ? ` title="${escape(image.caption)}"` : ''} ${data} ${stage && priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
     </a>`;
   }
 

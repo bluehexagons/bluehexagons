@@ -11,10 +11,11 @@
       "name": "site-output",
       "paths": [
         "dist",
+        "public/_immutable",
         "public/assets/thumbs"
       ],
       "strategy": "generated",
-      "instructions": "Reproduce dist and thumbnails with npm ci && npm run build (or build:shop when intentionally enabled). Only these directories contain generated site output; public/assets outside thumbs is source media."
+      "instructions": "Reproduce dist and generated images with npm ci && npm run build (or build:shop when intentionally enabled). Only these directories contain generated site output; public/assets outside thumbs, which older checkouts generated, is source media."
     },
     {
       "name": "review-evidence",

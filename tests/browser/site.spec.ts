@@ -188,7 +188,7 @@ test('project galleries browse images and open the original in the viewer', asyn
   const gallery = page.getByRole('region', { name: 'End of Blackjack' });
   await gallery.getByRole('button', { name: 'Next image', exact: true }).click();
   const stage = gallery.getByRole('link', { name: /^Enlarge image 2:/ });
-  await expect(stage.locator('img')).toHaveAttribute('src', /early_prototype_card_game\.png\.preview\.webp$/);
+  await expect(stage.locator('img')).toHaveAttribute('src', /early_prototype_card_game\.png\.preview-[\da-f]{12}\.webp$/);
   await expect.poll(() => stage.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   expect(originals).toEqual([]);
   await stage.click();
@@ -203,7 +203,7 @@ test('project galleries browse images and open the original in the viewer', asyn
 test('galleries keep the first image and wait to load others until they are near', async ({ page }) => {
   const requests: string[] = [];
   page.on('request', request => {
-    if (request.url().includes('/assets/thumbs/')) requests.push(request.url());
+    if (request.url().includes('/_immutable/images/')) requests.push(request.url());
   });
   await page.goto('projects.html');
   const stages = page.locator('image-scroller .gallery__image');
@@ -212,7 +212,7 @@ test('galleries keep the first image and wait to load others until they are near
   await page.waitForLoadState('networkidle');
   // The catalogue uses catalogue-sized files, once each, and leaves the rest of the page alone.
   expect(new Set(requests).size).toBe(requests.length);
-  expect(requests.filter(url => !url.endsWith('.small.webp'))).toEqual([]);
+  expect(requests.filter(url => !/\/icon-[^/]+\.png$|\.small-[^/]+\.webp$/.test(url))).toEqual([]);
   expect(requests.length).toBeLessThan(await stages.count());
   await stages.last().scrollIntoViewIfNeeded();
   await expect.poll(() => stages.last().evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
@@ -220,7 +220,7 @@ test('galleries keep the first image and wait to load others until they are near
 
 test('a missing preview falls back to the original without losing the gallery controls', async ({ page }) => {
   // Delay scripts so the static image fails before the gallery can listen for errors.
-  await page.route('**/end_of_blackjack.jpg.preview.webp', route => route.fulfill({ status: 404 }));
+  await page.route('**/end_of_blackjack.jpg.preview-*.webp', route => route.fulfill({ status: 404 }));
   await page.route('**/*.js', async route => {
     await page.waitForFunction(() => document.querySelector<HTMLImageElement>('.gallery__stage img')?.complete);
     await route.continue();
@@ -369,27 +369,27 @@ test('Air Dash Online loads the animation only when selected and motion is enabl
   await animation.scrollIntoViewIfNeeded();
   await expect(animation.locator('img')).toHaveJSProperty('complete', true);
   expect(requests).toHaveLength(1);
-  expect(requests[0]).toContain('/assets/thumbs/ado/');
+  expect(requests[0]).toContain('/_immutable/images/ado/');
   await animation.click();
   const stage = gallery.getByRole('link', { name: /^Enlarge image 2:/ });
-  await expect(stage.locator('img')).toHaveAttribute('src', /\/ado\/.+\.gif\.thumb\.webp$/);
+  await expect(stage.locator('img')).toHaveAttribute('src', /\/ado\/.+\.gif\.thumb-[\da-f]{12}\.webp$/);
   await stage.click();
   const viewer = gallery.getByRole('dialog');
-  await expect(viewer.locator('img')).toHaveAttribute('src', /\/ado\/.+\.gif\.thumb\.webp$/);
+  await expect(viewer.locator('img')).toHaveAttribute('src', /\/ado\/.+\.gif\.thumb-[\da-f]{12}\.webp$/);
   await expect(viewer.getByRole('link', { name: /Open original image/ })).toHaveAttribute('href', /\/assets\/ado\/.+\.gif$/);
   expect(requests).toHaveLength(1);
 
   await viewer.getByRole('button', { name: 'Close enlarged view' }).click();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(gallery.locator('.gallery__image')).toHaveAttribute('src', /\/ado\/.+\.gif\.preview\.webp$/);
+  await expect(gallery.locator('.gallery__image')).toHaveAttribute('src', /\/ado\/.+\.gif\.preview-[\da-f]{12}\.webp$/);
   await expect.poll(() => requests.length).toBe(2);
   await stage.click();
-  await expect(viewer.locator('img')).toHaveAttribute('src', /\/ado\/.+\.gif\.preview\.webp$/);
+  await expect(viewer.locator('img')).toHaveAttribute('src', /\/ado\/.+\.gif\.preview-[\da-f]{12}\.webp$/);
   await viewer.getByRole('button', { name: 'Close enlarged view' }).click();
   // The much larger original is available from its link and never loads by itself.
   expect(requests).toHaveLength(2);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(stage.locator('img')).toHaveAttribute('src', /\/ado\/.+\.gif\.thumb\.webp$/);
+  await expect(stage.locator('img')).toHaveAttribute('src', /\/ado\/.+\.gif\.thumb-[\da-f]{12}\.webp$/);
 });
 
 test('guide links reveal nested moves on click, reload, and history navigation', async ({ page }) => {

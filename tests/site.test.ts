@@ -5,7 +5,7 @@ import test from 'node:test';
 import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin } from '../src/site.ts';
 import { normalizeBasePath } from '../build/entries.ts';
 import sharp from 'sharp';
-import { imageVariantPath, imageVariants } from '../build/gallery.ts';
+import { imageVariantPath, imageVariants, logoPath } from '../build/gallery.ts';
 import { escapeHtml } from '../build/html.ts';
 import { renderProfileMarkdown } from '../build/content.ts';
 import { experience, profile, socialLinks } from '../src/content/profile.ts';
@@ -37,7 +37,8 @@ test('every public page has complete generated metadata and base-aware assets', 
     assert.equal((html.match(/<title>/g) || []).length, 1, page.path);
     assert.ok(html.includes(`<title>${escapeHtml(page.title)}</title>`), page.path);
     assert.ok(html.includes(`content="${escapeHtml(page.description)}"`), page.path);
-    assert.ok(html.includes(`rel="canonical" href="${siteOrigin}/${page.path}"`), page.path);
+    assert.equal(html.includes(`rel="canonical" href="${siteOrigin}/${page.path}"`), page !== pages.notFound, page.path);
+    assert.equal(html.includes('name="robots" content="noindex"'), page === pages.notFound, page.path);
     assert.ok(html.includes(`property="og:url" content="${siteOrigin}/${page.path}"`), page.path);
     assert.ok(html.includes(`property="og:title" content="${escapeHtml(page.title)}"`), page.path);
     const featured = [projects.antistatic, projects.blackjack, projects.foodguide, projects.vectorPose];
@@ -48,6 +49,9 @@ test('every public page has complete generated metadata and base-aware assets', 
     assert.match(html, /property="og:image:alt" content="[^"]+"/);
     assert.match(html, /name="twitter:image:alt" content="[^"]+"/);
     assert.ok(html.includes(`rel="icon" sizes="64x64" type="image/png" href="${base}assets/icon.png"`), page.path);
+    assert.ok(html.includes(`<img src="${base}${logoPath()}"`), page.path);
+    const rules = JSON.parse(html.match(/<script type="speculationrules">([^<]+)</)![1]);
+    assert.deepEqual(rules.prefetch[0].where.href_matches, [base, `${base}*.html`], page.path);
     assert.doesNotMatch(html, /<!-- site:|%BASE_URL%/);
     // Links and assets must resolve to real artifacts, including original media
     // used by gallery fallbacks and files copied unchanged from public/.
@@ -59,8 +63,22 @@ test('every public page has complete generated metadata and base-aware assets', 
   }
 });
 
+test('files that browsers keep for a year have fingerprinted names and nothing else needs one', () => {
+  const files = globSync('_immutable/**/*.*', { cwd: 'dist' });
+  assert.ok(files.length > 0);
+  // Basaltwater's cache rule. Vite and the image generator both have to satisfy it.
+  for (const file of files) assert.match(`/${file}`, /\/_immutable\/[^?]+[.-][a-z0-9_-]{8,64}\.(?:js|css|woff2|png|webp|svg)$/i);
+  for (const page of Object.values(pages)) {
+    const html = readOutput(pageFile(page.path));
+    // Everything a page loads by itself must need no check on a later visit.
+    const loaded = [...html.matchAll(/<(?:img|script)\b[^>]*?\ssrc="([^"]+)"|<link rel="(?:stylesheet|modulepreload|preload)"[^>]*href="([^"]+)"/g)];
+    assert.ok(loaded.length > 0, page.path);
+    for (const [, source, href] of loaded) assert.ok((source ?? href).startsWith(`${base}_immutable/`), `${page.path}: ${source ?? href}`);
+  }
+});
+
 test('site fonts and their license ship locally under the hosting base', () => {
-  const css = globSync('assets/*.css', { cwd: 'dist' }).map(readOutput).join('\n');
+  const css = globSync('_immutable/*.css', { cwd: 'dist' }).map(readOutput).join('\n');
   assert.doesNotMatch(css, /url\(["']?https?:/);
   const fonts = [...css.matchAll(/url\(["']?([^"')]+\.woff2)["']?\)/g)].map(match => match[1]);
   assert.ok(fonts.length > 0);
@@ -248,13 +266,13 @@ test('portfolio content retains career details, guide anchors, and usable galler
       for (const [index, [, attrs]] of images.entries()) {
         assert.match(attrs, /alt="[^"]+"/);
         const source = attrs.match(/src="([^"]+)"/)![1];
-        assert.ok(source.startsWith(`${base}assets/thumbs/`), source);
+        assert.ok(source.startsWith(`${base}_immutable/images/`), source);
         assert.ok(existsSync(resolve('dist', decodeURIComponent(source.slice(base.length)))), source);
         const preview = attrs.match(/data-preview="([^"]+)"/)![1];
         assert.ok(existsSync(resolve('dist', preview.slice(base.length))), preview);
         // The first image fills the stage. The rest are picker thumbnails.
         if (index === 0) assert.equal(source, preview);
-        else assert.match(source, /\.thumb\.webp$/);
+        else assert.match(source, /\.thumb-[\da-f]{12}\.webp$/);
       }
     }
     assert.doesNotMatch(html, /\{sitePath|\{' '\}|slot="content"/);
@@ -266,7 +284,7 @@ test('generated images match their declared widths and stay smaller than the ori
   for (const page of Object.values(pages)) {
     const html = readOutput(pageFile(page.path));
     // Full-size originals belong in links, not in the page itself.
-    assert.doesNotMatch(html, /<img[^>]+src="[^"]*\/assets\/(?!thumbs\/|icon\.png)/, page.path);
+    assert.doesNotMatch(html, /<img[^>]+src="[^"]*\/assets\//, page.path);
     for (const [, sources] of html.matchAll(/<img[^>]+srcset="([^"]+)"/g)) {
       responsive++;
       for (const source of sources.split(', ')) {

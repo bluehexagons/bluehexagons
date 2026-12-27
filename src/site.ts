@@ -8,6 +8,8 @@ export type Page = {
   label: string;
   layout: 'portfolio' | 'article';
   sitemap: boolean;
+  /** Ask search engines to skip the page. It then has no canonical URL. */
+  noindex?: boolean;
 };
 
 export const pages = {
@@ -106,6 +108,16 @@ export const pages = {
     description: 'Privacy Policy for bluehexagons.com and related services.',
     label: 'Privacy',
     sitemap: false,
+  },
+  // Hosts serve this file at any missing address, so its links need the full base.
+  notFound: {
+    layout: 'article',
+    path: '404.html',
+    title: 'Page not found — bluehexagons',
+    description: 'This page does not exist on bluehexagons.com. Find games and projects by Loren Crain.',
+    label: 'Page not found',
+    sitemap: false,
+    noindex: true,
   },
 } as const satisfies Record<string, Page>;
 

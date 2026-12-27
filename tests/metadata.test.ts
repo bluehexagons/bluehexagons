@@ -9,7 +9,7 @@ test('shared metadata escapes authored text and preserves nested canonical URLs'
     path: 'projects/example/',
     title: 'A & "B" <project>',
     description: 'Tools & games: "example".',
-  });
+  }, '/');
   assert.ok(html.includes('<title>A &amp; &quot;B&quot; &lt;project&gt;</title>'));
   assert.ok(html.includes('content="Tools &amp; games: &quot;example&quot;."'));
   assert.ok(html.includes('property="og:url" content="https://bluehexagons.com/projects/example/"'));

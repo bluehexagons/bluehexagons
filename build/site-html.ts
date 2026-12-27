@@ -5,13 +5,21 @@ import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin, type Pag
 import { artworkCredit, copyrightNotices, trademarkNotice } from '../src/content/footer.ts';
 import { escapeHtml } from './html.ts';
 import { projects } from '../src/content/projects.ts';
+import { iconPath, logoPath } from './gallery.ts';
 import { renderNamedGallery, renderCredit, renderPerson, renderProfile, renderProfileMarkdown } from './content.ts';
 import { renderAntistaticTrailers, renderCatalogue, renderHome, renderMovedLinks, renderProjectIntro, renderWork } from './projects.ts';
 
-export function renderHead(page: Page): string {
+// Fetch a page when a visitor is about to follow its link. This takes just the
+// HTML, and browsers skip it when saving data or battery.
+function renderPrefetch(base: string): string {
+  const rules = { prefetch: [{ where: { href_matches: [base, `${base}*.html`] }, eagerness: 'moderate' }] };
+  return `<script type="speculationrules">${JSON.stringify(rules)}</script>`;
+}
+
+export function renderHead(page: Page, base: string): string {
   // Vite rewrites asset URLs in head links; give it a source-root URL so the
   // hosting base is applied exactly once in development as well as production.
-  const icon = '/assets/icon.png';
+  const icon = `/${iconPath}`;
   const canonical = escapeHtml(`${siteOrigin}/${page.path}`);
   const featured = [projects.antistatic, projects.blackjack, projects.foodguide, projects.vectorPose].find(item => item.page === page.path);
   const image = featured?.images[0] ?? { path: 'assets/b6.png', alt: 'Blue hexagonal logo for bluehexagons' };
@@ -19,7 +27,7 @@ export function renderHead(page: Page): string {
   return `<title>${escapeHtml(page.title)}</title>
     <meta name="description" content="${escapeHtml(page.description)}" />
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
-    <link rel="canonical" href="${canonical}" />
+    ${page.noindex ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${canonical}" />`}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="bluehexagons" />
     <meta property="og:title" content="${escapeHtml(page.title)}" />
@@ -33,7 +41,8 @@ export function renderHead(page: Page): string {
     <meta name="twitter:image" content="${imageUrl}" />
     <meta name="twitter:image:alt" content="${escapeHtml(image.alt)}" />
     <link rel="icon" sizes="64x64" type="image/png" href="${icon}" />
-    <link rel="apple-touch-icon" href="${icon}" />`;
+    <link rel="apple-touch-icon" href="${icon}" />
+    ${renderPrefetch(base)}`;
 }
 
 function renderLayoutStart(page: Page, base: string): string {
@@ -44,7 +53,7 @@ function renderLayoutStart(page: Page, base: string): string {
     <div class="site-shell${page.layout === 'article' ? ' case-study-shell' : ''}">
       <header class="site-nav">
         <a class="brand" href="${escapeHtml(base)}">
-          <img src="/assets/icon.png" width="44" height="44" alt="" />
+          <img src="/${logoPath()}" width="44" height="44" alt="" />
           <span><strong>bluehexagons</strong><small>Games by Loren Crain</small></span>
         </a>
         <nav aria-label="Primary navigation">${links}</nav>
@@ -103,7 +112,7 @@ export function siteHtmlPlugin(sourceRoot: string, registeredPages: readonly Pag
             throw new Error(`Expected one site:${marker} in ${path || 'index.html'}`);
           }
         }
-        const result = html.replace('<!-- site:head -->', () => renderHead(page))
+        const result = html.replace('<!-- site:head -->', () => renderHead(page, base))
           .replace('<!-- site:antistatic-trailers -->', renderAntistaticTrailers)
           .replace('<!-- site:home -->', () => renderHome(base))
           .replace('<!-- site:catalogue -->', () => renderCatalogue(base))
