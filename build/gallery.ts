@@ -45,8 +45,24 @@ function fingerprint(path: string, recipe = ''): string {
 // Keep the original extension to distinguish same-named JPEGs and PNGs.
 export function imageVariantPath(path: string, variant: ImageVariant): string {
   if (!/^assets\/.+\/.+\.(?:png|jpe?g|gif|webp)$/i.test(path)) throw new Error(`No generated sizes for ${path}`);
-  const recipe = JSON.stringify([imageEncoding(path, variant), sharp.versions.vips, sharp.versions.webp]);
+  const settings = [imageEncoding(path, variant), sharp.versions.vips, sharp.versions.webp];
+  const recipe = JSON.stringify(/\.webp$/i.test(path) ? [...settings, 'reuse-within-bounds'] : settings);
   return `${path.replace(/^assets\//, generatedImages)}.${variant}-${fingerprint(path, recipe)}.webp`;
+}
+
+export async function encodeImage(source: string, variant: ImageVariant): Promise<Buffer> {
+  const { width, height, animated, webp } = imageEncoding(source, variant);
+  const image = sharp(source, { animated });
+  const output = await image.resize({ width, height, fit: 'inside', withoutEnlargement: true }).webp(webp).toBuffer();
+  if (/\.webp$/i.test(source)) {
+    // Preserve an original only if it already satisfies the size and frame limits.
+    const { width: originalWidth, height: originalHeight, pages = 1 } = await image.metadata();
+    if (originalWidth <= width && originalHeight <= height && pages === 1) {
+      const original = readFileSync(source);
+      if (original.length <= output.length) return original;
+    }
+  }
+  return output;
 }
 
 export const iconPath = 'assets/icon.png';

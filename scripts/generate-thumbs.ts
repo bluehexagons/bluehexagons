@@ -1,9 +1,8 @@
-import sharp from 'sharp';
 import { existsSync } from 'node:fs';
-import { copyFile, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { availableParallelism, homedir } from 'node:os';
 import path from 'node:path';
-import { generatedImages, iconPath, imageEncoding, imageVariantPath, imageVariants, logoPath, type ImageVariant } from '../build/gallery.ts';
+import { encodeImage, generatedImages, iconPath, imageVariantPath, imageVariants, logoPath, type ImageVariant } from '../build/gallery.ts';
 
 const PUBLIC_DIR = path.resolve(import.meta.dirname, '../public');
 const ASSETS_DIR = path.join(PUBLIC_DIR, 'assets');
@@ -29,9 +28,9 @@ async function findImages(directory: string): Promise<string[]> {
 }
 
 // An existing name counts as finished, so a file must appear complete or not at all.
-async function publish(destination: string, write: (temporary: string) => Promise<void>) {
+async function publish(destination: string, temporary: string, write: (temporary: string) => Promise<void>) {
     await mkdir(path.dirname(destination), { recursive: true });
-    const temporary = `${destination}.${process.pid}.tmp`;
+    await mkdir(path.dirname(temporary), { recursive: true });
     try {
         await write(temporary);
         await rename(temporary, destination);
@@ -40,36 +39,25 @@ async function publish(destination: string, write: (temporary: string) => Promis
     }
 }
 
-async function encode(asset: string, variant: ImageVariant): Promise<Buffer> {
-    const source = path.join(PUBLIC_DIR, asset);
-    const { width, height, animated, webp } = imageEncoding(asset, variant);
-    const output = await sharp(source, { animated })
-        .resize({ width, height, fit: 'inside', withoutEnlargement: true })
-        .webp(webp)
-        .toBuffer();
-    // Re-encoding a small WebP at the same size can add bytes and lose detail.
-    const original = /\.webp$/i.test(source) ? await readFile(source) : undefined;
-    return original && original.length <= output.length ? original : output;
-}
-
 type Result = 'kept' | 'cached' | 'encoded';
 
-async function generate(asset: string, variant: ImageVariant, generated: string): Promise<Result> {
+async function generate(asset: string, variant: ImageVariant, generated: string, staging: string): Promise<Result> {
     const destination = path.join(PUBLIC_DIR, generated);
     if (existsSync(destination)) return 'kept';
     const cached = path.join(CACHE_DIR, path.relative(OUTPUT_DIR, destination));
+    const temporary = path.join(staging, generated);
     if (existsSync(cached)) {
-        await publish(destination, temporary => copyFile(cached, temporary));
+        await publish(destination, temporary, file => copyFile(cached, file));
         return 'cached';
     }
-    const output = await encode(asset, variant);
-    await publish(destination, temporary => writeFile(temporary, output));
+    const output = await encodeImage(path.join(PUBLIC_DIR, asset), variant);
+    await publish(destination, temporary, file => writeFile(file, output));
     // The cache only saves time. A build account may not have a writable home.
-    await publish(cached, temporary => writeFile(temporary, output)).catch(() => {});
+    await publish(cached, `${cached}.${process.pid}.tmp`, file => writeFile(file, output)).catch(() => {});
     return 'encoded';
 }
 
-async function generateThumbs() {
+async function generateThumbs(staging: string) {
     const images = await findImages(ASSETS_DIR);
     console.log(`Found ${images.length} images to check.`);
 
@@ -82,7 +70,7 @@ async function generateThumbs() {
     async function work() {
         for (let job = queue.shift(); job; job = queue.shift()) {
             try {
-                counts[await generate(job.asset, job.variant, job.generated)]++;
+                counts[await generate(job.asset, job.variant, job.generated, staging)]++;
             } catch (err) {
                 console.error(`Error generating ${job.generated}:`, err);
                 failures.push(job.generated);
@@ -91,7 +79,8 @@ async function generateThumbs() {
     }
 
     await Promise.all(Array.from({ length: availableParallelism() }, work));
-    await publish(path.join(PUBLIC_DIR, logoPath()), temporary => copyFile(path.join(PUBLIC_DIR, iconPath), temporary));
+    const logo = logoPath();
+    await publish(path.join(PUBLIC_DIR, logo), path.join(staging, logo), file => copyFile(path.join(PUBLIC_DIR, iconPath), file));
     console.log(`Thumbnails and gallery previews: ${counts.encoded} encoded, ${counts.cached} from the cache, ${counts.kept} already here.`);
     if (failures.length > 0) {
         throw new Error(`Could not process ${failures.length} image(s).`);
@@ -100,8 +89,14 @@ async function generateThumbs() {
     // Changed images leave their previous versions behind, which the build would publish.
     for (const entry of await readdir(OUTPUT_DIR, { recursive: true, withFileTypes: true })) {
         const file = path.join(entry.parentPath, entry.name);
-        if (entry.isFile() && !current.has(path.relative(PUBLIC_DIR, file).split(path.sep).join('/'))) await rm(file);
+        if (entry.isFile() && !current.has(path.relative(PUBLIC_DIR, file).split(path.sep).join('/'))) await rm(file, { force: true });
     }
 }
 
-await generateThumbs();
+// Keep partial files outside public/ so neither Vite nor another generator sees them.
+const staging = await mkdtemp(path.resolve(PUBLIC_DIR, '../.image-build-'));
+try {
+    await generateThumbs(staging);
+} finally {
+    await rm(staging, { recursive: true, force: true });
+}

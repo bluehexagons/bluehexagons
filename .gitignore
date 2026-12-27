@@ -2,6 +2,7 @@
 /dist
 /public/_immutable
 /public/assets/thumbs
+/.image-build-*/
 /test-results/
 
 # Local configuration (keep sanitized examples tracked)

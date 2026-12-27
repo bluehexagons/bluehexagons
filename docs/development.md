@@ -172,7 +172,8 @@ Pages carry [speculation rules](https://developer.mozilla.org/en-US/docs/Web/API
 that fetch another page's HTML when a visitor hovers over or presses its link. Browsers
 without support ignore them.
 
-[`404.html`](../src/404.html) is served at any missing address with its 404 status.
+Basaltwater deployments and GitHub Pages use [`404.html`](../src/404.html) for missing
+pages. Vite's local servers return a plain 404 for missing routes.
 
 The [public background](../src/hexagons.svg) is a Potrace vector trace of
 [hobith’s original tile](../public/assets/b6bg_b.png). The shapes that cross

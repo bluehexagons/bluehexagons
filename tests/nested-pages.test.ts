@@ -42,6 +42,10 @@ for (const base of ['/', '/bluehexagons/']) {
       assert.ok(html.includes(`rel="canonical" href="${siteOrigin}/${page.path}"`), page.path);
       assert.ok(html.includes(`href="${base}assets/icon.png"`), page.path);
       assert.ok(html.includes(`href="${base}projects/first/#details"`), page.path);
+      const rules = JSON.parse(html.match(/<script type="speculationrules">([^<]+)</)![1]);
+      assert.deepEqual(rules.prefetch[0].where.href_matches, [
+        base, `${base}index.html`, `${base}projects/first/`, `${base}projects/first/index.html`, `${base}projects/second.html`,
+      ]);
       assert.ok(html.includes(`href="${base}privacy.html"`), page.path);
       assert.match(html, /<main id="main-content"/);
       assert.doesNotMatch(html, /<!-- site:|%BASE_URL%/);

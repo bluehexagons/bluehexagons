@@ -11,12 +11,14 @@ import { renderAntistaticTrailers, renderCatalogue, renderHome, renderMovedLinks
 
 // Fetch a page when a visitor is about to follow its link. This takes just the
 // HTML, and browsers skip it when saving data or battery.
-function renderPrefetch(base: string): string {
-  const rules = { prefetch: [{ where: { href_matches: [base, `${base}*.html`] }, eagerness: 'moderate' }] };
+function renderPrefetch(base: string, registeredPages: readonly Page[]): string {
+  const paths = new Set(registeredPages.filter(page => !page.noindex)
+    .flatMap(page => [page.path, pageFile(page.path)]));
+  const rules = { prefetch: [{ where: { href_matches: [...paths].map(path => resolveSitePath(path, base)) }, eagerness: 'moderate' }] };
   return `<script type="speculationrules">${JSON.stringify(rules)}</script>`;
 }
 
-export function renderHead(page: Page, base: string): string {
+export function renderHead(page: Page, base: string, registeredPages: readonly Page[]): string {
   // Vite rewrites asset URLs in head links; give it a source-root URL so the
   // hosting base is applied exactly once in development as well as production.
   const icon = `/${iconPath}`;
@@ -42,7 +44,7 @@ export function renderHead(page: Page, base: string): string {
     <meta name="twitter:image:alt" content="${escapeHtml(image.alt)}" />
     <link rel="icon" sizes="64x64" type="image/png" href="${icon}" />
     <link rel="apple-touch-icon" href="${icon}" />
-    ${renderPrefetch(base)}`;
+    ${renderPrefetch(base, registeredPages)}`;
 }
 
 function renderLayoutStart(page: Page, base: string): string {
@@ -112,7 +114,7 @@ export function siteHtmlPlugin(sourceRoot: string, registeredPages: readonly Pag
             throw new Error(`Expected one site:${marker} in ${path || 'index.html'}`);
           }
         }
-        const result = html.replace('<!-- site:head -->', () => renderHead(page, base))
+        const result = html.replace('<!-- site:head -->', () => renderHead(page, base, registeredPages))
           .replace('<!-- site:antistatic-trailers -->', renderAntistaticTrailers)
           .replace('<!-- site:home -->', () => renderHome(base))
           .replace('<!-- site:catalogue -->', () => renderCatalogue(base))

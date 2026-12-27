@@ -162,9 +162,9 @@ restore drills still require staging validation.
 
 The [cleanup adapter](../.basaltwater/cleanup.json) identifies `dist/` and
 `public/_immutable/` as reproducible output, along with `public/assets/thumbs/` from
-older checkouts. Local builds still copy that old directory into `dist/`. Other files
-in `public/assets/` are source media. Recreate dependencies with `npm ci` and the API binary with
-`server/deploy/build.sh`.
+older checkouts. If that legacy directory is present, remove it before building so
+Vite does not copy it into `dist/`. The other files in `public/assets/` are source
+media. Recreate dependencies with `npm ci` and the API binary with `server/deploy/build.sh`.
 
 Inspect cleanup metadata and preview the output rule:
 

@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
-import { existsSync, globSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, globSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin } from '../src/site.ts';
 import { normalizeBasePath } from '../build/entries.ts';
 import sharp from 'sharp';
-import { imageVariantPath, imageVariants, logoPath } from '../build/gallery.ts';
+import { encodeImage, imageVariantPath, imageVariants, logoPath } from '../build/gallery.ts';
 import { escapeHtml } from '../build/html.ts';
 import { renderProfileMarkdown } from '../build/content.ts';
 import { experience, profile, socialLinks } from '../src/content/profile.ts';
@@ -51,7 +52,10 @@ test('every public page has complete generated metadata and base-aware assets', 
     assert.ok(html.includes(`rel="icon" sizes="64x64" type="image/png" href="${base}assets/icon.png"`), page.path);
     assert.ok(html.includes(`<img src="${base}${logoPath()}"`), page.path);
     const rules = JSON.parse(html.match(/<script type="speculationrules">([^<]+)</)![1]);
-    assert.deepEqual(rules.prefetch[0].where.href_matches, [base, `${base}*.html`], page.path);
+    const destinations = rules.prefetch[0].where.href_matches;
+    assert.ok(destinations.includes(base) && destinations.includes(`${base}projects.html`), page.path);
+    assert.ok(destinations.every((path: string) => path.startsWith(base) && !path.includes('*')), page.path);
+    assert.ok(!destinations.includes(`${base}404.html`), page.path);
     assert.doesNotMatch(html, /<!-- site:|%BASE_URL%/);
     // Links and assets must resolve to real artifacts, including original media
     // used by gallery fallbacks and files copied unchanged from public/.
@@ -75,6 +79,20 @@ test('files that browsers keep for a year have fingerprinted names and nothing e
     assert.ok(loaded.length > 0, page.path);
     for (const [, source, href] of loaded) assert.ok((source ?? href).startsWith(`${base}_immutable/`), `${page.path}: ${source ?? href}`);
   }
+});
+
+test('a smaller WebP file is still resized when its dimensions exceed the variant', async t => {
+  const directory = mkdtempSync(resolve(tmpdir(), 'site-webp-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const source = resolve(directory, 'source.webp');
+  const width = 320;
+  const height = 220;
+  const pixels = Buffer.from(Array.from({ length: width * height * 3 }, (_, index) => (index * 67) % 251));
+  await sharp(pixels, { raw: { width, height, channels: 3 } }).webp({ quality: 1 }).toFile(source);
+  const output = await encodeImage(source, 'thumb');
+  assert.ok(statSync(source).size < output.length, 'the smaller original would have been reused');
+  const resized = await sharp(output).metadata();
+  assert.ok(resized.width <= imageVariants.thumb.width && resized.height <= imageVariants.thumb.height);
 });
 
 test('site fonts and their license ship locally under the hosting base', () => {
