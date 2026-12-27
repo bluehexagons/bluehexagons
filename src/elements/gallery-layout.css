@@ -11,7 +11,7 @@
   text-align: left;
 }
 
-@media screen and (forced-colors: none) {
+@media screen {
   .gallery,
   .viewer {
     clip-path: var(--pane, none);
@@ -24,6 +24,19 @@
 
   .gallery__thumbnail {
     clip-path: var(--bevel, none);
+  }
+}
+
+@media (forced-colors: active) {
+  .gallery,
+  .viewer {
+    clip-path: none;
+    border-image-source: none;
+    background: Canvas;
+  }
+
+  .gallery__thumbnail {
+    clip-path: none;
   }
 }
 

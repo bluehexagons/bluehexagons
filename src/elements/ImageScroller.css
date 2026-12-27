@@ -158,7 +158,7 @@
   box-shadow: inset 2px 0 var(--gallery-focus);
 }
 
-@media screen and (forced-colors: none) {
+@media screen {
   :is(.gallery__open, .gallery__arrow, .viewer__close, .gallery__mode) {
     clip-path: var(--bevel, none);
   }
@@ -183,8 +183,12 @@
 }
 
 @media (forced-colors: active) {
-  .gallery__stage:focus-visible,
-  .gallery__thumbnail:focus-visible {
+  :is(.gallery__open, .gallery__arrow, .viewer__close, .gallery__mode) {
+    clip-path: none;
+  }
+
+  :is(.gallery__stage, .gallery__thumbnail, .gallery__arrow, .viewer__close, .gallery__mode):focus-visible {
+    outline: 2px solid Highlight;
     outline-offset: -2px;
   }
 
