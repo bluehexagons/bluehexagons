@@ -54,6 +54,8 @@ export default defineConfig({
   // Where to output the built files
   build: {
     outDir: '../dist',
+    // Every supported browser preloads modules itself.
+    modulePreload: { polyfill: false },
     emptyOutDir: true,
     rolldownOptions: {
       input: entries,

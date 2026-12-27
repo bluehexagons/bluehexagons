@@ -3,13 +3,25 @@ import styles from './ExpandableSection.css?inline';
 
 let expandableSectionId = 0;
 
+// Measure every section before changing any of them. Alternating between the
+// two makes the browser lay out the whole page again for each section.
+function updateSections(sections: Iterable<ExpandableSection>) {
+  const updates = Array.from(sections, section => section.prepareUpdate());
+  for (const update of updates) update?.();
+}
+
+const newSections = new Set<ExpandableSection>();
+const sectionsByContent = new WeakMap<Element, ExpandableSection>();
+const contentObserver = new ResizeObserver(entries => {
+  updateSections(entries.flatMap(entry => sectionsByContent.get(entry.target) ?? []));
+});
+
 export class ExpandableSection extends BaseElement {
   private toggleButton: HTMLButtonElement | null = null;
   private toggleLabel: HTMLSpanElement | null = null;
   private collapseButton: HTMLButtonElement | null = null;
   private contentContainer: HTMLDivElement | null = null;
   private contentInner: HTMLDivElement | null = null;
-  private resizeObserver: ResizeObserver | null = null;
   private collapsedLabel = 'Show more';
   private expandedLabel = 'Show less';
 
@@ -21,18 +33,20 @@ export class ExpandableSection extends BaseElement {
     this.collapsedLabel = this.getAttribute('aria-label') || 'Show more';
     this.expandedLabel = this.collapsedLabel.replace(/^Show more/, 'Show less');
     if (!this.toggleButton) this.renderSection();
-    this.toggle(this.toggleButton?.getAttribute('aria-expanded') === 'true');
-
-    if ('ResizeObserver' in window && this.contentInner) {
-      this.resizeObserver ??= new ResizeObserver(() => {
-        this.updateExpandableState();
-      });
-      this.resizeObserver.observe(this.contentInner);
+    this.setExpanded(this.toggleButton?.getAttribute('aria-expanded') === 'true');
+    if (this.contentInner) {
+      sectionsByContent.set(this.contentInner, this);
+      contentObserver.observe(this.contentInner);
     }
 
-    requestAnimationFrame(() => {
-      this.updateExpandableState();
-    });
+    // Settle the page's sections together, before fragment navigation scrolls to one.
+    if (!newSections.size) {
+      requestAnimationFrame(() => {
+        updateSections(newSections);
+        newSections.clear();
+      });
+    }
+    newSections.add(this);
   }
 
   private renderSection() {
@@ -85,11 +99,7 @@ export class ExpandableSection extends BaseElement {
               contentInner = el as HTMLDivElement;
             }}
           >
-            <slot
-              onSlotchange={() => {
-                this.updateExpandableState();
-              }}
-            ></slot>
+            <slot></slot>
           </div>
         </div>
 
@@ -117,6 +127,17 @@ export class ExpandableSection extends BaseElement {
     if (!this.toggleButton || !this.contentContainer) return;
 
     const isExpanded = expanded !== undefined ? expanded : this.toggleButton.getAttribute('aria-expanded') !== 'true';
+    this.setExpanded(isExpanded);
+    if (isExpanded) {
+      this.contentContainer.style.maxHeight = `${this.getContentHeight()}px`;
+    } else {
+      this.contentContainer.scrollTop = 0;
+    }
+  }
+
+  // Changes the controls and classes without measuring the page.
+  private setExpanded(isExpanded: boolean) {
+    if (!this.toggleButton || !this.contentContainer) return;
 
     this.toggleButton.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
     this.toggleButton.setAttribute('aria-label', isExpanded ? this.expandedLabel : this.collapsedLabel);
@@ -128,13 +149,7 @@ export class ExpandableSection extends BaseElement {
       this.collapseButton.hidden = !isExpanded || this.toggleButton.hidden;
     }
     this.contentContainer.classList.toggle('expanded', isExpanded);
-
-    if (isExpanded) {
-      this.setExpandedHeight();
-    } else {
-      this.contentContainer.scrollTop = 0;
-      this.contentContainer.style.maxHeight = '';
-    }
+    if (!isExpanded) this.contentContainer.style.maxHeight = '';
   }
 
   // Fragment navigation and keyboard focus must reveal their destination
@@ -160,20 +175,31 @@ export class ExpandableSection extends BaseElement {
   }
 
   disconnectedCallback() {
-    this.resizeObserver?.disconnect();
+    if (this.contentInner) contentObserver.unobserve(this.contentInner);
   }
 
-  private updateExpandableState() {
-    if (!this.isConnected || !this.toggleButton || !this.contentContainer || !this.contentInner) return;
+  /** Measures the content now and returns the changes it calls for, if any. */
+  prepareUpdate(): (() => void) | undefined {
+    const { toggleButton, contentContainer } = this;
+    if (!this.isConnected || !toggleButton || !contentContainer) return;
 
-    const hasOverflow = this.getContentHeight() > this.getPreviewHeight() + 1;
-    const activeElement = this.shadow.activeElement;
-    const focusedControl = activeElement && (activeElement === this.toggleButton || activeElement === this.collapseButton);
-    this.contentContainer.classList.toggle('fits-content', !hasOverflow);
-    this.toggleButton.hidden = !hasOverflow;
+    const height = this.getContentHeight();
+    const hasOverflow = height > this.getPreviewHeight() + 1;
+    const wasExpanded = toggleButton.getAttribute('aria-expanded') === 'true';
+    const isExpanded = hasOverflow && wasExpanded;
+    const scrolled = !isExpanded && contentContainer.scrollTop > 0;
+    if (!isExpanded && !wasExpanded && !scrolled && toggleButton.hidden === !hasOverflow) return;
 
-    this.toggle(hasOverflow && this.toggleButton.getAttribute('aria-expanded') === 'true');
-    if (!hasOverflow && focusedControl) this.contentContainer.focus({ preventScroll: true });
+    return () => {
+      const activeElement = this.shadow.activeElement;
+      const focusedControl = activeElement && (activeElement === toggleButton || activeElement === this.collapseButton);
+      contentContainer.classList.toggle('fits-content', !hasOverflow);
+      toggleButton.hidden = !hasOverflow;
+      this.setExpanded(isExpanded);
+      if (isExpanded) contentContainer.style.maxHeight = `${height}px`;
+      if (scrolled) contentContainer.scrollTop = 0;
+      if (!hasOverflow && focusedControl) contentContainer.focus({ preventScroll: true });
+    };
   }
 
   private getPreviewHeight() {
@@ -190,11 +216,6 @@ export class ExpandableSection extends BaseElement {
     }
 
     return this.contentContainer.clientHeight;
-  }
-
-  private setExpandedHeight() {
-    if (!this.contentContainer || !this.contentInner) return;
-    this.contentContainer.style.maxHeight = `${this.getContentHeight()}px`;
   }
 
   private getContentHeight() {

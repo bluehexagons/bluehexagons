@@ -1,33 +1,32 @@
 import cssStyles from '../component.css?inline';
 
+// Parse each stylesheet once, however many elements on the page use it.
+const styleSheets = new Map<string, CSSStyleSheet>();
+
+function sharedStyleSheet(css: string): CSSStyleSheet {
+  let sheet = styleSheets.get(css);
+  if (!sheet) {
+    sheet = new CSSStyleSheet();
+    sheet.replaceSync(css);
+    styleSheets.set(css, sheet);
+  }
+  return sheet;
+}
+
 export abstract class BaseElement extends HTMLElement {
   protected shadow: ShadowRoot;
-  protected stylesRoot: HTMLElement;
   protected contentRoot: HTMLElement;
   
   constructor(...styles: string[]) {
     super();
     this.shadow = this.attachShadow({ mode: 'open' });
 
-    this.stylesRoot = document.createElement('div');
-    this.stylesRoot.hidden = true;
-    this.stylesRoot.setAttribute('data-root', 'styles');
-    this.shadow.appendChild(this.stylesRoot);
-
     this.contentRoot = document.createElement('div');
     this.contentRoot.style.display = 'inline-block';
     this.contentRoot.setAttribute('data-root', 'content');
     this.shadow.appendChild(this.contentRoot);
 
-    this.injectStyles(cssStyles, ...styles);
-  }
-  
-  protected injectStyles(...sheets: string[]): void {
-    for (const sheet of sheets) {
-      const style = document.createElement('style');
-      style.textContent = `${sheet}`;
-      this.stylesRoot.appendChild(style);
-    }
+    this.shadow.adoptedStyleSheets = [cssStyles, ...styles].map(sharedStyleSheet);
   }
 
   protected render(node: Node): void {

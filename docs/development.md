@@ -210,6 +210,8 @@ has a second collapse action at the end, which returns focus and the viewport
 to the main control. Give each section a descriptive `aria-label` beginning with
 “Show more”; the label is also visible. Sections that fit hide both controls.
 If a focused control disappears after resizing, focus moves to the content.
+Sections measure themselves together before changing the page. Keep new measurements
+in `prepareUpdate` so a long guide needs one layout instead of one per section.
 Fragment links and keyboard focus reveal clipped content automatically.
 Printing shows all content and hides the controls.
 

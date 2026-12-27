@@ -10,11 +10,6 @@
   max-width: 100%;
 }
 
-:host(.profile_links__link) [data-root='styles'],
-:host(.also_on__link) [data-root='styles'] {
-  display: none !important;
-}
-
 :host(.profile_links__link) [data-root='content'],
 :host(.also_on__link) [data-root='content'] {
   display: block !important;
