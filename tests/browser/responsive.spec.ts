@@ -284,12 +284,17 @@ test('slow scripts do not push the catalogue or gallery content down the page', 
       const { y, height } = el.getBoundingClientRect();
       return [y, height];
     }));
+    // The page can still report its old layout just after Playwright changes the size.
+    const resize = async (width: number) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForFunction(width => innerWidth === width, width);
+    };
     const dimensions = new Map<number, number[][]>();
     try {
       await page.locator('image-scroller:not(:defined)').first().waitFor();
       await page.evaluate(() => document.fonts.ready);
       for (const width of [390, 1280]) {
-        await page.setViewportSize({ width, height: 900 });
+        await resize(width);
         const before = await positions();
         expect(before.length, path).toBeGreaterThan(1);
         dimensions.set(width, before);
@@ -301,7 +306,7 @@ test('slow scripts do not push the catalogue or gallery content down the page', 
     await page.locator('image-scroller:defined').first().waitFor();
     await page.unroute('**/*.js');
     for (const [width, before] of dimensions) {
-      await page.setViewportSize({ width, height: 900 });
+      await resize(width);
       expect(await positions(), `${path} at ${width}px`).toEqual(before);
     }
   }
