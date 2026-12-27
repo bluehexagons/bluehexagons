@@ -194,6 +194,30 @@ test('published contact links opt out of Cloudflare email rewriting', () => {
   assert.match(profileHtml, /<!--email_off--><a href="https:\/\/mastodon\.[^"]+">Mastodon — @[^<]+<\/a><!--\/email_off-->/);
 });
 
+test('the Antistatic archive ships its stylesheet and usable local links', () => {
+  const files = globSync('etc/antistatic/**/*.html', { cwd: 'dist' }).filter(file => !file.endsWith('/readme.html'));
+  assert.ok(files.length > 0);
+  for (const file of files) {
+    const html = readOutput(file);
+    assert.match(html, /<link rel="stylesheet" href="(?:\.\.\/)?assets\/archive\.css">/, file);
+    assert.doesNotMatch(html, /<(?:iframe|script)\b/i, file);
+    const pageUrl = new URL(`${base}${file}`, 'https://example.test');
+    for (const [, tag, attributes] of html.matchAll(/<(a|img|link)\b([^>]*)>/gi)) {
+      const href = attributes.match(/\b(?:href|src)="([^"]+)"/)?.[1];
+      if (!href) continue;
+      const url = new URL(href, pageUrl);
+      if (tag === 'a' && url.origin !== pageUrl.origin) continue;
+      assert.equal(url.origin, pageUrl.origin, `${file}: ${href}`);
+      assert.ok(url.pathname.startsWith(base), `${file}: ${href} leaves hosting base`);
+      const path = pageFile(decodeURIComponent(url.pathname.slice(base.length)));
+      assert.ok(statSync(resolve('dist', path), { throwIfNoEntry: false })?.isFile(), `${file}: missing ${href}`);
+      if (url.hash && path.endsWith('.html')) {
+        assert.ok(readOutput(path).includes(`id="${decodeURIComponent(url.hash.slice(1))}"`), `${file}: missing fragment ${href}`);
+      }
+    }
+  }
+});
+
 test('the catalogue lists every project once and keeps repository links, demos and screenshots', () => {
   const html = readOutput('projects.html');
   assert.equal(html.match(/<li id=/g)?.length, repositoryGroups.flatMap(group => group.projects).length + 5);
