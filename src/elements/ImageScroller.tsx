@@ -57,9 +57,11 @@ export class ImageScrollerElement extends BaseElement {
     this.mutationObserver = new MutationObserver(() => this.consumeChildren());
     this.mutationObserver.observe(this, { childList: true });
     this.resizeObserver = new ResizeObserver(() => {
-      if (!this.dialog.open) this.revealThumbnail();
+      if (this.dialog.open) this.updateCaptionTabStop();
+      else this.revealThumbnail();
     });
     this.resizeObserver.observe(this.thumbnails);
+    this.resizeObserver.observe(this.viewerCaption);
   }
 
   disconnectedCallback() {
@@ -149,7 +151,7 @@ export class ImageScrollerElement extends BaseElement {
           <span class="gallery__loading" role="status" hidden>Loading image…</span>
         </div>
         <div class="viewer__details">
-          <p class="viewer__caption" role="region" aria-label="Image description" tabindex="0" aria-live="polite" aria-atomic="true"></p>
+          <p class="viewer__caption" role="region" aria-label="Image description" aria-live="polite" aria-atomic="true"></p>
           <div class="gallery__navigation" role="group" aria-label="Browse enlarged images">
             <button type="button" class="gallery__arrow" aria-label="Previous image" onClick={() => this.move(-1)}><span aria-hidden="true">←</span></button>
             <span class="viewer__counter" aria-hidden="true"></span>
@@ -343,11 +345,20 @@ export class ImageScrollerElement extends BaseElement {
     this.viewerImage.parentElement!.dataset.video = String(!!item.video);
     this.viewerCaption.textContent = this.caption.textContent;
     this.viewerCaption.scrollTop = 0;
+    if (this.dialog.open) this.updateCaptionTabStop();
     this.viewerCounter.textContent = this.counter.textContent;
     this.dialog.querySelector<HTMLButtonElement>('.gallery__mode')!.hidden = !item.video;
     this.originalLink.href = item.link || item.source;
     this.originalLink.textContent = item.link ? 'Watch video ↗' : 'Open original ↗';
     this.originalLink.setAttribute('aria-label', `${item.link ? 'Watch video' : 'Open original image'} (opens in a new tab)`);
+  }
+
+  private updateCaptionTabStop() {
+    const caption = this.viewerCaption;
+    const scrollable = getComputedStyle(caption).overflowY === 'auto' && caption.scrollHeight > caption.clientHeight;
+    if (scrollable) caption.tabIndex = 0;
+    else if (this.shadow.activeElement === caption) caption.tabIndex = -1;
+    else caption.removeAttribute('tabindex');
   }
 
   private move(direction: number) {
@@ -399,6 +410,7 @@ export class ImageScrollerElement extends BaseElement {
   private openViewer() {
     this.updateViewer();
     this.dialog.showModal();
+    this.updateCaptionTabStop();
     this.caption.setAttribute('aria-live', 'off');
     this.previousOverflow ??= document.body.style.overflow;
     document.body.style.overflow = 'hidden';

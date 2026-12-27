@@ -16,7 +16,7 @@ a:active {
 }
 
 a:focus-visible {
-  outline: 2px solid var(--highlight, rgb(0, 223, 252));
+  outline: 2px solid var(--focus-ring, var(--highlight, #00dffc));
   outline-offset: 2px;
   border-radius: 2px;
 }

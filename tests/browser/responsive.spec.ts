@@ -184,10 +184,11 @@ test.describe('phone interactions', () => {
       const caption = dialog.getByRole('region', { name: 'Image description' });
       expect(await caption.evaluate(element => element.clientHeight / Number.parseFloat(getComputedStyle(element).lineHeight)))
         .toBeGreaterThanOrEqual(2);
-      await caption.focus();
-      await expect(caption).toBeInViewport();
       const close = dialog.getByRole('button', { name: 'Close enlarged view' });
       await expect(close).toBeInViewport();
+      await close.press('Tab');
+      await expect(dialog.getByRole('button', { name: 'Previous image', exact: true })).toBeFocused();
+      await expect(caption).toBeInViewport();
       const original = dialog.getByRole('link', { name: 'Open original image (opens in a new tab)' });
       await original.focus();
       await expect(original).toBeInViewport();
@@ -209,7 +210,7 @@ test.describe('phone interactions', () => {
     const close = dialog.getByRole('button', { name: 'Close enlarged view' });
     await expect(close).toBeFocused();
 
-    for (const viewport of [{ width: 844, height: 390 }, { width: 667, height: 375 }, { width: 568, height: 320 }, { width: 390, height: 844 }]) {
+    for (const viewport of [{ width: 844, height: 390 }, { width: 667, height: 375 }, { width: 568, height: 282 }, { width: 390, height: 844 }]) {
       await page.setViewportSize(viewport);
       await expect(close).toBeInViewport();
       await expect(close).toBeFocused();
@@ -224,14 +225,17 @@ test.describe('phone interactions', () => {
         await expect(dialog.getByRole('button', { name: 'Previous image', exact: true })).toBeInViewport();
         await expect(dialog.getByRole('button', { name: 'Next image', exact: true })).toBeInViewport();
         const caption = dialog.getByRole('region', { name: 'Image description' });
+        const captionScrolls = await caption.evaluate(element => element.scrollHeight > element.clientHeight);
         await close.press('Tab');
-        await expect(caption).toBeFocused();
-        if (await caption.evaluate(element => element.scrollHeight > element.clientHeight)) {
+        if (captionScrolls) {
+          await expect(caption).toBeFocused();
           await caption.press('PageDown');
           await expect.poll(() => caption.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
           const description = await caption.textContent();
           await caption.press('End');
           await expect(caption).toHaveText(description!);
+        } else {
+          await expect(dialog.getByRole('button', { name: 'Previous image', exact: true })).toBeFocused();
         }
       }
       await dialog.getByRole('button', { name: 'Next image', exact: true }).click();

@@ -1,12 +1,37 @@
 /* Shared by the initial HTML and the interactive gallery in its shadow root. */
 .gallery,
 .viewer {
-  --gallery-accent: var(--highlight, #00dffc);
+  --gallery-accent: #bceaf0;
+  --gallery-focus: var(--focus-ring, #ffe0b1);
+  --gallery-divider: #9acfec2e;
   color: #e4ecee;
-  background: #0b1117;
+  background: #101d2a;
   border: 1px solid #30434e;
   border-radius: 5px;
   text-align: left;
+}
+
+@media screen and (forced-colors: none) {
+  .gallery,
+  .viewer {
+    clip-path: var(--pane, none);
+    border-image: var(--rim, none);
+    background:
+      var(--grain, none),
+      linear-gradient(119deg, #91d8ff14, transparent 16rem, #c2e9ff09 26rem, transparent 26.1rem),
+      linear-gradient(160deg, #192e40, #0b1521 85%);
+  }
+
+  .gallery__thumbnail {
+    clip-path: var(--bevel, none);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .gallery,
+  .viewer {
+    background: #101d2a;
+  }
 }
 
 .gallery {
@@ -26,7 +51,7 @@ image-scroller[compact] .gallery,
   justify-content: space-between;
   gap: 16px;
   padding: 12px 16px;
-  border-bottom: 1px solid #243640;
+  border-bottom: 1px solid var(--gallery-divider);
 }
 
 .gallery__label {
@@ -52,7 +77,7 @@ image-scroller[compact] .gallery,
   overflow: hidden;
   user-select: none;
   color: #edfaff;
-  background: #080b10;
+  background: #080f19;
   touch-action: pan-y pinch-zoom;
   cursor: zoom-in;
 }
@@ -68,11 +93,11 @@ image-scroller[compact] .gallery,
 .gallery__details,
 .viewer__details {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding: 14px 16px;
-  border-top: 1px solid #243640;
+  border-top: 1px solid var(--gallery-divider);
 }
 
 .gallery__caption,
@@ -105,7 +130,7 @@ image-scroller[compact] .gallery,
   overscroll-behavior-x: contain;
   padding: 6px 16px 14px;
   scrollbar-width: thin;
-  scrollbar-color: #617581 #0b1117;
+  scrollbar-color: #617581 #101d2a;
   scroll-behavior: smooth;
 }
 
@@ -116,7 +141,7 @@ image-scroller[compact] .gallery,
   padding: 3px;
   border: 2px solid transparent;
   border-radius: 3px;
-  background: #1c2a34;
+  background: #223545;
   cursor: pointer;
 }
 
@@ -131,7 +156,7 @@ image-scroller[compact] .gallery,
   height: clamp(160px, 44vw, 440px);
   max-height: 60svh;
   overflow: hidden;
-  background: #080b10;
+  background: #080f19;
 }
 
 image-scroller[compact] .gallery__media,

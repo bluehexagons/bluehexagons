@@ -76,8 +76,8 @@
   color: #fff;
 }
 
-:where(.expand_toggle, .expand_collapse, .expandable-content):focus-visible {
-  outline: 2px solid var(--highlight, #00dffc);
+:where(.expand_toggle, .expand_collapse):focus-visible {
+  outline: 2px solid var(--focus-ring, #ffe0b1);
   outline-offset: 3px;
 }
 
@@ -103,6 +103,17 @@
 
 .expandable-content.expanded {
   border-left-color: #3b6570;
+}
+
+.expandable-content:focus-visible {
+  outline: none;
+  border-inline-start-color: var(--focus-ring, #ffe0b1);
+}
+
+@media (forced-colors: active) {
+  .expandable-content:focus-visible {
+    border-inline-start-color: Highlight;
+  }
 }
 
 .expandable-content.expanded::after,
