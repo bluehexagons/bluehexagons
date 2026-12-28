@@ -25981,25 +25981,9 @@ const ImportAudio = (() => {
         'blastzoned.ogg': {
             volume: 0.5
         },
-        // music
-        'music/bells2.wav': {
-            volume: 0.45
-        },
-        'music/grittier-other-01.ogg': {
-            volume: 0.2
-        },
-        'music/grittier2.wav': {
-            volume: 0.15
-        },
-        'music/spooky.wav': {
-            volume: 1
-        },
     };
     const music = { audio: null, name: '', playing: false };
     const sfx = {
-        allMusic: {
-            files: ['music/bells2.wav', 'music/grittier-other-01.ogg', 'music/grittier2.wav', 'music/spooky.wav']
-        },
         countdownmid: {
             files: ['countdownmid.ogg']
         },
@@ -36388,7 +36372,6 @@ const ImportCore = (() => {
         entities.forEach(entity => {
             entity.remove();
         });
-        playMusic('allMusic');
         entities.length = 0;
         uiEntities.length = 0;
         resetMouseListeners();

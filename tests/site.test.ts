@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, globSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import test from 'node:test';
 import { navigationLinks, pageFile, pages, resolveSitePath, siteOrigin } from '../src/site.ts';
 import { normalizeBasePath } from '../build/entries.ts';
@@ -192,6 +192,16 @@ test('published contact links opt out of Cloudflare email rewriting', () => {
   const profileHtml = readOutput('profile.html');
   assert.ok(profileHtml.includes(`<!--email_off--><a href="${emailContact.href}">${emailContact.text}</a><!--/email_off-->`));
   assert.match(profileHtml, /<!--email_off--><a href="https:\/\/mastodon\.[^"]+">Mastodon — @[^<]+<\/a><!--\/email_off-->/);
+});
+
+test('archived games request only files that ship with them', () => {
+  const entries = globSync('etc/{blastpals,blastzone,ocelli}/**/*.{htm,html}', { cwd: 'dist' });
+  assert.equal(entries.length, 4);
+  for (const entry of entries) {
+    const scripts = [...readOutput(entry).matchAll(/<script\b[^>]*?\ssrc="([^"]+)"/g)].map(match => match[1]);
+    assert.ok(scripts.length > 0, entry);
+    for (const script of scripts) assert.ok(existsSync(resolve('dist', dirname(entry), script)), `${entry}: ${script}`);
+  }
 });
 
 test('the retired Antistatic site ships only redirects to current pages', () => {
