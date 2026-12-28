@@ -39,8 +39,9 @@ basaltw setup server_web web.example.com deploy \
 ```
 
 Substitute the saved target and HTTPS/access settings. A dry run does not build
-or test the project. Selected-builder delivery with `--build-on SAVED-BUILDER`
-is supported after enrollment. See the shared
+or test the project. To build elsewhere, add `--build-on SAVED-BUILDER` after
+enrolling the builder. The manifest's `build_runtimes` asks for Node only, since
+the site does not use the Go API. See the shared
 [deployment guide](https://github.com/bluehexagons/basaltwater/blob/main/docs/services/deployments.md)
 for provisioning, grants, and activation.
 
@@ -62,8 +63,9 @@ basaltw manifest check-site https://bluehexagons.com/ https://bluehexagons.com/p
 Compare two builds with
 [`basaltw agent browser measure-page`](https://github.com/bluehexagons/basaltwater/blob/main/docs/agents/browser-automation.md#measure-a-page-load).
 
-Deployments build in a fresh directory. Encoded images stay in the build account's home
-under `.cache/bluehexagons/`, so later builds reuse them.
+Deployments build in a fresh directory. On the target, encoded images stay in the build
+account's home under `.cache/bluehexagons/`, so later builds reuse them. A saved builder
+starts each build with an empty home and encodes every image again.
 
 ### Contact links
 
@@ -75,12 +77,14 @@ deployment, check the returned HTML for direct `mailto:` links.
 ## Optional shop deployment
 
 The shop is unfinished and disabled by default. To resume development, replace
-the manifest’s `components` with the pair below, retaining its `ci` stages.
+the manifest’s `build_runtimes` and `components` with those below, retaining its
+`ci` stages.
 Commit the change on the deployment branch and validate the manifest.
 
 ```json
 {
   "version": 1,
+  "build_runtimes": ["go", "node"],
   "components": [
     {
       "name": "site",
@@ -97,7 +101,7 @@ Commit the change on the deployment branch and validate the manifest.
       "build": "server/deploy/build.sh",
       "binary": "server/bx-server",
       "port": "auto",
-      "env_file": "{{shared_dir}}/.env",
+      "runtime_binding": "shop-api",
       "runtime_env": {
         "LISTEN_ADDR": "127.0.0.1:{{port}}",
         "DB_PATH": "{{data_dir}}/bluehexagons.db",
@@ -111,22 +115,24 @@ Commit the change on the deployment branch and validate the manifest.
 }
 ```
 
-Use **build-on-target**, with Node and Go available; their versions are inferred
-from `package.json` and `server/go.mod`. The build defaults to Linux/amd64.
+Node comes from `.nvmrc`, and Go must satisfy `server/go.mod`. The build defaults
+to Linux/amd64 and needs the `file` command.
 Basaltwater creates the service account, hardened unit, loopback port, and Nginx
 `/api` route, preserving the prefix. Keep the component name and deployment
 destination stable so persistent data remains attached.
 
-Selected-builder delivery rejects `env_file`. If a target already uses a
-builder, apply this configuration with `--no-build-on`. Keep payment secrets out
-of committed `runtime_env` values and builder grants.
+`runtime_binding` works for builds on the target and on a saved builder. With
+`--build-on`, add `--build-target-auto` to approve the new service. Keep payment
+secrets out of committed `runtime_env` values and builder grants.
 
-Before activation, prepare `{{shared_dir}}/.env` using the
-[environment example](../server/deploy/.env.example). Its resolved directory is
-`/var/www/.basaltwater_shared/<app>/shop-api`; obtain `<app>` and the service
-account from the deployment configuration. The account must be able to read,
-but not write, the file or its parent. For example, use root ownership,
-service-group access, and file mode `0640`.
+Before activation, an administrator prepares the
+[runtime binding](https://github.com/bluehexagons/basaltwater/blob/main/docs/services/runtime-bindings.md)
+on the target:
+
+1. Copy the [environment example](../server/deploy/.env.example) to
+   `/etc/basaltwater/runtime-secrets/shop-api.env`, owned by root with mode `0600`.
+2. Map the `shop-api` ID to that file in `/etc/basaltwater/runtime-bindings.json`,
+   with component `shop-api` and the site's release directory as `deployment_root`.
 
 Provision the file through private operator configuration. Set HTTPS `BASE_URL`
 and `FRONTEND_ORIGIN`, admin settings, and staging payment keys. The manifest
