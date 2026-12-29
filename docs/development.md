@@ -62,7 +62,8 @@ documentation, gallery fallbacks, profile consistency, and shop exclusion.
 Temporary fixtures test nested pages through development, build, and preview.
 GitHub Actions checks the public site at both hosting paths, the optional
 shop, and the API. The separate
-[Pages workflow](../.github/workflows/static.yml) only publishes when enabled.
+[Pages workflow](../.github/workflows/static.yml) publishes the GitHub Pages copy
+from each push to `main`.
 A passing repository check does not establish which revision either site serves.
 
 For interactive changes, run the optional Chromium suite against a fresh build:
