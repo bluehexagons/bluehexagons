@@ -1,3 +1,7 @@
+# LOGOS:
+
+hobith made the bluehexagons and Antistatic logos for bluehexagons. You can use them in anything about bluehexagons or its games, including commercial coverage, without asking or adding a credit. Resize, crop or recolor them to fit. Please don’t use them as the logo for something else or to suggest an endorsement. These terms apply to the logos instead of the image license below.
+
 # TEXT, IMAGES:
 ### CC BY-SA
 [![Creative Commons License: CC BY-SA](https://i.creativecommons.org/l/by-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-sa/4.0/)
