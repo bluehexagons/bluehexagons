@@ -54,5 +54,48 @@
         "directory": "server"
       }
     ]
+  },
+  "live_checks": {
+    "site": {
+      "argv": [
+        "basaltw",
+        "manifest",
+        "check-site",
+        "https://bluehexagons.com/",
+        "https://bluehexagons.com/projects.html",
+        "https://bluehexagons.com/portfolio.html",
+        "https://bluehexagons.com/antistatic.html",
+        "https://bluehexagons.com/end-of-blackjack.html",
+        "https://bluehexagons.com/basaltwater.html",
+        "https://bluehexagons.com/foodguide.html",
+        "https://bluehexagons.com/vector-pose.html",
+        "https://bluehexagons.com/privacy.html"
+      ],
+      "every": "6h"
+    },
+    "demos": {
+      "argv": [
+        "basaltw",
+        "manifest",
+        "check-site",
+        "https://bluehexagons.github.io/antistatic-animator/",
+        "https://bluehexagons.github.io/easing-sandbox/",
+        "https://bluehexagons.github.io/hexstrategy/",
+        "https://bluehexagons.github.io/jsshooter/",
+        "https://bluehexagons.github.io/nuzlike/",
+        "https://bluehexagons.github.io/pc-server-register/",
+        "https://bluehexagons.github.io/pixelgenerator/",
+        "https://bluehexagons.github.io/shoal-catalog/",
+        "https://bluehexagons.github.io/survivalshooter2011/",
+        "https://bluehexagons.github.io/terminalarg/index.htm",
+        "https://bluehexagons.github.io/three-in-a-row/",
+        "https://bluehexagons.github.io/waveplayer/",
+        "https://bluehexagons.github.io/yog1/",
+        "https://soapbook.github.io/BalancedBatches/",
+        "https://soapbook.github.io/Soapbook/",
+        "https://tillpool.github.io/tillpool/"
+      ],
+      "every": "7d"
+    }
   }
 }

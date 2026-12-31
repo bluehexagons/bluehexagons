@@ -57,8 +57,13 @@ Missing pages use the site's `404.html`.
 After a deployment, check the headers and files that visitors receive:
 
 ```bash
-basaltw manifest check-site https://bluehexagons.com/ https://bluehexagons.com/projects.html
+basaltw manifest live-checks --check site
 ```
+
+The manifest's `live_checks` can also run every six hours on a machine
+[set up for them](https://github.com/bluehexagons/basaltwater/blob/main/docs/services/release-and-live-checks.md#run-them-automatically).
+`demos` checks, once a week, the linked browser projects that have no check of their own.
+Add a page there when `src/content/projects.ts` links to a new one.
 
 Compare two builds with
 [`basaltw agent browser measure-page`](https://github.com/bluehexagons/basaltwater/blob/main/docs/agents/browser-automation.md#measure-a-page-load).
